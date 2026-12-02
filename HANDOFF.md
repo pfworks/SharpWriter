@@ -7,10 +7,11 @@
 The work is being moved to another Claude account. Nothing below depends on the earlier conversation: this section is the whole state.
 
 **Git (2026-12-02).**
-- Work goes on branch **`main`**, which is pushed to `git@github.com:pfworks/SharpWriter.git` (remote `origin`). `main` started as one squashed commit of the whole project.
+- Work goes on branch **`main`**, which is pushed to `https://github.com/pfworks/SharpWriter.git` (remote `origin`). `main` started as one squashed commit of the whole project, on top of GitHub's GPL-3.0 `LICENSE` commit.
 - The full history, 162 commits up to the Phase 63 work-in-progress commit `17a79f7`, stays on the local branch `master`. Never push `master`: its commits carry the old author address.
 - Commit as `Rory Toma <rory@pfworks.com>`. It is set in this repo's own git config.
-- The SSH key is a hardware security key (`id_ed25519_sk`) that has to be touched, so the user runs pushes themselves: `! git push`.
+- Push over HTTPS. Git Credential Manager holds the sign-in, so `git push` works from the agent's shell. SSH failed: the YubiKey key `id_ed25519_sk` isn't registered on the GitHub account.
+- Push only after the user asks.
 
 **State of the tree.** Phase 63 is in the working tree, committed as work in progress (on `master` as `17a79f7`, and in `main`'s squashed commit). The app builds and `dotnet test SharpWriter.Tests` passes (1,649 older tests plus 19 new `BookmarkTests`). **The layout harness does not build yet:** add the line below to `tools/layout-harness/layout-harness.csproj`, after the `DocumentEditor.TableStyles.cs` one:
 `<Compile Include="..\..\SharpWriter\DocumentEditor.Bookmarks.cs" Link="DocumentEditor.Bookmarks.cs" />`
