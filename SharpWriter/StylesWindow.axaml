@@ -1,0 +1,52 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.StylesWindow"
+                        Title="Styles"
+                        Width="520"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Text="Styles" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="*,Auto">
+        <Button Grid.Column="1" Content="Close" Classes="default" Click="OnDialogCloseClick"/>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,12,16,12" Spacing="9">
+      <Grid ColumnDefinitions="*,12,Auto">
+        <ListBox Grid.Column="0" Name="StyleList" Height="260" SelectionChanged="OnPicked" DoubleTapped="OnApplyTapped"/>
+        <StackPanel Grid.Column="2" Spacing="6">
+          <Button Name="ApplyButton" Content="_Apply" Click="OnApply" HorizontalAlignment="Stretch"/>
+          <Button Content="_New..." Click="OnNew" HorizontalAlignment="Stretch"/>
+          <Button Name="ModifyButton" Content="_Modify..." Click="OnModify" HorizontalAlignment="Stretch"/>
+          <Button Name="DeleteButton" Content="_Delete" Click="OnDelete" HorizontalAlignment="Stretch"/>
+          <Button Name="UpdateButton" Content="_Update to Match" Click="OnUpdate" HorizontalAlignment="Stretch"
+                  ToolTip.Tip="Redefine the style as the caret's paragraph looks"/>
+        </StackPanel>
+      </Grid>
+      <TextBlock Name="DescriptionText" Classes="dim" TextWrapping="Wrap" MinHeight="34"/>
+      <TextBlock Name="UsageText" Classes="dim" TextWrapping="Wrap"/>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

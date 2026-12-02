@@ -1,0 +1,119 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Shared look for every SharpWriter dialog. Scoped to Window.dialog so it
+       cannot leak into MainWindow's own chrome styling. -->
+
+  <Style Selector="Window.dialog">
+    <Setter Property="Background" Value="{DynamicResource SwChromeBackground}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource SwChromeFontFamily}"/>
+    <Setter Property="FontSize" Value="12"/>
+  </Style>
+
+  <Style Selector="Window.dialog TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource SwChromeForeground}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource SwChromeFontFamily}"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+
+  <Style Selector="Window.dialog TextBlock.dim">
+    <Setter Property="Foreground" Value="{DynamicResource SwStatusDim}"/>
+  </Style>
+
+  <Style Selector="Window.dialog TextBlock.heading">
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="FontSize" Value="14"/>
+  </Style>
+
+  <!-- ===================== Buttons ===================== -->
+  <Style Selector="Window.dialog Button">
+    <Setter Property="MinWidth" Value="88"/>
+    <Setter Property="Height" Value="27"/>
+    <Setter Property="Margin" Value="4,0,0,0"/>
+    <Setter Property="Padding" Value="10,3"/>
+    <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="FontFamily" Value="{DynamicResource SwChromeFontFamily}"/>
+    <Setter Property="FontSize" Value="12"/>
+    <Setter Property="Background" Value="{DynamicResource SwChromeBackground}"/>
+    <Setter Property="Foreground" Value="{DynamicResource SwChromeForeground}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource SwChromeBorder}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="Window.dialog Button /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="CornerRadius" Value="0"/>
+  </Style>
+  <Style Selector="Window.dialog Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SwChromeHover}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource SwChromeBorder}"/>
+    <Setter Property="TextBlock.Foreground" Value="{DynamicResource SwChromeForeground}"/>
+  </Style>
+  <Style Selector="Window.dialog Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SwAccent}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource SwAccent}"/>
+    <Setter Property="TextBlock.Foreground" Value="{DynamicResource SwAccentForeground}"/>
+  </Style>
+  <!-- Default (accepting) button reads as the primary action -->
+  <Style Selector="Window.dialog Button.default">
+    <Setter Property="Background" Value="{DynamicResource SwAccent}"/>
+    <Setter Property="Foreground" Value="{DynamicResource SwAccentForeground}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource SwAccent}"/>
+  </Style>
+  <Style Selector="Window.dialog Button.default /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SwAccent}"/>
+    <Setter Property="TextBlock.Foreground" Value="{DynamicResource SwAccentForeground}"/>
+  </Style>
+  <Style Selector="Window.dialog Button.default:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SwAccent}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource SwChromeForeground}"/>
+    <Setter Property="TextBlock.Foreground" Value="{DynamicResource SwAccentForeground}"/>
+  </Style>
+  <!-- The accent is forced above, so a disabled default would still look live -->
+  <Style Selector="Window.dialog Button.default:disabled">
+    <Setter Property="Opacity" Value="0.4"/>
+  </Style>
+
+  <!-- ===================== Text fields ===================== -->
+  <Style Selector="Window.dialog TextBox">
+    <Setter Property="Height" Value="27"/>
+    <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="Padding" Value="6,3"/>
+    <Setter Property="FontFamily" Value="{DynamicResource SwChromeFontFamily}"/>
+    <Setter Property="FontSize" Value="12"/>
+    <Setter Property="Background" Value="{DynamicResource SwEditorBackground}"/>
+    <Setter Property="Foreground" Value="{DynamicResource SwEditorForeground}"/>
+    <Setter Property="CaretBrush" Value="{DynamicResource SwEditorForeground}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource SwChromeBorder}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="Window.dialog TextBox /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{Binding $parent[TextBox].Background}"/>
+    <Setter Property="CornerRadius" Value="0"/>
+  </Style>
+  <Style Selector="Window.dialog TextBox:pointerover /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{Binding $parent[TextBox].Background}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource SwChromeBorder}"/>
+  </Style>
+  <Style Selector="Window.dialog TextBox:focus /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{Binding $parent[TextBox].Background}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource SwAccent}"/>
+  </Style>
+
+  <!-- ===================== Check boxes ===================== -->
+  <Style Selector="Window.dialog CheckBox">
+    <Setter Property="Foreground" Value="{DynamicResource SwChromeForeground}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource SwChromeFontFamily}"/>
+    <Setter Property="FontSize" Value="12"/>
+    <Setter Property="MinHeight" Value="24"/>
+    <Setter Property="Margin" Value="0,1"/>
+  </Style>
+
+  <!-- Separator rule between content and the button row -->
+  <Style Selector="Window.dialog Border.rule">
+    <Setter Property="Height" Value="1"/>
+    <Setter Property="Background" Value="{DynamicResource SwSeparator}"/>
+  </Style>
+
+</Styles>

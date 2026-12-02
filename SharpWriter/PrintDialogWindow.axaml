@@ -1,0 +1,130 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.PrintDialogWindow"
+                        Title="Print"
+                        Width="480"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Text="Print" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Name="PrintButton" Content="Print" Classes="default" Click="OnPrint"/>
+        <Button Content="Cancel" Click="OnDialogCloseClick"/>
+      </StackPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,14,16,12" Spacing="12">
+
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="Printer:" Margin="0,0,12,0" VerticalAlignment="Center"/>
+        <ComboBox Grid.Column="1" Name="PrinterBox" HorizontalAlignment="Stretch"
+                  SelectionChanged="OnPrinterChanged"/>
+        <Button Grid.Column="2" Name="PropertiesButton" Content="_Properties..." Margin="8,0,0,0"
+                Click="OnProperties"
+                ToolTip.Tip="The printer's own settings: paper tray, quality, finishing"/>
+      </Grid>
+
+      <Border Classes="rule"/>
+
+      <!-- Range -->
+      <StackPanel Spacing="6">
+        <TextBlock Text="Page range" FontWeight="Bold"/>
+        <RadioButton Name="AllPagesBox" GroupName="range" Content="_All pages"
+                     IsChecked="True" IsCheckedChanged="OnRangeChanged"/>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <RadioButton Name="RangeBox" GroupName="range" Content="Pa_ges"
+                       VerticalAlignment="Center" IsCheckedChanged="OnRangeChanged"/>
+          <TextBox Name="FromBox" Width="60" Text="1" TextChanged="OnRangeValueChanged"/>
+          <TextBlock Text="to" VerticalAlignment="Center"/>
+          <TextBox Name="ToBox" Width="60" Text="1" TextChanged="OnRangeValueChanged"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <TextBlock Text="Print:" VerticalAlignment="Center"/>
+          <ComboBox Name="PageSetBox" SelectedIndex="0" SelectionChanged="OnOptionChanged">
+            <ComboBoxItem Content="Every page in the range"/>
+            <ComboBoxItem Content="Odd pages only"/>
+            <ComboBoxItem Content="Even pages only"/>
+          </ComboBox>
+        </StackPanel>
+      </StackPanel>
+
+      <Border Classes="rule"/>
+
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <TextBlock Text="Copies:" VerticalAlignment="Center"/>
+        <TextBox Name="CopiesBox" Width="60" Text="1"/>
+        <CheckBox Name="CollateBox" Content="C_ollate" IsChecked="True" VerticalAlignment="Center"/>
+      </StackPanel>
+
+      <Border Classes="rule"/>
+
+      <!-- Layout on the sheet -->
+      <StackPanel Spacing="6">
+        <TextBlock Text="Layout" FontWeight="Bold"/>
+        <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,6,Auto,6,Auto,6,Auto">
+          <TextBlock Grid.Row="0" Text="Two-sided:" VerticalAlignment="Center"/>
+          <ComboBox Grid.Row="0" Grid.Column="1" Name="DuplexBox" SelectedIndex="0" MinWidth="250">
+            <ComboBoxItem Content="One-sided"/>
+            <ComboBoxItem Content="Both sides, flip on long edge"/>
+            <ComboBoxItem Content="Both sides, flip on short edge"/>
+          </ComboBox>
+
+          <TextBlock Grid.Row="2" Text="Colour:" VerticalAlignment="Center"/>
+          <ComboBox Grid.Row="2" Grid.Column="1" Name="ColorBox" SelectedIndex="0" MinWidth="250">
+            <ComboBoxItem Content="Colour"/>
+            <ComboBoxItem Content="Greyscale"/>
+          </ComboBox>
+
+          <TextBlock Grid.Row="4" Text="Pages per sheet:" VerticalAlignment="Center"/>
+          <ComboBox Grid.Row="4" Grid.Column="1" Name="PerSheetBox" SelectedIndex="0" MinWidth="250"
+                    SelectionChanged="OnOptionChanged">
+            <ComboBoxItem Content="1"/>
+            <ComboBoxItem Content="2"/>
+            <ComboBoxItem Content="4"/>
+            <ComboBoxItem Content="6"/>
+          </ComboBox>
+
+          <TextBlock Grid.Row="6" Text="Scale:" VerticalAlignment="Center"/>
+          <StackPanel Grid.Row="6" Grid.Column="1" Orientation="Horizontal" Spacing="8">
+            <ComboBox Name="ScaleBox" SelectedIndex="0" MinWidth="180" SelectionChanged="OnOptionChanged">
+              <ComboBoxItem Content="Actual size"/>
+              <ComboBoxItem Content="Fit to printable area"/>
+              <ComboBoxItem Content="Custom"/>
+            </ComboBox>
+            <TextBox Name="PercentBox" Width="56" Text="100"/>
+            <TextBlock Text="%" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Grid>
+      </StackPanel>
+
+      <CheckBox Name="ImageBox" Content="Print each page as an image"
+                ToolTip.Tip="For a printer that misprints text: the way #Writer printed before. Text is sharper without it."/>
+
+      <TextBlock Name="SummaryText" Classes="dim" TextWrapping="Wrap"/>
+
+      <TextBlock Name="WarningText" Text="" Foreground="#C42B1C"
+                 TextWrapping="Wrap" IsVisible="False"/>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

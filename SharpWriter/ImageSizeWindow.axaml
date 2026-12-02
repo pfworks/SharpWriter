@@ -1,0 +1,78 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.ImageSizeWindow"
+                        Title="Picture Size"
+                        Width="380"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Text="Picture Size" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+        <Button Grid.Column="0" Content="Reset" Margin="0" Click="OnReset"
+                ToolTip.Tip="Back to the picture's natural size"/>
+        <Button Grid.Column="2" Content="OK" Classes="default" Click="OnOk"/>
+        <Button Grid.Column="3" Content="Cancel" Click="OnDialogCloseClick"/>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,14,16,12" Spacing="10">
+      <Grid ColumnDefinitions="Auto,90,Auto" RowDefinitions="Auto,Auto">
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Width:" Margin="0,0,10,0"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Name="WidthBox" TextChanged="OnWidthChanged"/>
+        <TextBlock Grid.Row="0" Grid.Column="2" Text="in" Margin="8,0,0,0" Classes="dim"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Height:" Margin="0,8,10,0"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Name="HeightBox" Margin="0,8,0,0"
+                 TextChanged="OnHeightChanged"/>
+        <TextBlock Grid.Row="1" Grid.Column="2" Text="in" Margin="8,8,0,0" Classes="dim"/>
+      </Grid>
+
+      <CheckBox Name="LockAspectBox" Content="_Lock aspect ratio" IsChecked="True"
+                IsCheckedChanged="OnLockChanged"/>
+
+      <Border Classes="rule"/>
+
+      <StackPanel Spacing="5">
+        <TextBlock Text="Text wrapping"/>
+        <RadioButton Name="WrapNoneBox" GroupName="wrap" Content="_In line with text"
+                     IsChecked="True"/>
+        <RadioButton Name="WrapLeftBox" GroupName="wrap" Content="_Left, text wraps right"/>
+        <RadioButton Name="WrapRightBox" GroupName="wrap" Content="_Right, text wraps left"/>
+        <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,4,0,0">
+          <TextBlock Text="Wrap:" VerticalAlignment="Center" Classes="dim"/>
+          <RadioButton Name="StyleSquareBox" GroupName="style" Content="S_quare" IsChecked="True"/>
+          <RadioButton Name="StyleTightBox" GroupName="style" Content="_Tight, to its outline"/>
+          <RadioButton Name="StyleThroughBox" GroupName="style" Content="Thr_ough"/>
+        </StackPanel>
+      </StackPanel>
+
+      <Border Classes="rule"/>
+
+      <StackPanel Spacing="3">
+        <TextBlock Name="NaturalText" Classes="dim"/>
+        <TextBlock Name="ScaleText" Classes="dim"/>
+      </StackPanel>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

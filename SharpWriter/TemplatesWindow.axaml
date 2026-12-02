@@ -1,0 +1,57 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.TemplatesWindow"
+                        Title="New from Template"
+                        SizeToContent="WidthAndHeight">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Text="New from Template" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <Button Grid.Column="0" Name="DeleteButton" Content="Delete Template" Click="OnDelete"/>
+        <StackPanel Grid.Column="2" Orientation="Horizontal">
+          <Button Name="CreateButton" Content="Create" Classes="default" Click="OnCreate"/>
+          <Button Content="Cancel" Click="OnDialogCloseClick"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <Grid ColumnDefinitions="220,Auto" Margin="16,14,16,12">
+      <ListBox Grid.Column="0" Name="TemplateList" Height="420" SelectionChanged="OnSelected" DoubleTapped="OnDoubleTapped">
+        <ListBox.Styles>
+          <Style Selector="ListBoxItem">
+            <Setter Property="Padding" Value="10,5"/>
+          </Style>
+        </ListBox.Styles>
+      </ListBox>
+      <StackPanel Grid.Column="1" Margin="16,0,0,0" Spacing="10" Width="320">
+        <Border Height="360" Background="{DynamicResource SwChromeHover}" Padding="10">
+          <Border BorderBrush="{DynamicResource SwChromeBorder}" BorderThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Image Name="Preview" Stretch="Uniform" MaxHeight="338" MaxWidth="298"/>
+          </Border>
+        </Border>
+        <TextBlock Name="DescriptionText" TextWrapping="Wrap"/>
+      </StackPanel>
+    </Grid>
+  </DockPanel>
+</local:DialogWindowBase>

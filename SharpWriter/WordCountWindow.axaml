@@ -1,0 +1,60 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.WordCountWindow"
+                        Title="Word Count"
+                        Width="330"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Text="Word Count" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Button Content="OK" Classes="default" HorizontalAlignment="Right"
+              Margin="0" Click="OnDialogCloseClick"/>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,14,16,12">
+      <TextBlock Name="ScopeText" Classes="dim" Margin="0,0,0,10"/>
+
+      <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+            Name="StatsGrid">
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Words" Margin="0,3"/>
+        <TextBlock Grid.Row="0" Grid.Column="1" Name="WordsValue" Margin="20,3,0,3"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Characters (with spaces)" Margin="0,3"/>
+        <TextBlock Grid.Row="1" Grid.Column="1" Name="CharsValue" Margin="20,3,0,3"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Characters (no spaces)" Margin="0,3"/>
+        <TextBlock Grid.Row="2" Grid.Column="1" Name="CharsNoSpaceValue" Margin="20,3,0,3"/>
+
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Paragraphs" Margin="0,3"/>
+        <TextBlock Grid.Row="3" Grid.Column="1" Name="ParagraphsValue" Margin="20,3,0,3"/>
+
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="Lines" Margin="0,3"/>
+        <TextBlock Grid.Row="4" Grid.Column="1" Name="LinesValue" Margin="20,3,0,3"/>
+
+        <TextBlock Grid.Row="5" Grid.Column="0" Text="Pages (estimated)" Margin="0,3"/>
+        <TextBlock Grid.Row="5" Grid.Column="1" Name="PagesValue" Margin="20,3,0,3"/>
+      </Grid>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

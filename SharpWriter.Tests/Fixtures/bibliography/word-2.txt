@@ -1,0 +1,123 @@
+== APA (Word says APA)
+  cite Thr20: (Adams, Clark, & Evans, 2020)
+  cite Sev19: (One, et al., 2019)
+  cite Hil: (Hill)
+  cite Smi19a: (Smith, Another Garden, 2019)
+  cite Smi19: (Smith, The Art of Gardening, 2019, p. 23)
+  cite Ano21: (No Author Here, 2021)
+  bib: Adams, B., Clark, C., & Evans, D. (2020). *Three Hands.* Leeds: Moor.
+  bib: Hill, I. (n.d.). *Undated Book.* Rome: Roma.
+  bib: *No Author Here.* (2021). Oslo: Nord.
+  bib: One, A., Two, B., Three, C., Four, D., Five, E., Six, F., & Seven, G. (2019). Seven Voices. *Science, 1*, 1-2.
+  bib: Smith, J. A. (2019). *Another Garden.* London: Green Press.
+  bib: Smith, J. A. (2019). *The Art of Gardening.* London: Green Press.
+== Chicago (Word says Chicago)
+  cite Thr20: (Adams, Clark and Evans 2020)
+  cite Sev19: (One, et al. 2019)
+  cite Hil: (Hill n.d.)
+  cite Smi19a: (Smith, Another Garden 2019)
+  cite Smi19: (Smith, The Art of Gardening 2019, 23)
+  cite Ano21: (No Author Here 2021)
+  bib: Adams, Beth, Carl Clark, and Dana Evans. 2020. *Three Hands.* Leeds: Moor.
+  bib: Hill, Ivy. n.d. *Undated Book.* Rome: Roma.
+  bib: 2021. *No Author Here.* Oslo: Nord.
+  bib: One, Al, Bo Two, Cy Three, Di Four, Ed Five, Fay Six, and Gus Seven. 2019. "Seven Voices." *Science* 1: 1-2.
+  bib: Smith, John A. 2019. *Another Garden.* London: Green Press.
+  bib: —. 2019. *The Art of Gardening.* London: Green Press.
+== GB7714 (Word says GB7714)
+  cite Thr20: (Adams, et al., 2020)
+  cite Sev19: (Seven Voices, 2019)
+  cite Hil: (Hill)
+  cite Smi19a: (Smith, 2019)
+  cite Smi19: (Smith, 2019 p. 23)
+  cite Ano21: (2021)
+  bib: Adams, Beth, Clark, Carl and Evans, Dana. 2020. *Three Hands. *Leeds : Moor, 2020.
+  bib: Hill, Ivy. *Undated Book. *Rome : Roma.
+  bib: 2021. *No Author Here. *Oslo : Nord, 2021.
+  bib: *Seven Voices. *One, Al, et al. 2019. 2019, Science, Vol. 1, pp. 1-2.
+  bib: Smith, John A. 2019. *Another Garden. *London : Green Press, 2019.
+  bib: —. 2019. *The Art of Gardening. *London : Green Press, 2019.
+== Harvard - Anglia (Word says Harvard - Anglia)
+  cite Thr20: (Adams, et al., 2020)
+  cite Sev19: (One, et al., 2019)
+  cite Hil: (Hill, n.d.)
+  cite Smi19a: (Smith, 2019)
+  cite Smi19: (Smith, 2019, p. 23)
+  cite Ano21: (Anon., 2021)
+  bib: Adams, B., Clark, C. & Evans, D., 2020. *Three Hands. *Leeds: Moor.
+  bib: Anon., 2021. *No Author Here. *Oslo: Nord.
+  bib: Hill, I., n.d. *Undated Book. *Rome: Roma.
+  bib: One, A. et al., 2019. Seven Voices. *Science, *Volume 1, pp. 1-2.
+  bib: Smith, J. A., 2019. *Another Garden. *London: Green Press.
+  bib: Smith, J. A., 2019. *The Art of Gardening. *London: Green Press.
+== IEEE (Word says IEEE)
+  cite Thr20: [1]
+  cite Sev19: [2]
+  cite Hil: [3]
+  cite Smi19a: [4]
+  cite Smi19: [5, p. 23]
+  cite Ano21: [6]
+  bib: [1] 
+  bib: B. Adams, C. Clark and D. Evans, Three Hands, Leeds: Moor, 2020. 
+  bib: [2] 
+  bib: A. One, B. Two, C. Three, D. Four, E. Five, F. Six and G. Seven, "Seven Voices," *Science, *vol. 1, pp. 1-2, 2019. 
+  bib: [3] 
+  bib: I. Hill, Undated Book, Rome: Roma. 
+  bib: [4] 
+  bib: J. A. Smith, Another Garden, London: Green Press, 2019. 
+  bib: [5] 
+  bib: J. A. Smith, The Art of Gardening, London: Green Press, 2019. 
+  bib: [6] 
+  bib: No Author Here, Oslo: Nord, 2021. 
+== ISO 690 - First Element and Date (Word says ISO 690 - First Element and Date)
+  cite Thr20: (Adams, et al., 2020)
+  cite Sev19: (Seven Voices, 2019)
+  cite Hil: (Hill)
+  cite Smi19a: (Smith, 2019)
+  cite Smi19: (Smith, 2019 p. 23)
+  cite Ano21: (2021)
+  bib: Adams, Beth, Clark, Carl and Evans, Dana. 2020. *Three Hands. *Leeds : Moor, 2020.
+  bib: Hill, Ivy. *Undated Book. *Rome : Roma.
+  bib: 2021. *No Author Here. *Oslo : Nord, 2021.
+  bib: *Seven Voices. *One, Al, et al. 2019. 2019, Science, Vol. 1, pp. 1-2.
+  bib: Smith, John A. 2019. *Another Garden. *London : Green Press, 2019.
+  bib: —. 2019. *The Art of Gardening. *London : Green Press, 2019.
+== ISO 690 - Numerical Reference (Word says ISO 690 - Numerical Reference)
+  cite Thr20: (1)
+  cite Sev19: (2)
+  cite Hil: (3)
+  cite Smi19a: (4)
+  cite Smi19: (5 p. 23)
+  cite Ano21: (6)
+  bib: 1. Adams, Beth, Clark, Carl and Evans, Dana. *Three Hands. *Leeds : Moor, 2020.
+  bib: 2. *Seven Voices. *One, Al, et al. 2019, Science, Vol. 1, pp. 1-2.
+  bib: 3. Hill, Ivy. *Undated Book. *Rome : Roma.
+  bib: 4. Smith, John A. *Another Garden. *London : Green Press, 2019.
+  bib: 5. —. *The Art of Gardening. *London : Green Press, 2019.
+  bib: 6. *No Author Here. *Oslo : Nord, 2021.
+== MLA (Word says MLA)
+  cite Thr20: (Adams, Clark and Evans)
+  cite Sev19: (One, Two and Three)
+  cite Hil: (Hill)
+  cite Smi19a: (Smith, Another Garden)
+  cite Smi19: (Smith, The Art of Gardening 23)
+  cite Ano21: (No Author Here)
+  bib: Adams, Beth, Carl Clark and Dana Evans. *Three Hands*. Leeds: Moor, 2020.
+  bib: Hill, Ivy. *Undated Book*. Rome: Roma, n.d.
+  bib: *No Author Here*. Oslo: Nord, 2021.
+  bib: One, Al, et al. "Seven Voices." *Science* 1 (2019): 1-2.
+  bib: Smith, John A. *Another Garden*. London: Green Press, 2019.
+  bib: —. *The Art of Gardening*. London: Green Press, 2019.
+== Turabian (Word says Turabian)
+  cite Thr20: (Adams, Clark and Evans 2020)
+  cite Sev19: (One, et al. 2019)
+  cite Hil: (Hill n.d.)
+  cite Smi19a: (Smith, Another Garden 2019)
+  cite Smi19: (Smith, The Art of Gardening 2019, 23)
+  cite Ano21: (No Author Here 2021)
+  bib: Adams, Beth, Carl Clark, and Dana Evans. *Three Hands.* Leeds: Moor, 2020.
+  bib: Hill, Ivy. *Undated Book.* Rome: Roma, n.d.
+  bib: *No Author Here.* Oslo: Nord, 2021.
+  bib: One, Al, et al. "Seven Voices." *Science* 1 (2019): 1-2.
+  bib: Smith, John A. *Another Garden.* London: Green Press, 2019.
+  bib: —. *The Art of Gardening.* London: Green Press, 2019.

@@ -1,0 +1,101 @@
+== happy : found True, meanings 2
+  content [pos 0]: content, contented, pleased, glad, joyful, cheerful, blissful, exultant, ecstatic, delighted, cheery, jovial, in high spirits, on cloud nine
+  lucky [pos 0]: lucky, fortunate, favorable, opportune
+  antonyms: sad, unlucky
+== run : found True, meanings 13
+  track [pos 1]: track, route, lane, path, course
+  outing [pos 1]: outing, trip, ride, excursion, visit
+  sprint [pos 1]: sprint, race, lope, dart, dash, jog
+  sequence [pos 1]: sequence, series, chain, string, list, speat, spate, succession, cycle, train
+  enclosure [pos 1]: enclosure, pen, hutch, cage, coop, paddock
+  compete [pos 3]: compete, competed, enter, entered, participate, participated, contend, contended, take part
+  sprint [pos 3]: sprint, sprinted, jog, jogged, lope, loped, scamper, scampered, dart, darted, dash, dashed, scurry, scurried, rush, rushed, hurry, hurried
+  flow [pos 3]: flow, flowed, stream, streamed, trickle, trickled, course, coursed, seep, seeped, gush, gushed, flood, flooded, spill, spilt, spilled, pour out
+  proceed [pos 3]: proceed, proceeded, happen, happened, go, gone, progress, progressed, pass, passed, move along, move forward, go by, pass by, move forwards
+  manage [pos 3]: manage, managed, administer, administered, govern, governed, administrate, administrated, lead, led, control, controlled, handle, handled, manipulate, manipulated, direct, directed, rule, ruled, organize, organized, be in charge, be in power
+  operate [pos 3]: operate, operated, function, functioned, process, processed
+  move [pos 3]: move, moved, pass, passed, cast, throw, thrown
+  continue [pos 3]: continue, continued, extend, extended, reach, reached, stretch, stretched, go, gone, last, lasted, persist, persisted, carry on, keep on, go on
+== ran : found True, meanings 8
+  competed [pos 3]: competed, entered, participated, contended, take part
+  sprinted [pos 3]: sprinted, jogged, loped, scampered, darted, dashed, scurried, rushed, hurried
+  flowed [pos 3]: flowed, streamed, trickled, coursed, seeped, gushed, flooded, spilt, spilled, pour out
+  proceeded [pos 3]: proceeded, happened, went, progressed, passed, move along, move forward, go by, pass by, move forwards
+  managed [pos 3]: managed, administered, governed, administrated, led, controlled, handled, manipulated, directed, ruled, organized, be in charge, be in power
+  operated [pos 3]: operated, functioned, processed
+  moved [pos 3]: moved, passed, cast, threw
+  continued [pos 3]: continued, extended, reached, stretched, went, lasted, persisted, carry on, keep on, go on
+== running : found True, meanings 10
+  consecutively [pos 2]: consecutively, successively, seriatim, in a row, in succession, on the trot
+  organization [pos 1]: organization, administration, management, operation, controlling, overseeing
+  competing [pos 3]: competing, entering, participating, contending, take part
+  sprinting [pos 3]: sprinting, jogging, loping, scampering, darting, dashing, scurrying, rushing, hurrying
+  flowing [pos 3]: flowing, streaming, trickling, coursing, seeping, gushing, flooding, spilling, pour out
+  proceeding [pos 3]: proceeding, happening, going, progressing, passing, move along, move forward, go by, pass by, move forwards
+  managing [pos 3]: managing, administering, governing, administrating, leading, controlling, handling, manipulating, directing, ruling, organizing, be in charge, be in power
+  operating [pos 3]: operating, functioning, processing
+  moving [pos 3]: moving, passing, casting, throwing
+  continuing [pos 3]: continuing, extending, reaching, stretching, going, lasting, persisting, carry on, keep on, go on
+== quickly : found True, meanings 5
+  rapidly [pos 2]: rapidly, fast, speedily, swiftly, hurriedly, hastily, nippily
+  briefly [pos 2]: briefly, cursorily, fleetingly, momentarily, passingly, transiently
+  promptly [pos 2]: promptly, immediately, instantly, suddenly, abruptly, hurriedly, hastily, without delay, at once
+  chop-chop [pos 7]: chop-chop, immediately, fast, right away, right now, at once, without delay, with no delay, on the double, at the double
+  faster [pos 7]: faster, hurry, come on, make it snappy, get the lead out, hurry up, get a move on, step on it, get going
+  antonyms: slowly
+== big : found True, meanings 6
+  large [pos 0]: large, giant, immense, vast, great, gigantic, huge, enormous, whopping, full-sized, full-size, life-sized, life-size, great big
+  extensive [pos 0]: extensive, vast, immense, wide, great, broad
+  bulky [pos 0]: bulky, large, cumbersome, massive, outsize, hulking
+  tall [pos 0]: tall, high, lofty, towering, soaring
+  considerable [pos 0]: considerable, substantial, sizable, sizeable, significant, large, important, good
+  spacious [pos 0]: spacious, capacious, roomy, large, deep
+  antonyms: small, narrow, petite, short, insignificant, cramped
+== houses : found True, meanings 5
+  households [pos 1]: households, families, communities, dynasties, lines, stocks
+  companies [pos 1]: companies, firms, partnerships, organizations, businesses, outfits, establishments, corporations
+  homes [pos 1]: homes, residences, dwellings, abodes, domiciles, addresses, quarters, buildings
+  contains [pos 3]: contains, keeps, stores, holds, retains, accommodates
+  accommodates [pos 3]: accommodates, lodges, boards, shelters, give shelter to, take in, put up
+== bank : found True, meanings 9
+  set [pos 1]: set, row, tier, series, group, array, panel
+  store [pos 1]: store, depository, reservoir, stock, collection, pool, cache, stockpile, reserve, hoard, stock pile
+  side [pos 1]: side, edge, margin, embankment, verge, border, shore
+  row [pos 1]: row, line, tier, rank, layer, level
+  pile [pos 1]: pile, heap, mound, stack, mass
+  heap [pos 3]: heap, pile, mound, stack, mass, amass
+  save [pos 3]: save, deposit, invest, have an account
+  deposit [pos 3]: deposit, pay in, cash in, put in the bank, put in
+  tilt [pos 3]: tilt, pitch, turn, lean, veer, incline, slope, swing round, level off
+  antonyms: disperse, withdraw
+== good : found True, meanings 10
+  decent [pos 0]: decent, respectable, moral, upright, virtuous, noble, worthy, blameless, wholesome
+  suitable [pos 0]: suitable, helpful, beneficial, sound, safe, advantageous, reliable, trustworthy, useful
+  well-behaved [pos 0]: well-behaved, well-mannered, polite, obedient, courteous, well-brought-up, well brought-up
+  effective [pos 0]: effective, useful, valuable, right, appropriate, beneficial
+  high-quality [pos 0]: high-quality, first-class, first-rate, superior, fine, excellent, good quality
+  enjoyable [pos 0]: enjoyable, pleasant, nice, satisfactory, agreeable, lovely, delightful
+  skillful [pos 0]: skillful, able, proficient, accomplished, talented, expert, skilled, capable, clever, competent
+  nice [pos 0]: nice, fine, lovely, clear, mild, pleasant, fair, sunny
+  goody [pos 7]: goody, goodie, great, terrific, super, splendid, wonderful, smashing
+  benefit [pos 1]: benefit, help, advantage, usefulness, profit, gain
+  antonyms: bad, useless, naughty, unsuitable, poor, unpleasant
+== xyzzyq : found False, meanings 0
+== set up : found True, meanings 3
+  system [pos 1]: system, net, complex, set of connections, arrangement, association, group, set of contacts, company, team, unit, business
+  establish [pos 3]: establish, inaugurate, found, institute, launch, organize, prepare
+  erect [pos 3]: erect, raise, build, construct, put up, assemble
+== better : found True, meanings 12
+  healthier [pos 0]: healthier, improved, well, recovering, restored, enhanced, superior, recovered, in good health, on the mend, well again
+  enhance [pos 3]: enhance, improve, advance, ameliorate, progress, develop, change for the better
+  beat [pos 3]: beat, top, outdo, outshine, surpass, excel, exceed, improve on
+  improve [pos 3]: improve, amend, ameliorate, meliorate
+  nobler [pos 0]: nobler, worthier, decent, respectable, moral, upright, virtuous, blameless, wholesome
+  sounder [pos 0]: sounder, safer, suitable, helpful, beneficial, advantageous, reliable, trustworthy, useful, useless
+  politer [pos 0]: politer, well-behaved, well-mannered, obedient, courteous, well-brought-up, well brought-up
+  righter [pos 0]: righter, effective, useful, valuable, appropriate, beneficial, unsuitable
+  finer [pos 0]: finer, high-quality, good quality, first-class, first-rate, superior, excellent
+  pleasanter [pos 0]: pleasanter, nicer, lovelier, enjoyable, satisfactory, agreeable, delightful
+  abler [pos 0]: abler, cleverer, skillful, proficient, accomplished, talented, expert, skilled, capable, competent
+  nicer [pos 0]: nicer, finer, lovelier, clearer, milder, pleasanter, fairer, sunnier, unpleasant
+  antonyms: worse, worsen, naughtier, poorer

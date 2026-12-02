@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Builds the SRD library's data from the SRD 5.2.1 PDF. Not shipped: its output is. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>srd</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="PdfPig" Version="0.1.9" />
+  </ItemGroup>
+
+  <!-- The stat block model, so monsters are written in the shape the app reads. -->
+  <ItemGroup>
+    <Compile Include="..\..\SharpWriter\Model\*.cs" LinkBase="Model" />
+  </ItemGroup>
+
+</Project>

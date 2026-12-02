@@ -1,0 +1,94 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.ParagraphWindow"
+                        Title="Paragraph"
+                        Width="520"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Text="Paragraph" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+        <Button Grid.Column="0" Content="_Tabs..." Margin="0" Click="OnTabs"/>
+        <Button Grid.Column="2" Content="OK" Classes="default" Click="OnOk"/>
+        <Button Grid.Column="3" Content="Cancel" Click="OnDialogCloseClick"/>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,12,16,12" Spacing="9">
+      <Grid ColumnDefinitions="Auto,150">
+        <TextBlock Grid.Column="0" Text="Alignment:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        <ComboBox Grid.Column="1" Name="AlignBox" HorizontalAlignment="Stretch" SelectionChanged="OnPicked"/>
+      </Grid>
+
+      <Border Classes="rule"/>
+      <TextBlock Text="Indentation"/>
+      <Grid ColumnDefinitions="Auto,80,24,Auto,*" RowDefinitions="Auto,Auto">
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Left:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Name="LeftBox" TextChanged="OnTyped"/>
+        <TextBlock Grid.Row="0" Grid.Column="3" Text="Special:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        <StackPanel Grid.Row="0" Grid.Column="4" Orientation="Horizontal" Spacing="8">
+          <ComboBox Name="SpecialBox" Width="110" SelectionChanged="OnPicked"/>
+          <TextBlock Text="By:" VerticalAlignment="Center"/>
+          <TextBox Name="ByBox" Width="70" TextChanged="OnTyped"/>
+        </StackPanel>
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Right:" VerticalAlignment="Center" Margin="0,6,10,0"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Name="RightBox" Margin="0,6,0,0" TextChanged="OnTyped"/>
+      </Grid>
+
+      <Border Classes="rule"/>
+      <TextBlock Text="Spacing"/>
+      <Grid ColumnDefinitions="Auto,80,24,Auto,*" RowDefinitions="Auto,Auto">
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Before:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Name="BeforeBox" TextChanged="OnTyped"/>
+        <TextBlock Grid.Row="0" Grid.Column="3" Text="Line spacing:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        <StackPanel Grid.Row="0" Grid.Column="4" Orientation="Horizontal" Spacing="8">
+          <ComboBox Name="LineBox" Width="110" SelectionChanged="OnPicked"/>
+          <TextBlock Text="At:" VerticalAlignment="Center"/>
+          <TextBox Name="AtBox" Width="70" TextChanged="OnTyped"/>
+        </StackPanel>
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="After:" VerticalAlignment="Center" Margin="0,6,10,0"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Name="AfterBox" Margin="0,6,0,0" TextChanged="OnTyped"/>
+      </Grid>
+
+      <Border Classes="rule"/>
+      <TextBlock Text="Line and page breaks"/>
+      <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto">
+        <CheckBox Grid.Row="0" Grid.Column="0" Name="WidowBox" Content="_Widow/Orphan control" IsCheckedChanged="OnChecked"/>
+        <CheckBox Grid.Row="0" Grid.Column="1" Name="KeepNextBox" Content="Keep with ne_xt" IsCheckedChanged="OnChecked"/>
+        <CheckBox Grid.Row="1" Grid.Column="0" Name="KeepLinesBox" Content="_Keep lines together" IsCheckedChanged="OnChecked"/>
+        <CheckBox Grid.Row="1" Grid.Column="1" Name="PageBreakBox" Content="_Page break before" IsCheckedChanged="OnChecked"/>
+        <CheckBox Grid.Row="2" Grid.Column="0" Name="SuppressLinesBox" Content="_Suppress line numbers" IsCheckedChanged="OnChecked"/>
+        <CheckBox Grid.Row="2" Grid.Column="1" Name="NoHyphensBox" Content="_Don't hyphenate" IsCheckedChanged="OnChecked"/>
+      </Grid>
+
+      <Border Classes="rule"/>
+      <TextBlock Text="Preview"/>
+      <Border BorderBrush="{DynamicResource SwChromeBorder}" BorderThickness="1" Height="130" ClipToBounds="True">
+        <local:DocumentEditor Name="Preview" Focusable="False" IsHitTestVisible="False"/>
+      </Border>
+      <TextBlock Name="NoteText" Classes="dim" TextWrapping="Wrap"
+                 Text="Indents in inches; spacing in points. Type cm, mm or pt after a number for those."/>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

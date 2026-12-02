@@ -1,0 +1,99 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.FontWindow"
+                        Title="Font"
+                        Width="560"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Text="Font" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <Button Grid.Column="1" Content="OK" Classes="default" Click="OnOk"/>
+        <Button Grid.Column="2" Content="Cancel" Click="OnDialogCloseClick"/>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,14,16,12" Spacing="10">
+      <Grid ColumnDefinitions="*,12,Auto,12,90" RowDefinitions="Auto,Auto,Auto">
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Font:"/>
+        <TextBox Grid.Row="1" Grid.Column="0" Name="FamilyBox" Margin="0,4,0,0" TextChanged="OnFamilyTyped"/>
+        <ListBox Grid.Row="2" Grid.Column="0" Name="FamilyList" Height="132" Margin="0,4,0,0"
+                 SelectionChanged="OnFamilyPicked"/>
+
+        <TextBlock Grid.Row="0" Grid.Column="2" Text="Style:"/>
+        <StackPanel Grid.Row="1" Grid.RowSpan="2" Grid.Column="2" Spacing="4" Margin="0,4,0,0">
+          <CheckBox Name="BoldBox" Content="_Bold" IsCheckedChanged="OnChanged"/>
+          <CheckBox Name="ItalicBox" Content="_Italic" IsCheckedChanged="OnChanged"/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="0" Grid.Column="4" Text="Size:"/>
+        <TextBox Grid.Row="1" Grid.Column="4" Name="SizeBox" Margin="0,4,0,0" TextChanged="OnSizeTyped"/>
+        <ListBox Grid.Row="2" Grid.Column="4" Name="SizeList" Height="132" Margin="0,4,0,0"
+                 SelectionChanged="OnSizePicked"/>
+      </Grid>
+
+      <Grid ColumnDefinitions="Auto,*,16,Auto,*" RowDefinitions="Auto,Auto">
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Font colour:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+        <Button Grid.Row="0" Grid.Column="1" Name="ColourButton" Click="OnColourClick" HorizontalAlignment="Left" MinWidth="120">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Border Name="ColourSwatch" Width="14" Height="14" BorderThickness="1" BorderBrush="{DynamicResource SwChromeBorder}"/>
+            <TextBlock Name="ColourText"/>
+          </StackPanel>
+        </Button>
+
+        <TextBlock Grid.Row="0" Grid.Column="3" Text="Underline:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+        <ComboBox Grid.Row="0" Grid.Column="4" Name="UnderlineBox" HorizontalAlignment="Stretch" SelectionChanged="OnUnderlineChanged"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="3" Text="Underline colour:" VerticalAlignment="Center" Margin="0,8,8,0"/>
+        <Button Grid.Row="1" Grid.Column="4" Name="UnderlineColourButton" Click="OnUnderlineColourClick" Margin="0,8,0,0" MinWidth="120">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Border Name="UnderlineSwatch" Width="14" Height="14" BorderThickness="1" BorderBrush="{DynamicResource SwChromeBorder}"/>
+            <TextBlock Name="UnderlineColourText"/>
+          </StackPanel>
+        </Button>
+      </Grid>
+
+      <Border Classes="rule"/>
+
+      <TextBlock Text="Effects"/>
+      <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto">
+        <CheckBox Grid.Row="0" Grid.Column="0" Name="StrikeBox" Content="Stri_kethrough" IsCheckedChanged="OnChanged"/>
+        <CheckBox Grid.Row="0" Grid.Column="1" Name="SuperBox" Content="Su_perscript" IsCheckedChanged="OnSuperChanged"/>
+        <CheckBox Grid.Row="0" Grid.Column="2" Name="SubBox" Content="Su_bscript" IsCheckedChanged="OnSubChanged"/>
+        <CheckBox Grid.Row="1" Grid.Column="0" Name="SmallCapsBox" Content="S_mall caps" IsCheckedChanged="OnChanged" Margin="0,4,0,0"/>
+        <CheckBox Grid.Row="1" Grid.Column="1" Name="AllCapsBox" Content="_All caps" IsCheckedChanged="OnChanged" Margin="0,4,0,0"/>
+        <CheckBox Grid.Row="1" Grid.Column="2" Name="HiddenBox" Content="_Hidden" IsCheckedChanged="OnChanged" Margin="0,4,0,0"
+                  ToolTip.Tip="Kept, but taking no room and never printed; View &gt; Formatting Marks shows it"/>
+      </Grid>
+
+      <Border Classes="rule"/>
+
+      <TextBlock Text="Preview"/>
+      <Border BorderBrush="{DynamicResource SwChromeBorder}" BorderThickness="1" Height="70" ClipToBounds="True">
+        <local:DocumentEditor Name="Preview" Focusable="False" IsHitTestVisible="False"/>
+      </Border>
+      <TextBlock Name="NoteText" Classes="dim" TextWrapping="Wrap"/>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

@@ -1,0 +1,276 @@
+== small : found True, meanings 4
+  minor [pos 0]: minor, unimportant, trivial, slight, insignificant, lesser, trifling
+  little [pos 0]: little, minute, tiny, miniature, petite
+  diminished [pos 0]: diminished
+  minor [pos 0]: minor, modest, small-scale, pocket-size, pocket-sized
+  antonyms: major, big
+== old : found True, meanings 4
+  ancient [pos 0]: ancient, childhood, deep-rooted, longstanding, long-standing, hoary, timeworn, from the past, from way back, long forgotten, long standing
+  previous [pos 0]: previous, last, other, former, erstwhile, onetime, one-time, archaic, dated, outmoded, antiquated
+  old-fashioned [pos 0]: old-fashioned, outdated, archaic, out-of-date, ancient, outmoded, past it, on its last legs
+  elderly [pos 0]: elderly, older, mature
+  antonyms: recent, current, young
+== new : found True, meanings 5
+  novel [pos 0]: novel, new-fangled, newfangled, original, innovative, fresh, different, first-hand, firsthand
+  latest [pos 0]: latest, up-to-the-minute, contemporary, recent, up-to-date, modern, modernistic, neoteric
+  another [pos 0]: another, additional, extra, further, different, fresh, more, other
+  unexperienced [pos 0]: unexperienced, inexperienced, green, recent, unfamiliar, unaccustomed, new to the job, just starting out, wet behind the ears
+  spanking [pos 0]: spanking, pristine, newborn, newfound, brand-new, brand new, in mint condition
+  antonyms: old, outmoded, experienced, used
+== fast : found True, meanings 9
+  debauched [pos 0]: debauched, wild, reckless, dissolute, profligate
+  firm [pos 0]: firm, steadfast, constant, unwavering, faithful, staunch
+  quick [pos 0]: quick, speedy, rapid, swift, express, hasty, highspeed, high-speed, prompt, immediate, expeditious, fleet, winged, brisk, flying
+  sudden [pos 0]: sudden, sharp, fleeting, momentary, short-lived, brief, abrupt, hurried, precipitous
+  ahead [pos 0]: ahead, gaining, in advance
+  quickly [pos 2]: quickly, speedily, rapidly, swiftly, promptly, immediately, hastily, expeditiously, briskly, without delay, at once, in a flash, like lightning, in no time, on the double, at the double, like a flash, at a rate of knots
+  firmly [pos 2]: firmly, firm, tightly, tight, securely, tenaciously, fixedly, solidly, steadily, stable, steady, fixed
+  diet [pos 1]: diet, abstention, starvation, cleansing, abstinence, hunger strike
+  abstain [pos 3]: abstain, not eat, refuse to eat, go on hunger strike
+  antonyms: fickle, slow, long-lasting, slowly, loosely, eat
+== slow : found True, meanings 3
+  sluggish [pos 0]: sluggish, unhurried, measured, deliberate, leisurely, dawdling, relaxed, gentle, gradual
+  time-consuming [pos 0]: time-consuming, longwinded, long-winded, drawn-out, protracted, lengthy, lingering, gradual, laborious, painful, long-drawn-out
+  decelerate [pos 3]: decelerate, brake, reduce, slacken, slow down, reduce speed
+  antonyms: fast, quick
+== cold : found True, meanings 4
+  emotionless [pos 0]: emotionless, taciturn, unfriendly, unemotional, unsympathetic, unkind, icy, stony, stoney, callous, uncaring, impersonal, hard-hearted, hardhearted, aloof, distant, unfeeling, indifferent, formal, cool, remote, detached, frosty
+  chilly [pos 0]: chilly, freezing, icy, frosty, bitter, wintry, frozen, arctic
+  coldness [pos 1]: coldness, chill, chilliness, frost, iciness, wintriness, winter, wintry weather
+  flu [pos 1]: flu, influenza, chill, common cold, head cold
+  antonyms: friendly, warm, hot, heat
+== hot : found True, meanings 6
+  warm [pos 0]: warm, burning, scorching, boiling, blistering, sizzling, searing, broiling, fiery, heated, scalding
+  sweltering [pos 0]: sweltering, stifling, muggy, sultry, boiling, scorching, oppressive, broiling
+  spicy [pos 0]: spicy, peppery, piquant, pungent, fiery, strong, red-hot
+  passionate [pos 0]: passionate, fierce, vehement, emotional, strong, intense, excitable, angry, ardent, fervent, stormy, torrid
+  live [pos 0]: live
+  blistering [pos 0]: blistering, red-hot
+  antonyms: cold, fresh, mild, dispassionate
+== bright : found True, meanings 3
+  cheerful [pos 0]: cheerful, happy, lively, optimistic, positive, upbeat, sunny, perky
+  brilliant [pos 0]: brilliant, vivid, intense, dazzling, light, clear
+  intelligent [pos 0]: intelligent, clever, smart, brainy, quick, sharp, sharp-witted
+  antonyms: gloomy, dark, unintelligent
+== dark : found True, meanings 6
+  dim [pos 0]: dim, shady, shadowy, murky, dusky, gloomy, obscure, opaque
+  brunet [pos 0]: brunet, brunette, brown, chestnut, sable
+  gloomy [pos 0]: gloomy, depressing, bleak, sad, unhappy, cheerless, dreary, dismal, joyless, somber
+  mysterious [pos 0]: mysterious
+  disconsolate [pos 0]: disconsolate, dismal, gloomy, grim, sorry, drab, drear, dreary
+  darkness [pos 1]: darkness, dusk, dimness, obscurity, blackness, night, night-time, nighttime, shade, shadows
+  antonyms: bright, fair, cheery, light
+== strong : found True, meanings 7
+  robust [pos 0]: robust, sturdy, stout, durable, solid, resilient, tough, heavy-duty, hard-wearing
+  convincing [pos 0]: convincing, sound, clear, clear-cut, persuasive, compelling, effective, formidable
+  fervent [pos 0]: fervent, great, intense, deep, deep-seated, fierce, powerful, potent, passionate, ardent
+  burly [pos 0]: burly, brawny, muscular, strapping, sturdy, well-built, tough, beefy, stalwart, powerful, physically powerful
+  highly-flavored [pos 0]: highly-flavored, strong-tasting, concentrated, pungent, piquant, spicy, hot, sharp, biting, intense, highly seasoned
+  glaring [pos 0]: glaring, dazzling, bright, stark, brilliant, intense
+  keen [pos 0]: keen, stanch, dedicated, firm, fanatical, zealous, eager, staunch
+  antonyms: fragile, weak, faint, insipid, dim, indifferent
+== weak : found True, meanings 8
+  feeble [pos 0]: feeble, frail, puny, scrawny, weedy, pathetic, fragile
+  tired [pos 0]: tired, faint, anemic, exhausted, drained, enervated, limp, shaky, floppy
+  delicate [pos 0]: delicate, insubstantial, flimsy, fragile, brittle, inadequate, wispy
+  vulnerable [pos 0]: vulnerable, defenseless, helpless, unprotected, unguarded, exposed, ineffectual
+  cowardly [pos 0]: cowardly, spineless, faint-hearted, fainthearted, weak-willed, irresolute, corruptible, vacillating, timid, easily led
+  faint [pos 0]: faint, feeble, low, dim, soft, imperceptible, pale
+  watery [pos 0]: watery, diluted, insipid, bland, tasteless, flavorless, watered-down, dilute
+  unconvincing [pos 0]: unconvincing, uncertain, halfhearted, feeble, ineffectual, ineffective, implausible, flimsy, powerless, toothless, inadequate
+  antonyms: strong, robust, sturdy, invulnerable, bold, convincing, powerful
+== easy : found True, meanings 3
+  informal [pos 0]: informal, relaxed, laidback, laid-back, calm, cool, tranquil, stress-free, easy-going, easygoing, comfortable, at ease, easy going
+  comfortable [pos 0]: comfortable, affluent, luxurious, undemanding, leisurely
+  simple [pos 0]: simple, trouble-free, straightforward, effortless, uncomplicated, undemanding, unproblematic, painless
+  antonyms: tense, anxious, hard, difficult
+== hard : found True, meanings 5
+  firm [pos 0]: firm, solid, stiff, rigid, tough, unbreakable, durable, unflexible, inflexible
+  difficult [pos 0]: difficult, awkward, problematical, tricky, tough, demanding, testing, challenging, grueling, arduous, troublesome
+  cruel [pos 0]: cruel, callous, harsh, severe, unkind, tough, brutal, thick-skinned, strict, remorseless, pitiless
+  intense [pos 0]: intense, fast, violent, brutal, fierce, powerful, vigorous, relentless, remorseless
+  intensely [pos 2]: intensely, fast, violently, brutally, fiercely, powerfully, vigorously, rigorously, relentlessly, remorselessly
+  antonyms: soft, easy, kind, gentle, gently
+== clean : found True, meanings 4
+  spotless [pos 0]: spotless, unsoiled, fresh, sparkling, hygienic, sanitary, uncontaminated, unpolluted, sterile, dirt-free, dirt free
+  tidy [pos 0]: tidy, neat, orderly, ship-shape, shipshape, immaculate, spick-and-span, spick and span, ship shape
+  pure [pos 0]: pure, wholesome, untainted, spotless, innocent, virtuous, good, unadulterated, unpolluted
+  wash [pos 3]: wash, scrub, scour, wipe, cleanse, dust, vacuum, launder, mop, polish
+  antonyms: dirty, untidy, slovenly, impure, soil
+== quiet : found True, meanings 10
+  silent [pos 0]: silent, noiseless, inaudible, low, soft, discreet, inobtrusive, unobtrusive, soundless
+  peaceful [pos 0]: peaceful, still, tranquil, uninterrupted, undisturbed, serene, calm, halcyon
+  private [pos 0]: private, discreet, unofficial, off-the-record, confidential, intimate
+  trouble-free [pos 0]: trouble-free, straightforward, uncomplicated, simple, easy, hassle-free
+  relaxing [pos 0]: relaxing, restful, leisurely, peaceful, pleasant, untroubled, relaxed
+  subtle [pos 0]: subtle, discreet, subdued, modest, muted, understated, restrained, inobtrusive, unobtrusive
+  calm [pos 0]: calm, silent, hushed, soft, gentle
+  silence [pos 1]: silence, hush, peace, stillness, tranquility, quietude, no noise, peace and quiet
+  calm [pos 3]: calm, hush, silence, quieten, fall silent, calm down, settle down, become quiet
+  alleviate [pos 3]: alleviate, allay, soothe, assuage, quell, mollify, banish, dispel, still, quieten, calm, ease
+  antonyms: noisy, public, busy, showy, loud, noise, animate, rouse, aggravate, arouse
+== angry : found True, meanings 1
+  annoyed [pos 0]: annoyed, irritated, fuming, mad, livid, irate, heated, cross, furious, incensed, enraged, outraged, infuriated, ireful, wrathful, indignant, choleric, gnashing your teeth
+  antonyms: calm
+== sad : found True, meanings 2
+  unhappy [pos 0]: unhappy, miserable, gloomy, down, blue, wretched, dejected, despondent, desolate, forlorn, sorrowful, melancholy, woeful
+  depressing [pos 0]: depressing, gloomy, miserable, cheerless, heartbreaking, distressing, heart-rending, heartrending, poignant, moving, heart breaking
+  antonyms: happy, cheerful
+== beautiful : found True, meanings 2
+  lovely [pos 0]: lovely, attractive, goodlooking, good-looking, gorgeous, stunning, striking, fine-looking, handsome
+  lovely [pos 0]: lovely, picturesque, scenic, delightful, charming, wonderful, exquisite, pleasing, superb, magnificent
+  antonyms: ugly, unattractive
+== important : found True, meanings 2
+  significant [pos 0]: significant, vital, imperative, central, chief, key, main, essential, principal, critical, crucial, focal, weighty, of great consequence, of great magnitude, of the essence
+  valuable [pos 0]: valuable, worthy, notable, foremost, eminent, influential, high-ranking, prominent
+  antonyms: trivial, insignificant
+== difficult : found True, meanings 4
+  problematic [pos 0]: problematic, hard, tough, trying, grim, challenging, demanding, testing, arduous, tiring, strenuous, grueling, problematical
+  uncomprehensible [pos 0]: uncomprehensible, incomprehensible, unintelligible, obstruse, abstruse, impenetrable, obscure, involved, complicated, complex, intricate
+  hard [pos 0]: hard, tricky, complicated, thorny, complex, intricate, knotty, not easy, easier said than done
+  obstinate [pos 0]: obstinate, stubborn, recalcitrant, intractable, fractious, unmanageable, awkward
+  antonyms: simple, easy, amenable
+== walk : found True, meanings 3
+  gait [pos 1]: gait, pace, tread, stride, way of walking
+  stroll [pos 1]: stroll, saunter, march, amble, hike, promenade
+  saunter [pos 3]: saunter, stroll, amble, march, stride, pace, hike, toddle, totter, stagger, move, go, promenade, perambulate, go on foot
+== walked : found True, meanings 1
+  sauntered [pos 3]: sauntered, strolled, ambled, marched, strode, stridden, paced, hiked, toddled, tottered, staggered, moved, went, gone, promenaded, perambulated, go on foot
+== say : found True, meanings 5
+  approximately [pos 2]: approximately, roughly, about, around, give or take, round about, in the region of, at a guess
+  opinion [pos 1]: opinion, pennorth, pennyworth, input, chance, turn, opportunity, voice, expression
+  voice [pos 1]: voice, expression, influence, input, involvement, participation, right to be heard
+  speak [pos 3]: speak, utter, articulate, declare, pronounce, state, cry, shout, verbalize, answer, reply, exclaim
+  reveal [pos 3]: reveal, tell, disclose, express, display, impart, give away
+  antonyms: exactly
+== said : found True, meanings 3
+  supposed [pos 0]: supposed, thought, whispered, alleged, held, believed, understood, assumed, aforesaid, aforementioned
+  spoke [pos 3]: spoke, spoken, uttered, articulated, declared, pronounced, stated, cried, shouted, verbalized, answered, replied, exclaimed
+  revealed [pos 3]: revealed, told, disclosed, expressed, displayed, imparted, give away
+== make : found True, meanings 16
+  brand [pos 1]: brand, type, kind, style, variety, mark, sort
+  create [pos 3]: create, build, construct, craft, formulate, compose, fashion, creäte
+  cook [pos 3]: cook, prepare, concoct, produce, create, bake, brew, throw together, rustle up, creäte
+  cause [pos 3]: cause, create, effect, generate, occasion, render, bring about, give rise to, creäte
+  force [pos 3]: force, compel, pressurize, pressure, command, cause, oblige, constrain, require
+  become [pos 3]: become, be, am, are, turn into, change into
+  reach [pos 3]: reach, attain, get to, make it to, get as far as, arrive at
+  assemble [pos 3]: assemble, put together, make up, put up, knock together, cobble together
+  manufacture [pos 3]: manufacture, yield, present, produce, fabricate, turn out, churn out
+  earn [pos 3]: earn, get, receive, bring in, take home, get paid
+  render [pos 3]: render, cause to feel, engender a feeling of
+  force to [pos 3]: force to, compel to, pressurize somebody into, tell somebody to, command somebody to, cause somebody to, give somebody no option but to
+  appoint [pos 3]: appoint, elect, designate, nominate, name, give somebody the job of, promote to
+  manage [pos 3]: manage, accomplish, finish, meet, do, find time for, fit in
+  achieve [pos 3]: achieve, succeed, get into, get on to, progress to, be selected for
+  form [pos 3]: form, constitute, comprise, be, am, are, make up, add up to
+  antonyms: destroy, ask, dismantle, consume, spend, miss
+== made : found True, meanings 16
+  complete [pos 0]: complete, completed, ended, finished, thru, through, ready, prepared
+  created [pos 3]: created, built, constructed, crafted, formulated, composed, fashioned, creäte
+  cooked [pos 3]: cooked, prepared, concocted, produced, created, baked, brewed, throw together, rustle up, creäte
+  caused [pos 3]: caused, created, effected, generated, occasioned, rendered, bring about, give rise to, creäte
+  forced [pos 3]: forced, compelled, pressurized, pressured, commanded, caused, obliged, constrained, required
+  became [pos 3]: became, become, was, were, been, turn into, change into
+  reached [pos 3]: reached, attained, get to, make it to, get as far as, arrive at
+  assembled [pos 3]: assembled, put together, make up, put up, knock together, cobble together
+  manufactured [pos 3]: manufactured, yielded, presented, produced, fabricated, turn out, churn out
+  earnt [pos 3]: earnt, earned, got, gotten, received, bring in, take home, get paid
+  rendered [pos 3]: rendered, cause to feel, engender a feeling of
+  force to [pos 3]: force to, compel to, pressurize somebody into, tell somebody to, command somebody to, cause somebody to, give somebody no option but to
+  appointed [pos 3]: appointed, elected, designated, nominated, named, give somebody the job of, promote to
+  managed [pos 3]: managed, accomplished, finished, met, did, done, find time for, fit in
+  achieved [pos 3]: achieved, succeeded, get into, get on to, progress to, be selected for
+  formed [pos 3]: formed, constituted, comprised, was, were, been, make up, add up to
+  antonyms: destroyed, asked, dismantled, consumed, spent, missed
+== think : found True, meanings 5
+  reason [pos 3]: reason, contemplate, reflect, ponder, deliberate, consider, meditate, ruminate, cogitate, mull over, weigh up
+  believe [pos 3]: believe, feel, consider, deem, judge, agree, suppose, assume, imagine, sense, reflect
+  remember [pos 3]: remember, retrieve, recall, recollect, call back, call up
+  cogitate [pos 3]: cogitate, cerebrate
+  opine [pos 3]: opine, suppose, imagine, reckon, guess
+  antonyms: act, doubt
+== thought : found True, meanings 9
+  supposed [pos 0]: supposed, believed, assumed, alleged, understood, rumored, said, held
+  consideration [pos 1]: consideration, contemplation, thinking, deliberation, attention, reflection, meditation
+  idea [pos 1]: idea, notion, brainwave, inspiration, concept, belief, theory, opinion, plan, conception, brain wave
+  philosophy [pos 1]: philosophy, thinking, planning, concept, design, ideas, notions, accepted wisdom
+  reasoned [pos 3]: reasoned, contemplated, reflected, pondered, deliberated, considered, meditated, ruminated, cogitated, mull over, weigh up
+  believed [pos 3]: believed, felt, considered, deemed, judged, agreed, supposed, assumed, imagined, sensed, reflected
+  remembered [pos 3]: remembered, retrieved, recalled, recollected, call back, call up
+  cogitated [pos 3]: cogitated, cerebrated
+  opined [pos 3]: opined, supposed, imagined, reckoned, guessed
+  antonyms: known, acted, doubted
+== help : found True, meanings 4
+  assistance [pos 1]: assistance, aid, benefit, support, service, relief, comfort, advantage, succor, good thing
+  aid [pos 3]: aid, assist, facilitate, help out, lend a hand, be of assistance, rally round
+  relieve [pos 3]: relieve, improve, ameliorate, alleviate, ease, amend, better, make easier
+  avoid [pos 3]: avoid, evade, stop, prevent, dodge, refrain from
+  antonyms: hindrance, hinder, worsen
+== helping : found True, meanings 4
+  serving [pos 1]: serving, plateful, portion, ration, selection
+  aiding [pos 3]: aiding, assisting, facilitating, help out, lend a hand, be of assistance, rally round
+  relieving [pos 3]: relieving, improving, ameliorating, alleviating, easing, amending, bettering, make easier
+  avoiding [pos 3]: avoiding, evading, stopping, preventing, dodging, refrain from
+  antonyms: hindering, worsening
+== show : found True, meanings 7
+  demonstration [pos 1]: demonstration, display, expression, illustration, confirmation, appearance, indication, spectacle
+  performance [pos 1]: performance, musical, play, movie, program, act, entertainment, showing, presentation, viewing, screening, film, TV show, radio show
+  fair [pos 1]: fair, fête, fete, exhibition, tradeshow, event, display, agricultural show, fashion show, flower show, county show, trade show
+  present [pos 3]: present, display, exhibit, expose, disclose, indicate, reveal, bare, parade, flaunt, flourish, show off, put under somebody's nose, put on view, let somebody see
+  appear [pos 3]: appear, surface, stand out, stick out, show up, catch the eye
+  accompany [pos 3]: accompany, take, guide, direct, point, steer
+  prove [pos 3]: prove, illustrate, demonstrate, confirm, indicate, establish, explain, teach, be evidence for, give you an idea about, point out, spell out
+  antonyms: hide, disprove
+== begin : found True, meanings 1
+  start [pos 3]: start, commence, instigate, initiate, activate, create, open, launch, inaugurate, originate, arise, start on, start in on, set in motion, embark on, set in train, start the ball rolling, get underway, kick off, get down to, get to, set off, make a start, get down to it, get to it, come into being, set out, bring into being, set up, start off, creäte
+  antonyms: end, finish
+== began : found True, meanings 1
+  started [pos 3]: started, commenced, instigated, initiated, activated, created, opened, launched, inaugurated, originated, arose, start on, start in on, set in motion, embark on, set in train, start the ball rolling, get underway, kick off, get down to, get to, set off, make a start, get down to it, get to it, come into being, set out, bring into being, set up, start off, creäte
+  antonyms: ended, finished
+== idea : found True, meanings 5
+  impression [pos 1]: impression, knowledge, awareness, inkling, clue, hint, indication, notion, sense, appreciation, conception, understanding, image, picture, sketch, outline, concept, perception, feeling, thought, anticipation
+  gist [pos 1]: gist, precis, précis, outline, sketch, snapshot, overview, summary, snap shot
+  thought [pos 1]: thought, design, plan, scheme, suggestion, proposal, initiative, inspiration, brainchild, brainstorm, brainwave, notion, solution, brain child, brain storm, brain wave
+  belief [pos 1]: belief, opinion, view, vision, picture, concept, notion, theory, inkling, suspicion
+  objective [pos 1]: objective, plan, aim, object, goal, intention, intent, purpose, point
+== problem : found True, meanings 4
+  problematic [pos 0]: problematic, tricky, unruly, badly-behaved, delinquent, difficult, badly behaved
+  difficulty [pos 1]: difficulty, setback, hitch, drawback, glitch, hindrance, catch, obstruction, snag, obstacle
+  puzzle [pos 1]: puzzle, question, conundrum, challenge, poser, aenigma, enigma, riddle
+  difficulty [pos 1]: difficulty, trouble, crisis, dilemma, predicament, quandary
+  antonyms: easy
+== children : found True, meanings 6
+  broods [pos 1]: broods, offspring, families, progenies, kids
+  youngsters [pos 1]: youngsters, kids, teen-agers, teenagers, teens, adolescents, youths, juveniles, young person
+  babies [pos 1]: babies, infants, newborns, toddlers, preschoolers, nurslings, neonates
+  results [pos 1]: results, products, outcomes, creations
+  offspring [pos 1]: offspring, descendants
+  babies [pos 1]: babies, childish person, innocent person, immature person
+== mistake : found True, meanings 3
+  error [pos 1]: error, fault, blunder, slipup, slip-up, slip, gaffe, inaccuracy, oversight, misstep, blooper, lapse, muddle, bloomer, misprint, miscalculation, faux pas
+  confound [pos 3]: confound, mix, misidentify, confuse with, take for, mix up with, muddle up
+  misunderstand [pos 3]: misunderstand, misjudge, misinterpret, misconstrue, underestimate, confuse, misapprehend, miscalculate, fail to appreciate
+  antonyms: recognize, appreciate, understand
+== answer : found True, meanings 4
+  response [pos 1]: response, reply, reaction, riposte, rejoinder, retort
+  solution [pos 1]: solution, key, resolution, remedy, way out
+  reply [pos 3]: reply, respond, react, re-join, rejoin, counter, retort, come back with
+  solve [pos 3]: solve, satisfy, resolve, fulfill, fulfil, meet, remedy, lay to rest
+  antonyms: question, enquiry, inquiry
+== friend : found True, meanings 4
+  acquaintance [pos 1]: acquaintance, contact, colleague, associate, comrade, workmate
+  pal [pos 1]: pal, buddy, companion, acquaintance, comrade, chum, mate
+  ally [pos 1]: ally, associate, colleague, comrade, supporter, helper, well-wisher, collaborator
+  supporter [pos 1]: supporter, protagonist, champion, admirer, booster
+  antonyms: stranger, foe, rival
+== story : found True, meanings 9
+  floor [pos 1]: floor, level, section, division, landing, tier, layer
+  lie [pos 1]: lie, fib, untruth, falsehood, whopper, porky, barefaced lie
+  account [pos 1]: account, report, version, statement, description
+  tale [pos 1]: tale, narrative, account, yarn, legend, fairytale, chronicle, anecdote
+  rumor [pos 1]: rumor, word, gossip, report, hearsay, buzz
+  article [pos 1]: article, piece, feature, report, item, scoop
+  report [pos 1]: report, account, news report, write up
+  floor [pos 1]: floor, level
+  history [pos 1]: history, account, chronicle

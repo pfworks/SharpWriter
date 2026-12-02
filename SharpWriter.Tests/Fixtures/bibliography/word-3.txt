@@ -1,0 +1,66 @@
+== APA (Word says APA)
+  cite Fiv: (Aa, Bb, Cc, Dd, & Ee, 2001)
+  cite Sx: (Ff, et al., 2002)
+  cite Ei: (La, et al., 2003)
+  bib: Aa, A., Bb, B., Cc, C., Dd, D., & Ee, E. (2001). *Five.* X: Y.
+  bib: Ff, F., Gg, G., Hh, H., Ii, I., Jj, J., & Kk, K. (2002). *Six.* X: Y.
+  bib: La, A., Lb, B., Lc, C., Ld, D., Le, E., Lf, F., . . . Lh, H. (2003). *Eight.* X: Y.
+== Chicago (Word says Chicago)
+  cite Fiv: (Aa, et al. 2001)
+  cite Sx: (Ff, et al. 2002)
+  cite Ei: (La, et al. 2003)
+  bib: Aa, Ann, Ben Bb, Cat Cc, Dan Dd, and Eve Ee. 2001. *Five.* X: Y.
+  bib: Ff, Fay, Gus Gg, Hal Hh, Ida Ii, Jo Jj, and Kit Kk. 2002. *Six.* X: Y.
+  bib: La, A, B Lb, C Lc, D Ld, E Le, F Lf, G Lg, and H Lh. 2003. *Eight.* X: Y.
+== GB7714 (Word says GB7714)
+  cite Fiv: (Aa, et al., 2001)
+  cite Sx: (Ff, et al., 2002)
+  cite Ei: (La, et al., 2003)
+  bib: Aa, Ann, et al. 2001. *Five. *X : Y, 2001.
+  bib: Ff, Fay, et al. 2002. *Six. *X : Y, 2002.
+  bib: La, A, et al. 2003. *Eight. *X : Y, 2003.
+== Harvard - Anglia (Word says Harvard - Anglia)
+  cite Fiv: (Aa, et al., 2001)
+  cite Sx: (Ff, et al., 2002)
+  cite Ei: (La, et al., 2003)
+  bib: Aa, A. et al., 2001. *Five. *X: Y.
+  bib: Ff, F. et al., 2002. *Six. *X: Y.
+  bib: La, A. et al., 2003. *Eight. *X: Y.
+== IEEE (Word says IEEE)
+  cite Fiv: [1]
+  cite Sx: [2]
+  cite Ei: [3]
+  bib: [1] 
+  bib: A. Aa, B. Bb, C. Cc, D. Dd and E. Ee, Five, X: Y, 2001. 
+  bib: [2] 
+  bib: F. Ff, G. Gg, H. Hh, I. Ii, J. Jj and K. Kk, Six, X: Y, 2002. 
+  bib: [3] 
+  bib: A. La, B. Lb, C. Lc, D. Ld, E. Le, F. Lf, G. Lg and H. Lh, Eight, X: Y, 2003. 
+== ISO 690 - First Element and Date (Word says ISO 690 - First Element and Date)
+  cite Fiv: (Aa, et al., 2001)
+  cite Sx: (Ff, et al., 2002)
+  cite Ei: (La, et al., 2003)
+  bib: Aa, Ann, et al. 2001. *Five. *X : Y, 2001.
+  bib: Ff, Fay, et al. 2002. *Six. *X : Y, 2002.
+  bib: La, A, et al. 2003. *Eight. *X : Y, 2003.
+== ISO 690 - Numerical Reference (Word says ISO 690 - Numerical Reference)
+  cite Fiv: (1)
+  cite Sx: (2)
+  cite Ei: (3)
+  bib: 1. Aa, Ann, et al. *Five. *X : Y, 2001.
+  bib: 2. Ff, Fay, et al. *Six. *X : Y, 2002.
+  bib: 3. La, A, et al. *Eight. *X : Y, 2003.
+== MLA (Word says MLA)
+  cite Fiv: (Aa, Bb and Cc)
+  cite Sx: (Ff, Gg and Hh)
+  cite Ei: (La, Lb and Lc)
+  bib: Aa, Ann, et al. *Five*. X: Y, 2001.
+  bib: Ff, Fay, et al. *Six*. X: Y, 2002.
+  bib: La, A, et al. *Eight*. X: Y, 2003.
+== Turabian (Word says Turabian)
+  cite Fiv: (Aa, et al. 2001)
+  cite Sx: (Ff, et al. 2002)
+  cite Ei: (La, et al. 2003)
+  bib: Aa, Ann, Ben Bb, Cat Cc, Dan Dd, and Eve Ee. *Five.* X: Y, 2001.
+  bib: Ff, Fay, Gus Gg, Hal Hh, Ida Ii, Jo Jj, and Kit Kk. *Six.* X: Y, 2002.
+  bib: La, A, et al. *Eight.* X: Y, 2003.

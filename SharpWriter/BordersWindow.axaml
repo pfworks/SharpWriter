@@ -1,0 +1,86 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.BordersWindow"
+                        Title="Borders and Shading"
+                        Width="500"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Text="Borders and Shading" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <Button Grid.Column="1" Content="OK" Classes="default" Click="OnOk"/>
+        <Button Grid.Column="2" Content="Cancel" Click="OnDialogCloseClick"/>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <Grid Margin="16,12,16,12" ColumnDefinitions="*,16,190">
+      <StackPanel Grid.Column="0" Spacing="8">
+        <TextBlock Text="Setting"/>
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <RadioButton Name="NoneBox" GroupName="setting" Content="_None" IsCheckedChanged="OnSetting"/>
+          <RadioButton Name="BoxBox" GroupName="setting" Content="_Box" IsCheckedChanged="OnSetting"/>
+          <RadioButton Name="CustomBox" GroupName="setting" Content="_Custom" IsCheckedChanged="OnSetting"/>
+        </StackPanel>
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto">
+          <CheckBox Grid.Row="0" Grid.Column="0" Name="TopBox" Content="_Top" IsCheckedChanged="OnSide"/>
+          <CheckBox Grid.Row="0" Grid.Column="1" Name="BottomBox" Content="B_ottom" IsCheckedChanged="OnSide"/>
+          <CheckBox Grid.Row="1" Grid.Column="0" Name="LeftBox" Content="_Left" IsCheckedChanged="OnSide"/>
+          <CheckBox Grid.Row="1" Grid.Column="1" Name="RightBox" Content="_Right" IsCheckedChanged="OnSide"/>
+        </Grid>
+
+        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto">
+          <TextBlock Grid.Row="0" Grid.Column="0" Text="Style:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+          <ComboBox Grid.Row="0" Grid.Column="1" Name="StyleBox" HorizontalAlignment="Stretch" SelectionChanged="OnPicked"/>
+          <TextBlock Grid.Row="1" Grid.Column="0" Text="Width:" VerticalAlignment="Center" Margin="0,6,10,0"/>
+          <ComboBox Grid.Row="1" Grid.Column="1" Name="WidthBox" HorizontalAlignment="Stretch" Margin="0,6,0,0" SelectionChanged="OnPicked"/>
+          <TextBlock Grid.Row="2" Grid.Column="0" Text="Colour:" VerticalAlignment="Center" Margin="0,6,10,0"/>
+          <Button Grid.Row="2" Grid.Column="1" Name="ColourButton" Margin="0,6,0,0" Click="OnColour" HorizontalAlignment="Stretch">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Border Name="ColourSwatch" Width="14" Height="14" BorderThickness="1" BorderBrush="{DynamicResource SwChromeBorder}"/>
+              <TextBlock Name="ColourText"/>
+            </StackPanel>
+          </Button>
+        </Grid>
+
+        <Border Classes="rule"/>
+        <TextBlock Text="Shading"/>
+        <Button Name="FillButton" Click="OnFill" HorizontalAlignment="Left" MinWidth="150">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Border Name="FillSwatch" Width="14" Height="14" BorderThickness="1" BorderBrush="{DynamicResource SwChromeBorder}"/>
+            <TextBlock Name="FillText"/>
+          </StackPanel>
+        </Button>
+      </StackPanel>
+
+      <StackPanel Grid.Column="2" Spacing="6">
+        <TextBlock Text="Preview"/>
+        <Border BorderBrush="{DynamicResource SwChromeBorder}" BorderThickness="1" Height="190" ClipToBounds="True">
+          <local:DocumentEditor Name="Preview" Focusable="False" IsHitTestVisible="False"/>
+        </Border>
+        <TextBlock Classes="dim" TextWrapping="Wrap" FontSize="11"
+                   Text="Paragraphs side by side with the same borders and shading share one box."/>
+      </StackPanel>
+    </Grid>
+  </DockPanel>
+</local:DialogWindowBase>

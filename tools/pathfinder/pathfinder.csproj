@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Builds the Pathfinder libraries' data from the community Foundry VTT data (Phase 37). Not shipped: its output is. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>pathfinder</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="YamlDotNet" Version="15.1.2" />
+  </ItemGroup>
+
+  <!-- The stat block and library model, so entries are written in the shape the app reads. -->
+  <ItemGroup>
+    <Compile Include="..\..\SharpWriter\Model\*.cs" LinkBase="Model" />
+  </ItemGroup>
+
+</Project>

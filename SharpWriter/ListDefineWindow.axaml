@@ -1,0 +1,80 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.ListDefineWindow"
+                        Title="Define New Multilevel List"
+                        Width="620"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Name="TitleText" Text="Define New Multilevel List" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <Button Grid.Column="1" Name="OkButton" Content="OK" Classes="default" Click="OnOk"/>
+        <Button Grid.Column="2" Content="Cancel" Click="OnDialogCloseClick"/>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,12,16,12" Spacing="10">
+      <Grid ColumnDefinitions="Auto,14,*">
+        <StackPanel Grid.Column="0" Spacing="4">
+          <TextBlock Text="Level:"/>
+          <ListBox Name="LevelList" Width="60" Height="250" SelectionChanged="OnLevelPicked"/>
+        </StackPanel>
+
+        <Grid Grid.Column="2" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+          <TextBlock Grid.Row="0" Text="Number style:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+          <ComboBox Grid.Row="0" Grid.Column="1" Name="StyleBox" HorizontalAlignment="Stretch" SelectionChanged="OnPickEdited"/>
+          <TextBlock Grid.Row="1" Text="Number format:" VerticalAlignment="Center" Margin="0,8,10,0"/>
+          <TextBox Grid.Row="1" Grid.Column="1" Name="PatternBox" Margin="0,8,0,0" TextChanged="OnTypeEdited"
+                   ToolTip.Tip="%1 is level 1's number, %2 level 2's, and so on: %1.%2. shows 3.2."/>
+          <TextBlock Grid.Row="2" Text="Bullet:" VerticalAlignment="Center" Margin="0,8,10,0"/>
+          <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+            <Button Name="SymbolButton" Content="_Symbol..." Click="OnSymbol"/>
+            <TextBlock Name="FontText" VerticalAlignment="Center" Classes="dim"/>
+          </StackPanel>
+          <TextBlock Grid.Row="3" Text="Start at:" VerticalAlignment="Center" Margin="0,8,10,0"/>
+          <TextBox Grid.Row="3" Grid.Column="1" Name="StartBox" Width="70" HorizontalAlignment="Left" Margin="0,8,0,0" TextChanged="OnTypeEdited"/>
+          <TextBlock Grid.Row="4" Text="Number at:" VerticalAlignment="Center" Margin="0,8,10,0"/>
+          <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+            <TextBox Name="NumberAtBox" Width="70" TextChanged="OnTypeEdited" ToolTip.Tip="From the paragraph's left indent: inches, or with cm, mm or pt"/>
+            <ComboBox Name="AlignBox" Width="110" SelectionChanged="OnPickEdited"/>
+          </StackPanel>
+          <TextBlock Grid.Row="5" Text="Text indent at:" VerticalAlignment="Center" Margin="0,8,10,0"/>
+          <TextBox Grid.Row="5" Grid.Column="1" Name="TextAtBox" Width="70" HorizontalAlignment="Left" Margin="0,8,0,0" TextChanged="OnTypeEdited"/>
+          <CheckBox Grid.Row="6" Grid.Column="1" Name="LegalBox" Content="_Legal style numbering (1.1 whatever the levels above)" Margin="0,8,0,0" IsCheckedChanged="OnCheckEdited"/>
+          <TextBlock Grid.Row="7" Grid.ColumnSpan="2" Name="ProblemText" Classes="dim" Foreground="#C00000" Margin="0,8,0,0" TextWrapping="Wrap"/>
+        </Grid>
+      </Grid>
+
+      <Grid ColumnDefinitions="Auto,*">
+        <TextBlock Grid.Column="0" Text="Save as a list style named:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        <TextBox Grid.Column="1" Name="NameBox" Watermark="Optional: offered first in the gallery; changing it changes every list of it"/>
+      </Grid>
+
+      <TextBlock Text="Preview" FontWeight="SemiBold"/>
+      <Border BorderBrush="{DynamicResource SwChromeBorder}" BorderThickness="1" Padding="8" Background="White">
+        <Canvas Name="PreviewCanvas" Height="170" ClipToBounds="True"/>
+      </Border>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

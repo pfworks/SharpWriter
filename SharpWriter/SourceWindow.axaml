@@ -1,0 +1,51 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.SourceWindow"
+                        Title="Create Source"
+                        Width="520"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Name="TitleText" Text="Create Source" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <Button Grid.Column="1" Name="OkButton" Content="OK" Classes="default" Click="OnOk"/>
+        <Button Grid.Column="2" Content="Cancel" Click="OnDialogCloseClick"/>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,12,16,12" Spacing="8">
+      <Grid ColumnDefinitions="130,*">
+        <TextBlock Text="Type of source:" VerticalAlignment="Center"/>
+        <ComboBox Grid.Column="1" Name="TypeBox" HorizontalAlignment="Stretch" SelectionChanged="OnTypeChanged"/>
+      </Grid>
+      <Grid Name="FieldsGrid" ColumnDefinitions="130,*"/>
+      <TextBlock Classes="dim" TextWrapping="Wrap"
+                 Text="Names as Last, First Middle, with a semicolon between people: Smith, John A.; Brown, Ann."/>
+      <Grid ColumnDefinitions="130,*">
+        <TextBlock Text="Tag name:" VerticalAlignment="Center"/>
+        <TextBox Grid.Column="1" Name="TagBox" Watermark="made from the author and year"/>
+      </Grid>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

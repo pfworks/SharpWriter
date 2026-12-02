@@ -1,0 +1,28 @@
+# Build output
+bin/
+obj/
+publish/
+
+# Editor / IDE
+.vs/
+.idea/
+*.user
+*.suo
+
+# Backups
+*.bak
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Written by the export harness's float check wherever it is pointed
+float-*.docx
+float-*.pdf
+float-*.rtf
+
+# The tour video: 24 MB, rebuilt by dotnet run --project tools/video
+docs/SharpWriter-Tour.mp4
+
+# The user's own session note
+resume.txt.txt

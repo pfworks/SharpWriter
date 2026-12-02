@@ -1,0 +1,856 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:SharpWriter"
+        xmlns:ttm="clr-namespace:SharpWriter.TextMode"
+        x:Class="SharpWriter.MainWindow"
+        Title="#Writer - Document1"
+        Icon="/Assets/sharpwriter.ico"
+        Width="900" Height="650"
+        WindowStartupLocation="CenterScreen"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome"
+        ExtendClientAreaTitleBarHeightHint="-1"
+        Background="{DynamicResource SwChromeBackground}">
+
+  <!-- Startup palette lives in App.axaml (Application.Resources) so dialog
+       windows resolve the same DynamicResources. ApplyTheme() swaps them at
+       runtime and every DynamicResource below follows automatically. -->
+
+  <Window.Styles>
+    <!-- ================= Title bar buttons ================= -->
+    <Style Selector="Button.chromebtn">
+      <Setter Property="Width" Value="44"/>
+      <Setter Property="Height" Value="28"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Margin" Value="0"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="CornerRadius" Value="0"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource SwTitleForeground}"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.chromebtn /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="CornerRadius" Value="0"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="Button.chromebtn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SwChromeHover}"/>
+      <Setter Property="TextBlock.Foreground" Value="{DynamicResource SwTitleForeground}"/>
+    </Style>
+    <Style Selector="Button.chromebtn:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SwAccent}"/>
+      <Setter Property="TextBlock.Foreground" Value="{DynamicResource SwAccentForeground}"/>
+    </Style>
+    <Style Selector="Button.closebtn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#C42B1C"/>
+      <Setter Property="TextBlock.Foreground" Value="#FFFFFF"/>
+    </Style>
+    <Style Selector="Button.closebtn:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#8E1F14"/>
+      <Setter Property="TextBlock.Foreground" Value="#FFFFFF"/>
+    </Style>
+
+    <!-- ================= Menus ================= -->
+    <Style Selector="Menu">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource SwChromeForeground}"/>
+      <Setter Property="FontFamily" Value="{DynamicResource SwChromeFontFamily}"/>
+    </Style>
+    <Style Selector="MenuItem">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource SwChromeForeground}"/>
+      <Setter Property="FontFamily" Value="{DynamicResource SwChromeFontFamily}"/>
+      <Setter Property="CornerRadius" Value="0"/>
+    </Style>
+    <!-- Top-level headers: highlight on hover / while open -->
+    <Style Selector="Menu > MenuItem:pointerover /template/ Border#PART_LayoutRoot">
+      <Setter Property="Background" Value="{DynamicResource SwAccent}"/>
+    </Style>
+    <Style Selector="Menu > MenuItem:selected /template/ Border#PART_LayoutRoot">
+      <Setter Property="Background" Value="{DynamicResource SwAccent}"/>
+    </Style>
+    <Style Selector="Menu > MenuItem:open /template/ Border#PART_LayoutRoot">
+      <Setter Property="Background" Value="{DynamicResource SwAccent}"/>
+    </Style>
+    <Style Selector="Menu > MenuItem:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource SwAccentForeground}"/>
+    </Style>
+    <Style Selector="Menu > MenuItem:open">
+      <Setter Property="Foreground" Value="{DynamicResource SwAccentForeground}"/>
+    </Style>
+    <!-- Dropdown items -->
+    <Style Selector="MenuItem MenuItem">
+      <Setter Property="Foreground" Value="{DynamicResource SwPopupForeground}"/>
+    </Style>
+    <Style Selector="MenuItem MenuItem:pointerover /template/ Border#PART_LayoutRoot">
+      <Setter Property="Background" Value="{DynamicResource SwAccent}"/>
+    </Style>
+    <Style Selector="MenuItem MenuItem:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource SwAccentForeground}"/>
+    </Style>
+    <Style Selector="MenuFlyoutPresenter">
+      <Setter Property="Background" Value="{DynamicResource SwPopupBackground}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource SwChromeBorder}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="0"/>
+    </Style>
+
+    <!-- The colour pickers' flyout, matching the menus. -->
+    <Style Selector="FlyoutPresenter">
+      <Setter Property="Background" Value="{DynamicResource SwPopupBackground}"/>
+      <Setter Property="Foreground" Value="{DynamicResource SwPopupForeground}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource SwChromeBorder}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="0"/>
+      <Setter Property="Padding" Value="0"/>
+    </Style>
+    <!-- Scoped to a class so it cannot reach the swatch buttons, whose whole
+         job is to show their own colour. -->
+    <Style Selector="Button.flyout-action">
+      <Setter Property="Height" Value="26"/>
+      <Setter Property="CornerRadius" Value="0"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Background" Value="{DynamicResource SwChromeBackground}"/>
+      <Setter Property="Foreground" Value="{DynamicResource SwChromeForeground}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource SwChromeBorder}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style Selector="Button.flyout-action /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="CornerRadius" Value="0"/>
+    </Style>
+    <Style Selector="Button.flyout-action:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SwChromeHover}"/>
+      <Setter Property="TextBlock.Foreground" Value="{DynamicResource SwChromeForeground}"/>
+    </Style>
+    <Style Selector="MenuItem Separator">
+      <Setter Property="Background" Value="{DynamicResource SwSeparator}"/>
+      <Setter Property="Height" Value="1"/>
+      <Setter Property="Margin" Value="4,3"/>
+    </Style>
+
+    <!-- ================= Toolbar ================= -->
+    <Style Selector="Border#ToolbarBorder Button">
+      <Setter Property="MinWidth" Value="32"/>
+      <Setter Property="Height" Value="26"/>
+      <Setter Property="Margin" Value="1"/>
+      <Setter Property="Padding" Value="6,3"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="CornerRadius" Value="0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource SwChromeBorder}"/>
+      <Setter Property="Foreground" Value="{DynamicResource SwChromeForeground}"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Border#ToolbarBorder Button /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="CornerRadius" Value="0"/>
+    </Style>
+    <Style Selector="Border#ToolbarBorder Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SwChromeHover}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource SwChromeBorder}"/>
+      <Setter Property="TextBlock.Foreground" Value="{DynamicResource SwChromeForeground}"/>
+    </Style>
+    <Style Selector="Border#ToolbarBorder Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SwAccent}"/>
+      <Setter Property="TextBlock.Foreground" Value="{DynamicResource SwAccentForeground}"/>
+    </Style>
+
+    <Style Selector="Border#ToolbarBorder ToggleButton">
+      <Setter Property="MinWidth" Value="28"/>
+      <Setter Property="Height" Value="26"/>
+      <Setter Property="Margin" Value="1"/>
+      <Setter Property="Padding" Value="5,3"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="CornerRadius" Value="0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource SwChromeBorder}"/>
+      <Setter Property="Foreground" Value="{DynamicResource SwChromeForeground}"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Border#ToolbarBorder ToggleButton /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="CornerRadius" Value="0"/>
+    </Style>
+    <Style Selector="Border#ToolbarBorder ToggleButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SwChromeHover}"/>
+      <Setter Property="TextBlock.Foreground" Value="{DynamicResource SwChromeForeground}"/>
+    </Style>
+    <Style Selector="Border#ToolbarBorder ToggleButton:checked /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SwAccent}"/>
+      <Setter Property="TextBlock.Foreground" Value="{DynamicResource SwAccentForeground}"/>
+    </Style>
+    <Style Selector="Border#ToolbarBorder ToggleButton:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SwAccent}"/>
+      <Setter Property="TextBlock.Foreground" Value="{DynamicResource SwAccentForeground}"/>
+    </Style>
+
+    <!-- Plain toolbar buttons (the colour pickers) match the toggles, minus the
+         checked states — a picker opens a flyout rather than staying pressed. -->
+    <Style Selector="Border#ToolbarBorder Button">
+      <Setter Property="MinWidth" Value="28"/>
+      <Setter Property="Height" Value="26"/>
+      <Setter Property="Margin" Value="1"/>
+      <Setter Property="Padding" Value="5,3"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="CornerRadius" Value="0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource SwChromeBorder}"/>
+      <Setter Property="Foreground" Value="{DynamicResource SwChromeForeground}"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Border#ToolbarBorder Button /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="CornerRadius" Value="0"/>
+    </Style>
+    <Style Selector="Border#ToolbarBorder Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SwChromeHover}"/>
+      <Setter Property="TextBlock.Foreground" Value="{DynamicResource SwChromeForeground}"/>
+    </Style>
+
+    <Style Selector="Border#ToolbarBorder ComboBox">
+      <Setter Property="Height" Value="26"/>
+      <Setter Property="Margin" Value="2,0"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="CornerRadius" Value="0"/>
+      <Setter Property="Background" Value="{DynamicResource SwChromeBackground}"/>
+      <Setter Property="Foreground" Value="{DynamicResource SwChromeForeground}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource SwChromeBorder}"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="ComboBoxItem">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource SwPopupForeground}"/>
+      <Setter Property="CornerRadius" Value="0"/>
+    </Style>
+
+    <!-- Toolbar separator -->
+    <Style Selector="Border.toolbar-sep">
+      <Setter Property="Width" Value="1"/>
+      <Setter Property="Height" Value="20"/>
+      <Setter Property="Margin" Value="4,3"/>
+      <Setter Property="Background" Value="{DynamicResource SwSeparator}"/>
+    </Style>
+
+  </Window.Styles>
+
+  <DockPanel>
+    <!-- Title Bar (custom, so it can follow the theme) -->
+    <Border Name="TitleBarBorder" DockPanel.Dock="Top"
+            Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnTitleBarPressed"
+            DoubleTapped="OnTitleBarDoubleTapped">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0" VerticalAlignment="Center"
+                   FontFamily="{DynamicResource SwChromeFontFamily}"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Name="TitleText"
+                   Text="{Binding $parent[Window].Title}"
+                   FontSize="12" VerticalAlignment="Center"
+                   TextTrimming="CharacterEllipsis"
+                   FontFamily="{DynamicResource SwChromeFontFamily}"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <StackPanel Grid.Column="2" Orientation="Horizontal">
+          <Button Name="BtnMinimize" Classes="chromebtn" Content="&#x2500;"
+                  ToolTip.Tip="Minimize" Click="OnMinimizeWindow"/>
+          <Button Name="BtnMaximize" Classes="chromebtn" Content="&#x25A1;"
+                  ToolTip.Tip="Maximize" Click="OnMaximizeWindow"/>
+          <Button Name="BtnClose" Classes="chromebtn closebtn" Content="&#x2715;"
+                  ToolTip.Tip="Close" Click="OnCloseWindow"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- Menu Bar -->
+    <Border Name="MenuBarBorder" DockPanel.Dock="Top"
+            Background="{DynamicResource SwChromeBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1">
+      <Menu Name="MainMenu" Background="Transparent">
+        <MenuItem Header="_File">
+          <MenuItem Header="_New" Click="OnNew" InputGesture="Ctrl+N"/>
+          <MenuItem Header="Ne_w from Template..." Click="OnNewFromTemplate"/>
+          <MenuItem Header="New Adv_enture">
+            <MenuItem Header="_D&amp;D 5e (SRD 5.2)" Click="OnNewAdventure" Tag="dnd5e-srd5.2"/>
+            <MenuItem Header="D_CC RPG" Click="OnNewAdventure" Tag="dcc-rpg"/>
+            <MenuItem Header="_Pathfinder 1e (OGL)" Click="OnNewAdventure" Tag="pf1-ogl"/>
+            <MenuItem Header="Pathfinder 2e _Legacy (OGL)" Click="OnNewAdventure" Tag="pf2-legacy-ogl"/>
+            <MenuItem Header="Pathfinder 2e _Remaster (ORC)" Click="OnNewAdventure" Tag="pf2-remaster-orc"/>
+          </MenuItem>
+          <MenuItem Header="_Open..." Click="OnOpen" InputGesture="Ctrl+O"/>
+          <MenuItem Header="_Save" Click="OnSave" InputGesture="Ctrl+S"/>
+          <MenuItem Header="Save _As..." Click="OnSaveAs"/>
+          <MenuItem Header="Save as Te_mplate..." Click="OnSaveAsTemplate"/>
+          <MenuItem Header="Propert_ies..." Click="OnProperties"/>
+          <MenuItem Header="Version Histor_y..." Click="OnVersionHistory"/>
+          <Separator/>
+          <MenuItem Header="_Recent Files" Name="MenuRecentFiles"/>
+          <Separator/>
+          <MenuItem Header="Export as PD_F..." Click="OnExportPDF"/>
+          <MenuItem Header="Export as _DOCX..." Click="OnExportDOCX"/>
+          <MenuItem Header="Export as R_TF..." Click="OnExportRTF"/>
+          <MenuItem Header="Export as OpenDo_cument..." Click="OnExportOdt"/>
+          <MenuItem Header="Export as Web Pa_ge..." Click="OnExportHtml"/>
+          <MenuItem Header="Export as _LaTeX..." Click="OnExportLaTeX"/>
+          <MenuItem Header="Export as Mar_kdown..." Click="OnExportMarkdown"/>
+          <Separator/>
+          <MenuItem Header="Page Set_up..." Click="OnPageSetup"/>
+          <MenuItem Header="_Header and Footer..." Click="OnHeaderFooter"/>
+          <MenuItem Header="Page _Borders..." Click="OnPageBorders"/>
+          <MenuItem Header="Print Pre_view..." Click="OnPrintPreview" InputGesture="F5"/>
+          <MenuItem Header="_Print..." Click="OnPrint" InputGesture="Ctrl+P"/>
+          <Separator/>
+          <MenuItem Header="E_xit" Click="OnExit" InputGesture="Alt+F4"/>
+        </MenuItem>
+        <MenuItem Header="_Edit">
+          <MenuItem Header="_Undo" Click="OnUndo" InputGesture="Ctrl+Z"/>
+          <MenuItem Header="_Redo" Click="OnRedo" InputGesture="Ctrl+Y"/>
+          <Separator/>
+          <MenuItem Header="Cu_t" Click="OnCut" InputGesture="Ctrl+X"/>
+          <MenuItem Header="_Copy" Click="OnCopy" InputGesture="Ctrl+C"/>
+          <MenuItem Header="_Paste" Click="OnPaste" InputGesture="Ctrl+V"/>
+          <MenuItem Header="Paste _Special..." Click="OnPasteSpecial" InputGesture="Ctrl+Alt+V"/>
+          <MenuItem Header="Paste Text _Only" Click="OnPasteTextOnly"/>
+          <Separator/>
+          <MenuItem Header="_Find..." Click="OnFind" InputGesture="Ctrl+F"/>
+          <MenuItem Header="Find _Next" Click="OnFindNext" InputGesture="F3"/>
+          <MenuItem Header="R_eplace..." Click="OnReplace" InputGesture="Ctrl+H"/>
+          <Separator/>
+          <MenuItem Header="Select _All" Click="OnSelectAll" InputGesture="Ctrl+A"/>
+          <Separator/>
+          <MenuItem Header="_Go To..." Click="OnGoTo" InputGesture="Ctrl+G"/>
+        </MenuItem>
+        <MenuItem Header="_View">
+          <MenuItem Header="● _Draft" Name="MenuViewDraft" Click="OnViewDraft"/>
+          <MenuItem Header="  _Page Layout" Name="MenuViewPage" Click="OnViewPage"/>
+          <MenuItem Header="  Te_xt Mode" Name="MenuViewText" Click="OnViewText"/>
+          <MenuItem Header="✓ _Margin Guides" Name="MenuMarginGuides" Click="OnToggleMarginGuides"/>
+          <MenuItem Header="  _Navigation Pane" Name="MenuNavigation" Click="OnToggleNavigation"/>
+          <MenuItem Header="  Sp_lit Window" Name="MenuSplit" Click="OnToggleSplit" InputGesture="Ctrl+Alt+S"/>
+          <Separator/>
+          <MenuItem Header="✓ _Toolbar" Name="MenuToolbar" Click="OnToggleToolbar"/>
+          <MenuItem Header="✓ _Status Bar" Name="MenuStatusBar" Click="OnToggleStatusBar"/>
+          <MenuItem Header="✓ R_uler" Name="MenuRuler" Click="OnToggleRuler"/>
+          <MenuItem Header="  Formatting M_arks" Name="MenuMarks" Click="OnToggleMarks" InputGesture="Ctrl+Shift+D8"/>
+          <MenuItem Header="✓ _Function Key Bar" Name="MenuFunctionKeys" Click="OnToggleFunctionKeys"/>
+          <MenuItem Header="✓ _CRT Effects" Name="MenuCrt" Click="OnToggleCrt"/>
+          <Separator/>
+          <MenuItem Header="Zoom _In" Click="OnZoomIn" InputGesture="Ctrl+Add"/>
+          <MenuItem Header="Zoom _Out" Click="OnZoomOut" InputGesture="Ctrl+Subtract"/>
+          <MenuItem Header="Zoom _Reset" Click="OnZoomReset" InputGesture="Ctrl+D0"/>
+          <MenuItem Header="Fit _Width" Click="OnFitWidth"/>
+          <MenuItem Header="Fit Pag_e" Click="OnFitPage"/>
+          <Separator/>
+          <MenuItem Header="T_heme">
+            <MenuItem Header="● _Modern" Name="MenuThemeModern" Click="OnThemeModern"/>
+            <MenuItem Header="  Modern Dar_k" Name="MenuThemeModernDark" Click="OnThemeModernDark"/>
+            <MenuItem Header="  Match _Windows" Name="MenuThemeSystem" Click="OnThemeSystem"/>
+            <Separator/>
+            <MenuItem Header="  _DOS Blue" Name="MenuThemeDOS" Click="OnThemeDOS"/>
+            <MenuItem Header="  _Amber Phosphor" Name="MenuThemeAmber" Click="OnThemeAmber"/>
+            <MenuItem Header="  _Green Phosphor" Name="MenuThemeGreen" Click="OnThemeGreen"/>
+            <MenuItem Header="_Experimental (Beta)" Name="MenuThemeExperimental">
+              <MenuItem Header="  _Classic Mac" Name="MenuThemeMac" Click="OnThemeTagged" Tag="mac"/>
+              <MenuItem Header="  _NeXT Greyscale" Name="MenuThemeNext" Click="OnThemeTagged" Tag="next"/>
+              <MenuItem Header="  Atari _ST" Name="MenuThemeAtari" Click="OnThemeTagged" Tag="atari"/>
+              <MenuItem Header="  A_miga Workbench" Name="MenuThemeAmiga" Click="OnThemeTagged" Tag="amiga"/>
+            </MenuItem>
+            <Separator/>
+            <MenuItem Header="  White _Page in Dark Mode" Name="MenuWhitePage" Click="OnToggleWhitePage"/>
+          </MenuItem>
+        </MenuItem>
+        <MenuItem Header="_Insert">
+          <MenuItem Header="_Picture..." Click="OnInsertImage"/>
+          <MenuItem Header="_Equation..." Click="OnInsertEquation" InputGesture="Alt+OemPlus"/>
+          <MenuItem Header="S_ymbol" Name="MenuSymbol"/>
+          <MenuItem Header="Table of _Contents" Click="OnInsertContents"/>
+          <MenuItem Header="Table of _Figures">
+            <MenuItem Header="_Figures" Click="OnInsertFigures" Tag="Figure"/>
+            <MenuItem Header="_Tables" Click="OnInsertFigures" Tag="Table"/>
+            <MenuItem Header="_Equations" Click="OnInsertFigures" Tag="Equation"/>
+            <MenuItem Header="_Other Label..." Click="OnInsertFigures"/>
+          </MenuItem>
+          <MenuItem Header="Cap_tion..." Click="OnInsertCaption"/>
+          <MenuItem Header="Inde_x..." Click="OnInsertIndex"/>
+          <MenuItem Header="Citations and Biblio_graphy">
+            <MenuItem Header="_Insert Citation..." Click="OnInsertCitation"/>
+            <MenuItem Header="_Edit Citation..." Click="OnEditCitation"/>
+            <MenuItem Header="_Manage Sources..." Click="OnManageSources"/>
+            <MenuItem Header="_Style" SubmenuOpened="OnCitationStyleMenuOpened">
+              <MenuItem Header="_APA Sixth Edition" Click="OnCitationStyle" Tag="Apa" ToggleType="Radio" GroupName="CitationStyle"/>
+              <MenuItem Header="_Chicago Sixteenth Edition" Click="OnCitationStyle" Tag="Chicago" ToggleType="Radio" GroupName="CitationStyle"/>
+              <MenuItem Header="_GB7714 2005" Click="OnCitationStyle" Tag="Gb7714" ToggleType="Radio" GroupName="CitationStyle"/>
+              <MenuItem Header="_Harvard - Anglia 2008" Click="OnCitationStyle" Tag="Harvard" ToggleType="Radio" GroupName="CitationStyle"/>
+              <MenuItem Header="_IEEE 2006" Click="OnCitationStyle" Tag="Ieee" ToggleType="Radio" GroupName="CitationStyle"/>
+              <MenuItem Header="ISO 690 - _First Element and Date" Click="OnCitationStyle" Tag="Iso690" ToggleType="Radio" GroupName="CitationStyle"/>
+              <MenuItem Header="ISO 690 - _Numerical Reference" Click="OnCitationStyle" Tag="Iso690Numerical" ToggleType="Radio" GroupName="CitationStyle"/>
+              <MenuItem Header="_MLA Seventh Edition" Click="OnCitationStyle" Tag="Mla" ToggleType="Radio" GroupName="CitationStyle"/>
+              <MenuItem Header="_Turabian Sixth Edition" Click="OnCitationStyle" Tag="Turabian" ToggleType="Radio" GroupName="CitationStyle"/>
+            </MenuItem>
+            <MenuItem Header="_Bibliography" Click="OnInsertBibliography"/>
+          </MenuItem>
+          <MenuItem Header="Drop Capita_l..." Click="OnDropCap"/>
+          <MenuItem Header="Date and T_ime..." Click="OnInsertDateTime"/>
+          <MenuItem Header="Watermar_k..." Click="OnWatermark"/>
+          <MenuItem Header="_Mark Index Entry..." Click="OnMarkIndexEntry" InputGesture="Alt+Shift+X"/>
+          <MenuItem Header="_Hyperlink..." Click="OnInsertHyperlink" InputGesture="Ctrl+K"/>
+          <MenuItem Header="Cross-_reference..." Click="OnInsertCrossRef"/>
+          <MenuItem Header="Foot_note..." Click="OnInsertFootnote" InputGesture="Ctrl+Alt+F"/>
+          <MenuItem Header="En_dnote..." Click="OnInsertEndnote" InputGesture="Ctrl+Alt+D"/>
+          <MenuItem Header="Picture _Size..." Click="OnImageSize"/>
+          <MenuItem Header="Picture _Wrapping">
+            <MenuItem Header="_In Line with Text" Click="OnImageWrap" Tag="None"/>
+            <MenuItem Header="_Left, Text Wraps Right" Click="OnImageWrap" Tag="Left"/>
+            <MenuItem Header="_Right, Text Wraps Left" Click="OnImageWrap" Tag="Right"/>
+            <Separator/>
+            <MenuItem Header="S_quare" Click="OnImageWrapStyle" Tag="Square"/>
+            <MenuItem Header="_Tight (Follow the Outline)" Click="OnImageWrapStyle" Tag="Tight"/>
+            <MenuItem Header="T_hrough" Click="OnImageWrapStyle" Tag="Through"/>
+          </MenuItem>
+          <Separator/>
+          <MenuItem Header="P_age Break" Click="OnBreak" Tag="Page" InputGesture="Ctrl+Enter"/>
+          <MenuItem Header="C_olumn Break" Click="OnBreak" Tag="Column" InputGesture="Ctrl+Shift+Enter"/>
+          <MenuItem Header="Section _Break">
+            <MenuItem Header="_Next Page" Click="OnSectionBreak" Tag="NextPage"/>
+            <MenuItem Header="_Continuous" Click="OnSectionBreak" Tag="Continuous"/>
+            <MenuItem Header="_Odd Page" Click="OnSectionBreak" Tag="OddPage"/>
+            <MenuItem Header="_Even Page" Click="OnSectionBreak" Tag="EvenPage"/>
+          </MenuItem>
+        </MenuItem>
+        <MenuItem Header="F_ormat">
+          <MenuItem Header="_Bold" Click="OnBold" InputGesture="Ctrl+B"/>
+          <MenuItem Header="_Italic" Click="OnItalic" InputGesture="Ctrl+I"/>
+          <MenuItem Header="_Underline" Click="OnUnderline" InputGesture="Ctrl+U"/>
+          <MenuItem Header="Stri_kethrough" Click="OnStrikethrough"/>
+          <!-- Every letter of "Font" is already an access key on this menu, so the rest of the lettering is here. -->
+          <MenuItem Header="Te_xt">
+            <MenuItem Header="_Font..." Click="OnFontDialog" InputGesture="Ctrl+D"/>
+            <Separator/>
+            <MenuItem Header="  Su_perscript" Name="MenuSuperscript" Click="OnSuperscript" InputGesture="Ctrl+Shift+OemPlus"/>
+            <MenuItem Header="  Su_bscript" Name="MenuSubscript" Click="OnSubscript" InputGesture="Ctrl+OemPlus"/>
+            <MenuItem Header="  S_mall Caps" Name="MenuSmallCaps" Click="OnSmallCaps" InputGesture="Ctrl+Shift+K"/>
+            <MenuItem Header="  _All Caps" Name="MenuAllCaps" Click="OnAllCaps" InputGesture="Ctrl+Shift+A"/>
+            <MenuItem Header="  _Double Underline" Name="MenuDoubleUnderline" Click="OnDoubleUnderline" InputGesture="Ctrl+Shift+D"/>
+            <MenuItem Header="  _Hidden" Name="MenuHidden" Click="OnHidden" InputGesture="Ctrl+Shift+H"/>
+            <Separator/>
+            <MenuItem Header="Change _Case">
+              <MenuItem Header="_Sentence case." Click="OnChangeCase" Tag="Sentence"/>
+              <MenuItem Header="_lowercase" Click="OnChangeCase" Tag="Lower"/>
+              <MenuItem Header="_UPPERCASE" Click="OnChangeCase" Tag="Upper"/>
+              <MenuItem Header="_Capitalize Each Word" Click="OnChangeCase" Tag="Title"/>
+              <MenuItem Header="_tOGGLE cASE" Click="OnChangeCase" Tag="Toggle"/>
+            </MenuItem>
+          </MenuItem>
+          <Separator/>
+          <MenuItem Header="Text _Colour..." Click="OnTextColorClick"/>
+          <MenuItem Header="_Highlight..." Click="OnHighlightClick"/>
+          <Separator/>
+          <MenuItem Header="St_yle">
+            <MenuItem Header="_Normal" Click="OnStyleNormal" InputGesture="Ctrl+Shift+N"/>
+            <MenuItem Header="_Title" Click="OnStyleTitle"/>
+            <MenuItem Header="Heading _1" Click="OnStyleHeading1" InputGesture="Ctrl+Alt+D1"/>
+            <MenuItem Header="Heading _2" Click="OnStyleHeading2" InputGesture="Ctrl+Alt+D2"/>
+            <MenuItem Header="Heading _3" Click="OnStyleHeading3" InputGesture="Ctrl+Alt+D3"/>
+            <MenuItem Header="_Quote" Click="OnStyleQuote"/>
+            <Separator/>
+            <MenuItem Header="_Styles..." Click="OnStylesDialog"/>
+            <MenuItem Header="New Style from S_election..." Click="OnNewStyle"/>
+            <MenuItem Header="_Update Style to Match Selection" Click="OnUpdateStyle"/>
+          </MenuItem>
+          <Separator/>
+          <MenuItem Header="Bulle_ts" Click="OnBulletList"/>
+          <MenuItem Header="_Numbering">
+            <MenuItem Header="_Numbered List" Click="OnNumberList"/>
+            <MenuItem Header="_Multilevel List..." Click="OnMultilevelList"/>
+            <Separator/>
+            <MenuItem Header="_Restart Numbering" Click="OnRestartNumbering"/>
+            <MenuItem Header="_Continue Numbering" Click="OnContinueNumbering"/>
+            <MenuItem Header="Set Numbering _Value..." Click="OnSetNumberingValue"/>
+          </MenuItem>
+          <Separator/>
+          <MenuItem Header="Align _Left" Click="OnAlignLeft" InputGesture="Ctrl+L"/>
+          <MenuItem Header="C_entre" Click="OnAlignCenter" InputGesture="Ctrl+E"/>
+          <MenuItem Header="Align _Right" Click="OnAlignRight" InputGesture="Ctrl+R"/>
+          <MenuItem Header="_Justify" Click="OnAlignJustify" InputGesture="Ctrl+J"/>
+          <Separator/>
+          <MenuItem Header="Line _Spacing">
+            <MenuItem Header="_Single" Click="OnLineSpacingSingle"/>
+            <MenuItem Header="1.5 _Lines" Click="OnLineSpacingOneAndHalf"/>
+            <MenuItem Header="_Double" Click="OnLineSpacingDouble"/>
+          </MenuItem>
+          <MenuItem Header="In_dent" Click="OnIndent" InputGesture="Ctrl+M"/>
+          <MenuItem Header="_Outdent" Click="OnOutdent" InputGesture="Ctrl+Shift+M"/>
+          <MenuItem Header="P_aragraph">
+            <MenuItem Header="_Paragraph..." Click="OnParagraphDialog"/>
+            <MenuItem Header="Ta_bs..." Click="OnTabsDialog"/>
+            <MenuItem Header="Borders and _Shading..." Click="OnBordersDialog"/>
+            <Separator/>
+            <MenuItem Header="✓ _Widow/Orphan Control" Name="MenuWidowControl" Click="OnWidowControl"/>
+            <MenuItem Header="  Keep with _Next" Name="MenuKeepWithNext" Click="OnKeepWithNext"/>
+            <MenuItem Header="  Keep Lines _Together" Name="MenuKeepTogether" Click="OnKeepTogether"/>
+            <MenuItem Header="  S_uppress Line Numbers" Name="MenuSuppressLines" Click="OnSuppressLines"/>
+            <MenuItem Header="_Line Numbers..." Click="OnLineNumbers"/>
+          </MenuItem>
+          <Separator/>
+          <MenuItem Header="Clear _Formatting" Click="OnClearFormatting"/>
+          <MenuItem Header="  Format _Painter" Name="MenuFormatPainter" Click="OnFormatPainter"/>
+          <MenuItem Header="Copy For_matting" Click="OnCopyFormatting" InputGesture="Ctrl+Shift+C"/>
+          <MenuItem Header="Paste Formattin_g" Click="OnPasteFormatting" InputGesture="Ctrl+Shift+V"/>
+          <Separator/>
+          <MenuItem Header="Make This an Ad_venture" Name="MenuMakeAdventure">
+            <MenuItem Header="_D&amp;D 5e (SRD 5.2)" Click="OnMakeAdventure" Tag="dnd5e-srd5.2"/>
+            <MenuItem Header="D_CC RPG" Click="OnMakeAdventure" Tag="dcc-rpg"/>
+            <MenuItem Header="_Pathfinder 1e (OGL)" Click="OnMakeAdventure" Tag="pf1-ogl"/>
+            <MenuItem Header="Pathfinder 2e _Legacy (OGL)" Click="OnMakeAdventure" Tag="pf2-legacy-ogl"/>
+            <MenuItem Header="Pathfinder 2e _Remaster (ORC)" Click="OnMakeAdventure" Tag="pf2-remaster-orc"/>
+          </MenuItem>
+          <MenuItem Header="_Word Count" Click="OnWordCount" InputGesture="F8"/>
+        </MenuItem>
+        <MenuItem Header="_Tools">
+          <MenuItem Header="Check _Spelling" Name="MenuSpellCheck" Click="OnToggleSpellCheck"/>
+          <MenuItem Header="Th_esaurus..." Click="OnThesaurus" InputGesture="Shift+F7"/>
+          <MenuItem Header="  _AutoCorrect" Name="MenuAutoCorrect" Click="OnToggleAutoCorrect"/>
+          <MenuItem Header="AutoCorrect _Options..." Click="OnAutoCorrectOptions"/>
+          <MenuItem Header="_Hyphenation..." Click="OnHyphenation"/>
+          <MenuItem Header="Mail _Merge..." Click="OnMailMerge"/>
+          <MenuItem Header="E_nvelopes..." Click="OnEnvelopes"/>
+          <MenuItem Header="_Labels..." Click="OnLabels"/>
+          <MenuItem Header="_Dice Roller..." Click="OnDiceRoller"/>
+          <MenuItem Header="  _Typewriter Sounds" Name="MenuTypewriter" Click="OnToggleTypewriter"/>
+          <MenuItem Header="_User Name..." Click="OnUserName"/>
+          <Separator/>
+          <MenuItem Header="_Keyboard">
+            <MenuItem Header="● _Standard" Name="MenuKeysStandard" Click="OnKeyboardMode" Tag="Standard"/>
+            <MenuItem Header="  _Emacs" Name="MenuKeysEmacs" Click="OnKeyboardMode" Tag="Emacs"/>
+            <MenuItem Header="  _WordStar" Name="MenuKeysWordStar" Click="OnKeyboardMode" Tag="WordStar"/>
+          </MenuItem>
+        </MenuItem>
+        <MenuItem Header="_Review">
+          <MenuItem Header="  _Track Changes" Name="MenuTrackChanges" Click="OnToggleTrackChanges" InputGesture="Ctrl+Shift+E"/>
+          <Separator/>
+          <MenuItem Header="_Next Change" Click="OnNextChange"/>
+          <MenuItem Header="_Previous Change" Click="OnPreviousChange"/>
+          <Separator/>
+          <MenuItem Header="A_ccept Change" Click="OnAcceptChange"/>
+          <MenuItem Header="R_eject Change" Click="OnRejectChange"/>
+          <MenuItem Header="Accept A_ll Changes" Click="OnAcceptAllChanges"/>
+          <MenuItem Header="Reject All C_hanges" Click="OnRejectAllChanges"/>
+          <Separator/>
+          <MenuItem Header="New Co_mment" Click="OnNewComment" InputGesture="Ctrl+Alt+M"/>
+          <MenuItem Header="  C_omments Pane" Name="MenuCommentsPane" Click="OnToggleComments"/>
+          <MenuItem Header="_Resolve Comment" Click="OnResolveComment"/>
+          <MenuItem Header="_Delete Comment" Click="OnDeleteComment"/>
+          <Separator/>
+          <MenuItem Header="_Show">
+            <MenuItem Header="● _All Markup" Name="MenuMarkupAll" Click="OnMarkupView" Tag="All"/>
+            <MenuItem Header="  _Final" Name="MenuMarkupFinal" Click="OnMarkupView" Tag="Final"/>
+            <MenuItem Header="  _Original" Name="MenuMarkupOriginal" Click="OnMarkupView" Tag="Original"/>
+          </MenuItem>
+        </MenuItem>
+        <MenuItem Header="T_able">
+          <MenuItem Header="_Sort..." Click="OnSort"/>
+          <MenuItem Header="_Insert Table..." Click="OnInsertTable" InputGesture="F9"/>
+          <Separator/>
+          <MenuItem Header="Insert Row _Above" Click="OnInsertRowAbove"/>
+          <MenuItem Header="Insert Row _Below" Click="OnInsertRowBelow"/>
+          <MenuItem Header="Insert Column _Left" Click="OnInsertColumnLeft"/>
+          <MenuItem Header="Insert Column _Right" Click="OnInsertColumnRight"/>
+          <Separator/>
+          <MenuItem Header="Delete Ro_w" Click="OnDeleteRow"/>
+          <MenuItem Header="Delete Colu_mn" Click="OnDeleteColumn"/>
+          <MenuItem Header="_Delete Table" Click="OnDeleteTable"/>
+          <Separator/>
+          <MenuItem Header="Mer_ge Cells" Click="OnMergeCells"/>
+          <MenuItem Header="S_plit Cells..." Click="OnSplitCells"/>
+          <Separator/>
+          <MenuItem Header="_Header Row" Name="MenuHeaderRow" Click="OnToggleHeaderRow"/>
+          <MenuItem Header="Distribute Columns _Evenly" Click="OnDistributeColumns"/>
+          <MenuItem Header="Table St_yles..." Click="OnTableStyles"/>
+          <MenuItem Header="Form_ula..." Click="OnFormula"/>
+          <MenuItem Header="Upda_te Formulas" Click="OnUpdateFormulas"/>
+          <MenuItem Header="Auto_Fit">
+            <MenuItem Header="AutoFit _Contents" Click="OnAutoFitContents"/>
+            <MenuItem Header="AutoFit _Window" Click="OnAutoFitWindow"/>
+            <MenuItem Header="_Fixed Column Width" Click="OnFixedColumnWidth"/>
+          </MenuItem>
+          <MenuItem Header="Con_vert">
+            <MenuItem Header="_Text to Table..." Click="OnConvertTextToTable"/>
+            <MenuItem Header="Table to Te_xt..." Click="OnConvertTableToText"/>
+          </MenuItem>
+          <MenuItem Header="Toggle B_orders" Click="OnToggleBorders"/>
+        </MenuItem>
+        <!-- Only for an adventure: its styles, and (later) stat blocks and the SRD. -->
+        <MenuItem Header="A_dventure" Name="MenuAdventure" IsVisible="False">
+          <MenuItem Header="_Read-Aloud Text" Click="OnAdventureStyle" Tag="Read-Aloud"/>
+          <MenuItem Header="_Area Heading" Click="OnAdventureStyle" Tag="Area"/>
+          <MenuItem Header="_Sidebar" Click="OnAdventureStyle" Tag="Sidebar"/>
+          <MenuItem Header="Sidebar _Heading" Click="OnAdventureStyle" Tag="Sidebar Heading"/>
+          <MenuItem Header="_DM Note" Name="MenuNoteStyle" Click="OnAdventureStyle" Tag="DM Note"/>
+          <Separator/>
+          <MenuItem Header="Insert Stat _Block..." Name="MenuInsertStatBlock" Click="OnInsertStatBlock"/>
+          <MenuItem Header="_Edit Stat Block..." Name="MenuEditStatBlock" Click="OnEditStatBlock"/>
+          <MenuItem Header="SRD _Library..." Name="MenuSrdLibrary" Click="OnSrdLibrary"/>
+          <MenuItem Header="E_ncounter Builder..." Name="MenuEncounter" Click="OnEncounterBuilder"/>
+          <Separator/>
+          <MenuItem Header="Make an _Ordinary Document" Click="OnMakeOrdinary"/>
+        </MenuItem>
+        <!-- The window's documents: built in code, as the list changes. -->
+        <MenuItem Header="_Window" Name="MenuWindow"/>
+        <MenuItem Header="_Help">
+          <MenuItem Header="_User Manual" Click="OnUserManual"/>
+          <MenuItem Header="_Keyboard Reference..." Click="OnKeyboardHelp" InputGesture="F1"/>
+          <MenuItem Header="_About #Writer..." Click="OnAbout"/>
+        </MenuItem>
+      </Menu>
+    </Border>
+
+    <!-- Toolbar -->
+    <Border DockPanel.Dock="Top"
+            Background="{DynamicResource SwChromeBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1" Padding="4,3" Name="ToolbarBorder">
+      <!-- Wraps rather than clips: the toolbar outgrew a 900px window once
+           styles and list buttons were added. -->
+      <WrapPanel Orientation="Horizontal" Name="Toolbar" VerticalAlignment="Center">
+        <Button Content="📄" ToolTip.Tip="New (Ctrl+N)" Click="OnNew"/>
+        <Button Content="📂" ToolTip.Tip="Open (Ctrl+O)" Click="OnOpen"/>
+        <Button Content="💾" ToolTip.Tip="Save (Ctrl+S)" Click="OnSave"/>
+
+        <Border Classes="toolbar-sep"/>
+
+        <Button Content="✂️" ToolTip.Tip="Cut (Ctrl+X)" Click="OnCut"/>
+        <Button Content="📋" ToolTip.Tip="Copy (Ctrl+C)" Click="OnCopy"/>
+        <Button Content="📌" ToolTip.Tip="Paste (Ctrl+V)" Click="OnPaste"/>
+        <ToggleButton Name="BtnFormatPainter" Content="🖌" Click="OnFormatPainterButton"
+                      ToolTip.Tip="Format Painter: click to paint once, double-click to keep painting (Esc stops)"/>
+
+        <Border Classes="toolbar-sep"/>
+
+        <Button Content="↩" ToolTip.Tip="Undo (Ctrl+Z)" Click="OnUndo"/>
+        <Button Content="↪" ToolTip.Tip="Redo (Ctrl+Y)" Click="OnRedo"/>
+
+        <Border Classes="toolbar-sep"/>
+
+        <ComboBox Name="StyleBox" Width="112" ToolTip.Tip="Paragraph Style"
+                  SelectionChanged="OnStyleChanged"/>
+
+        <Border Classes="toolbar-sep"/>
+
+        <ComboBox Name="FontFamilyBox" Width="130" ToolTip.Tip="Font Family"
+                  SelectionChanged="OnFontFamilyChanged"/>
+        <ComboBox Name="FontSizeBox" Width="58" ToolTip.Tip="Font Size"
+                  SelectionChanged="OnFontSizeChanged"/>
+
+        <Border Classes="toolbar-sep"/>
+
+        <ToggleButton Name="BtnBold" Content="B" FontWeight="Bold"
+                      ToolTip.Tip="Bold (Ctrl+B)" Click="OnBold"/>
+        <ToggleButton Name="BtnItalic" Content="I" FontStyle="Italic"
+                      ToolTip.Tip="Italic (Ctrl+I)" Click="OnItalic"/>
+        <ToggleButton Name="BtnUnderline" Content="U"
+                      ToolTip.Tip="Underline (Ctrl+U)" Click="OnUnderline"/>
+        <ToggleButton Name="BtnStrike" Content="S"
+                      ToolTip.Tip="Strikethrough" Click="OnStrikethrough"/>
+        <ToggleButton Name="BtnSuperscript" Content="x²"
+                      ToolTip.Tip="Superscript (Ctrl+Shift+=)" Click="OnSuperscript"/>
+        <ToggleButton Name="BtnSubscript" Content="x₂"
+                      ToolTip.Tip="Subscript (Ctrl+=)" Click="OnSubscript"/>
+        <ToggleButton Name="BtnMarks" Content="¶"
+                      ToolTip.Tip="Show formatting marks (Ctrl+Shift+8)" Click="OnToggleMarks"/>
+
+        <Border Classes="toolbar-sep"/>
+
+        <!-- The bar under each glyph shows the colour in force at the caret. -->
+        <Button Name="BtnTextColor" ToolTip.Tip="Text Colour" Click="OnTextColorClick">
+          <StackPanel Spacing="1">
+            <TextBlock Text="A" FontSize="12" HorizontalAlignment="Center"/>
+            <Border Name="TextColorBar" Height="3" Width="15"
+                    Background="{DynamicResource SwEditorForeground}"/>
+          </StackPanel>
+        </Button>
+        <Button Name="BtnHighlight" ToolTip.Tip="Highlight" Click="OnHighlightClick">
+          <StackPanel Spacing="1">
+            <TextBlock Text="&#x2710;" FontSize="12" HorizontalAlignment="Center"/>
+            <Border Name="HighlightBar" Height="3" Width="15" Background="#FFFF00"/>
+          </StackPanel>
+        </Button>
+
+        <Border Classes="toolbar-sep"/>
+
+        <ToggleButton Name="BtnAlignLeft" Content="&#x2630;"
+                      ToolTip.Tip="Align Left (Ctrl+L)" Click="OnAlignLeft"/>
+        <ToggleButton Name="BtnAlignCenter" Content="&#x2632;"
+                      ToolTip.Tip="Align Center (Ctrl+E)" Click="OnAlignCenter"/>
+        <ToggleButton Name="BtnAlignRight" Content="&#x2631;"
+                      ToolTip.Tip="Align Right (Ctrl+R)" Click="OnAlignRight"/>
+        <ToggleButton Name="BtnAlignJustify" Content="&#x2261;"
+                      ToolTip.Tip="Justify (Ctrl+J)" Click="OnAlignJustify"/>
+
+        <Border Classes="toolbar-sep"/>
+
+        <ToggleButton Name="BtnBullets" Content="&#x2022;"
+                      ToolTip.Tip="Bulleted List" Click="OnBulletList"/>
+        <ToggleButton Name="BtnNumbers" Content="1."
+                      ToolTip.Tip="Numbered List" Click="OnNumberList"/>
+
+        <Border Classes="toolbar-sep"/>
+
+        <Button Content="🔍" ToolTip.Tip="Find (Ctrl+F)" Click="OnFind"/>
+      </WrapPanel>
+    </Border>
+
+    <!-- One tab a document, shown once there are two. Built in code. -->
+    <Border DockPanel.Dock="Top" Name="TabStripBorder" IsVisible="False"
+            Background="{DynamicResource SwChromeBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1" Padding="4,3,4,0">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Content="+" ToolTip.Tip="New document (Ctrl+N)"
+                Click="OnNew" Padding="8,0" Margin="4,0,0,3" VerticalAlignment="Center"/>
+        <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+          <StackPanel Name="TabStrip" Orientation="Horizontal" Spacing="2"/>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+
+    <!-- The ruler: the caret's column, its indents and tab stops. Not on the text screen. -->
+    <Border DockPanel.Dock="Top" Name="RulerBorder"
+            BorderBrush="{DynamicResource SwChromeBorder}" BorderThickness="0,0,0,1">
+      <local:Ruler Name="RulerBar"/>
+    </Border>
+
+    <!-- Status Bar -->
+    <Border DockPanel.Dock="Bottom"
+            Background="{DynamicResource SwChromeBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,1,0,0" Padding="8,2" Name="StatusBarBorder">
+      <!-- Right-docked items stack from the right edge in declaration order. -->
+      <DockPanel Name="StatusBar">
+        <TextBlock Name="KeyModeText" Text=""
+                   Foreground="{DynamicResource SwStatusDim}"
+                   FontFamily="{DynamicResource SwChromeFontFamily}"
+                   FontSize="11.5" VerticalAlignment="Center"
+                   DockPanel.Dock="Right" Margin="8,0,0,0"/>
+
+        <!-- Zoom readout; click for presets and fit commands. -->
+        <Button Name="ZoomButton" Content="100%"
+                DockPanel.Dock="Right" Margin="10,0,0,0"
+                MinWidth="52" Height="18" Padding="4,0" FontSize="11.5"
+                BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwStatusForeground}"
+                FontFamily="{DynamicResource SwChromeFontFamily}"
+                ToolTip.Tip="Zoom">
+          <Button.Flyout>
+            <MenuFlyout>
+              <MenuItem Header="50%" Click="OnZoomPreset" Tag="0.5"/>
+              <MenuItem Header="75%" Click="OnZoomPreset" Tag="0.75"/>
+              <MenuItem Header="100%" Click="OnZoomPreset" Tag="1.0"/>
+              <MenuItem Header="125%" Click="OnZoomPreset" Tag="1.25"/>
+              <MenuItem Header="150%" Click="OnZoomPreset" Tag="1.5"/>
+              <MenuItem Header="200%" Click="OnZoomPreset" Tag="2.0"/>
+              <Separator/>
+              <MenuItem Header="Fit Width" Click="OnFitWidth"/>
+              <MenuItem Header="Fit Page" Click="OnFitPage"/>
+            </MenuFlyout>
+          </Button.Flyout>
+        </Button>
+
+        <TextBlock Name="OvertypeText" Text=""
+                   Foreground="{DynamicResource SwStatusForeground}"
+                   FontFamily="{DynamicResource SwChromeFontFamily}"
+                   FontSize="11.5" VerticalAlignment="Center"
+                   DockPanel.Dock="Right" Margin="10,0,0,0"
+                   ToolTip.Tip="Insert key toggles overtype"/>
+
+        <TextBlock Name="CaretText" Text="Ln 1, Col 1"
+                   Foreground="{DynamicResource SwStatusForeground}"
+                   FontFamily="{DynamicResource SwChromeFontFamily}"
+                   FontSize="11.5" VerticalAlignment="Center"
+                   DockPanel.Dock="Right" Margin="12,0,0,0"/>
+
+        <Border DockPanel.Dock="Right" Width="1" Height="12" Margin="12,0,0,0"
+                Background="{DynamicResource SwSeparator}"/>
+
+        <TextBlock Name="PageText" Text="Page 1 of 1"
+                   Foreground="{DynamicResource SwStatusForeground}"
+                   FontFamily="{DynamicResource SwChromeFontFamily}"
+                   FontSize="11.5" VerticalAlignment="Center"
+                   DockPanel.Dock="Right" Margin="12,0,0,0"/>
+
+        <Border DockPanel.Dock="Right" Width="1" Height="12" Margin="12,0,0,0"
+                Background="{DynamicResource SwSeparator}"/>
+
+        <TextBlock Name="CountText" Text="0 words"
+                   Foreground="{DynamicResource SwStatusForeground}"
+                   FontFamily="{DynamicResource SwChromeFontFamily}"
+                   FontSize="11.5" VerticalAlignment="Center"
+                   DockPanel.Dock="Right" Margin="12,0,0,0"/>
+
+        <TextBlock Name="StatusText" Text="Ready"
+                   Foreground="{DynamicResource SwStatusForeground}"
+                   FontFamily="{DynamicResource SwChromeFontFamily}"
+                   FontSize="11.5" VerticalAlignment="Center"
+                   TextTrimming="CharacterEllipsis"/>
+      </DockPanel>
+    </Border>
+
+    <!-- The F1-F10 legend, above the status bar. -->
+    <Border DockPanel.Dock="Bottom" Name="FunctionKeyBorder"
+            Background="{DynamicResource SwChromeBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,1,0,0" Padding="4,1">
+      <local:FunctionKeyBar Name="FunctionKeys"
+                            Background="{DynamicResource SwChromeBackground}"
+                            Foreground="{DynamicResource SwStatusForeground}"
+                            KeyBackground="{DynamicResource SwAccent}"
+                            KeyForeground="{DynamicResource SwAccentForeground}"
+                            FontFamily="{DynamicResource SwChromeFontFamily}"/>
+    </Border>
+
+    <!-- The navigation pane, and a handle to widen it. Hidden on the text screen. -->
+    <local:NavigationPane DockPanel.Dock="Left" Name="NavPane" IsVisible="False" Width="240"/>
+    <Border DockPanel.Dock="Left" Name="NavSplitter" IsVisible="False" Width="4"
+            Cursor="SizeWestEast" Background="Transparent"
+            PointerPressed="OnNavSplitterPressed" PointerMoved="OnNavSplitterMoved"
+            PointerReleased="OnNavSplitterReleased"/>
+
+    <!-- The comments pane on the right, and its handle. Hidden on the text screen. -->
+    <local:CommentsPane DockPanel.Dock="Right" Name="CommentPane" IsVisible="False" Width="280"/>
+    <Border DockPanel.Dock="Right" Name="CommentSplitter" IsVisible="False" Width="4"
+            Cursor="SizeWestEast" Background="Transparent"
+            PointerPressed="OnCommentSplitterPressed" PointerMoved="OnCommentSplitterMoved"
+            PointerReleased="OnCommentSplitterReleased"/>
+
+    <!-- Editor. In text mode the Screen grid becomes an 80x25 character screen,
+         centred on a black bezel: the bar row, the document, then the status
+         line and function-key legend, with menus drawn over all of it. -->
+    <Panel Name="ScreenHost">
+      <Grid Name="Screen" RowDefinitions="Auto,*,Auto">
+        <ttm:CellCanvas Name="TextBar" Grid.Row="0" IsVisible="False"
+                        PointerPressed="OnTextBarPressed"/>
+        <!-- Each document's scroller and editor; only the front one is visible. -->
+        <Panel Name="EditorHost" Grid.Row="1"/>
+        <ttm:CellCanvas Name="TextStatus" Grid.Row="2" IsVisible="False"
+                        PointerPressed="OnTextStatusPressed"/>
+      </Grid>
+
+      <!-- Menus (and dialogs) over the whole screen; hit-testable only while open. -->
+      <ttm:CellCanvas Name="TextOverlay" IsVisible="False" IsHitTestVisible="False"
+                      HorizontalAlignment="Center" VerticalAlignment="Center"
+                      PointerPressed="OnTextOverlayPressed"/>
+
+      <!-- The CRT: scanlines, glow, vignette, and in text mode the curve of
+           the glass. Over everything, menus and dialogs included. -->
+      <ttm:CrtOverlay Name="Crt" IsVisible="False" IsHitTestVisible="False"/>
+    </Panel>
+  </DockPanel>
+</Window>

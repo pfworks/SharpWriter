@@ -1,0 +1,59 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.EquationWindow"
+                        Title="Equation"
+                        Width="620"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Name="TitleText" Text="Insert Equation" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Name="OkButton" Content="OK" Classes="default" Click="OnOk"/>
+        <Button Content="Cancel" Click="OnDialogCloseClick"/>
+      </StackPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,14,16,12" Spacing="10">
+      <TextBlock Text="LaTeX (math mode, without the dollar signs):" Classes="dim"/>
+      <TextBox Name="LatexBox" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="64"
+               FontFamily="Consolas" TextChanged="OnLatexChanged"/>
+
+      <!-- The equation as it will look, on paper. -->
+      <Border Background="White" BorderBrush="{DynamicResource SwChromeBorder}" BorderThickness="1"
+              MinHeight="90" Padding="12">
+        <Image Name="PreviewImage" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <TextBlock Name="ErrorText" Foreground="#C42B1C" TextWrapping="Wrap" IsVisible="False" FontFamily="Consolas"/>
+
+      <CheckBox Name="DisplayBox" Content="On its _own line (display style)" IsCheckedChanged="OnDisplayChanged"/>
+
+      <Border Classes="rule"/>
+
+      <TextBlock Text="Structures" FontWeight="Bold"/>
+      <WrapPanel Name="StructurePanel"/>
+      <TextBlock Text="Symbols" FontWeight="Bold"/>
+      <WrapPanel Name="SymbolPanel"/>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

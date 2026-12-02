@@ -1,0 +1,94 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.FindReplaceWindow"
+                        Title="Find and Replace"
+                        Width="540"
+                        SizeToContent="Height"
+                        ShowInTaskbar="False">
+
+  <DockPanel>
+    <!-- Themed title bar -->
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Text="Find and Replace" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <!-- Status line -->
+    <Border DockPanel.Dock="Bottom" Padding="14,6"
+            Background="{DynamicResource SwChromeBackground}">
+      <TextBlock Name="ResultText" Classes="dim" Text="" TextTrimming="CharacterEllipsis"/>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <Grid Margin="14,14,14,10"
+          ColumnDefinitions="Auto,*,Auto"
+          RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+
+      <!-- Find -->
+      <TextBlock Grid.Row="0" Grid.Column="0" Text="Find what:" Margin="0,0,10,0"/>
+      <TextBox Grid.Row="0" Grid.Column="1" Name="FindBox"
+               KeyDown="OnFindBoxKeyDown" TextChanged="OnSearchTermChanged"/>
+
+      <!-- Replace -->
+      <TextBlock Grid.Row="1" Grid.Column="0" Text="Replace with:" Margin="0,8,10,0"/>
+      <TextBox Grid.Row="1" Grid.Column="1" Name="ReplaceBox"
+               Margin="0,8,0,0" KeyDown="OnReplaceBoxKeyDown"/>
+
+      <!-- Options. Spans the label column so the three boxes fit on one row. -->
+      <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                  Orientation="Horizontal"
+                  Margin="0,10,0,0" Spacing="14">
+        <CheckBox Name="MatchCaseBox" Content="Match _case"
+                  IsCheckedChanged="OnOptionChanged"/>
+        <CheckBox Name="WholeWordBox" Content="Whole _word"
+                  IsCheckedChanged="OnOptionChanged"/>
+        <CheckBox Name="WrapAroundBox" Content="Wrap a_round"
+                  IsCheckedChanged="OnOptionChanged"/>
+      </StackPanel>
+      <CheckBox Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,4,0,0"
+                Name="RegexBox" Content="Use regular e_xpressions"
+                IsCheckedChanged="OnOptionChanged"
+                ToolTip.Tip="A .NET regular expression. ^ and $ are a paragraph's start and end. In the replacement, $1 is the first group, \t a tab, \n a new paragraph."/>
+      <!-- Word's (Phase 62): its wildcards, and a word's start or end. -->
+      <StackPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,4,0,0" Spacing="14">
+        <CheckBox Name="WildcardsBox" Content="Use wildcar_ds" IsCheckedChanged="OnOptionChanged"
+                  ToolTip.Tip="Word's wildcards: ? any character, * any run of them, [a-z], [!a-z], {2,4}, @ one or more, &lt; and &gt; a word's start and end, ( ) a group; \1 in the replacement."/>
+        <CheckBox Name="PrefixBox" Content="Match _prefix" IsCheckedChanged="OnOptionChanged"/>
+        <CheckBox Name="SuffixBox" Content="Match _suffix" IsCheckedChanged="OnOptionChanged"/>
+      </StackPanel>
+      <!-- The formatting each box asks for (Phase 62.2), as Word writes it under the box. -->
+      <StackPanel Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,6,0,0" Spacing="2">
+        <TextBlock Name="FindFormatText" Classes="dim" FontSize="12" TextWrapping="Wrap"/>
+        <TextBlock Name="ReplaceFormatText" Classes="dim" FontSize="12" TextWrapping="Wrap"/>
+      </StackPanel>
+
+      <!-- Actions -->
+      <StackPanel Grid.Row="0" Grid.Column="2" Grid.RowSpan="6"
+                  Margin="12,0,0,0" Spacing="4" VerticalAlignment="Top">
+        <Button Name="FindNextButton" Content="Find Next" Classes="default"
+                Margin="0" Click="OnFindNext"/>
+        <Button Content="Find Previous" Margin="0" Click="OnFindPrevious"/>
+        <Button Name="ReplaceButton" Content="Replace" Margin="0" Click="OnReplace"/>
+        <Button Name="ReplaceAllButton" Content="Replace All" Margin="0" Click="OnReplaceAll"/>
+        <Button Name="SpecialButton" Content="Special ▾" Margin="0,8,0,0" Click="OnSpecial"/>
+        <Button Name="FormatButton" Content="Format..." Margin="0" Click="OnFormat"/>
+        <Button Name="NoFormattingButton" Content="No Formatting" Margin="0" Click="OnNoFormatting"/>
+        <Button Content="Close" Margin="0,8,0,0" Click="OnDialogCloseClick"/>
+      </StackPanel>
+    </Grid>
+  </DockPanel>
+</local:DialogWindowBase>

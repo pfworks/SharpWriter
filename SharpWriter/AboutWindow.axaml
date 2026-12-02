@@ -1,0 +1,67 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.AboutWindow"
+                        Title="About #Writer"
+                        Width="400"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Text="About #Writer" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Button Content="OK" Classes="default" HorizontalAlignment="Right"
+              Margin="0" Click="OnDialogCloseClick"/>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="18,16,18,14" Spacing="10">
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <Border Width="46" Height="46"
+                Background="{DynamicResource SwAccent}">
+          <TextBlock Text="#" FontSize="28" FontWeight="Bold"
+                     HorizontalAlignment="Center" VerticalAlignment="Center"
+                     Foreground="{DynamicResource SwAccentForeground}"/>
+        </Border>
+        <StackPanel VerticalAlignment="Center" Spacing="2">
+          <TextBlock Text="#Writer" Classes="heading" FontSize="18"/>
+          <TextBlock Name="VersionText" Classes="dim"/>
+        </StackPanel>
+      </StackPanel>
+
+      <TextBlock TextWrapping="Wrap"
+                 Text="A cross-platform word processor inspired by Microsoft Word for Windows 1.1a."/>
+
+      <Border Classes="rule" Margin="0,2"/>
+
+      <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto">
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Runtime" Classes="dim" Margin="0,2,16,2"/>
+        <TextBlock Grid.Row="0" Grid.Column="1" Name="RuntimeText" Margin="0,2"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="UI" Classes="dim" Margin="0,2,16,2"/>
+        <TextBlock Grid.Row="1" Grid.Column="1" Name="UiText" Margin="0,2"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Settings" Classes="dim" Margin="0,2,16,2"/>
+        <TextBlock Grid.Row="2" Grid.Column="1" Name="SettingsPathText"
+                   TextTrimming="CharacterEllipsis" Margin="0,2"/>
+      </Grid>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

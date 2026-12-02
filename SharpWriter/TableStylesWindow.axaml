@@ -1,0 +1,58 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.TableStylesWindow"
+                        Title="Table Styles"
+                        Width="620"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Text="Table Styles" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+        <Button Grid.Column="0" Name="ClearButton" Content="_Clear" Click="OnClear"/>
+        <Button Grid.Column="2" Name="OkButton" Content="OK" Classes="default" Click="OnOk"/>
+        <Button Grid.Column="3" Content="Cancel" Click="OnDialogCloseClick"/>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <Grid Margin="16,12,16,12" ColumnDefinitions="230,*" RowDefinitions="Auto,*">
+      <TextBlock Text="Styles:" Margin="0,0,0,4"/>
+      <ListBox Grid.Row="1" Name="StyleList" Height="300" SelectionChanged="OnStyleChanged"/>
+      <StackPanel Grid.Column="1" Grid.RowSpan="2" Margin="16,0,0,0" Spacing="8">
+        <TextBlock Text="Preview:"/>
+        <Border BorderBrush="{DynamicResource SwChromeBorder}" BorderThickness="1" Background="White" Padding="10">
+          <local:TableStylePreview Name="Preview" Height="150"/>
+        </Border>
+        <TextBlock Text="Table Style Options" FontWeight="SemiBold" Margin="0,6,0,0"/>
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto">
+          <CheckBox Name="HeaderBox" Content="_Header Row" IsCheckedChanged="OnLookChanged"/>
+          <CheckBox Grid.Column="1" Name="FirstColumnBox" Content="_First Column" IsCheckedChanged="OnLookChanged"/>
+          <CheckBox Grid.Row="1" Name="TotalBox" Content="_Total Row" IsCheckedChanged="OnLookChanged"/>
+          <CheckBox Grid.Row="1" Grid.Column="1" Name="LastColumnBox" Content="_Last Column" IsCheckedChanged="OnLookChanged"/>
+          <CheckBox Grid.Row="2" Name="BandedRowsBox" Content="_Banded Rows" IsCheckedChanged="OnLookChanged"/>
+          <CheckBox Grid.Row="2" Grid.Column="1" Name="BandedColumnsBox" Content="Banded Col_umns" IsCheckedChanged="OnLookChanged"/>
+        </Grid>
+      </StackPanel>
+    </Grid>
+  </DockPanel>
+</local:DialogWindowBase>

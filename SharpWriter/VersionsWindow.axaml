@@ -1,0 +1,55 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.VersionsWindow"
+                        Title="Version History"
+                        Width="720" Height="480">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Name="TitleText" Text="Version History" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+        <TextBlock Text="Comment" VerticalAlignment="Center" Margin="0,0,8,0"/>
+        <TextBox Grid.Column="1" Name="CommentBox" Watermark="What this version is, for saving now"/>
+        <Button Grid.Column="2" Name="SaveButton" Content="Save Now" Click="OnSaveNow" Margin="8,0,0,0"
+                ToolTip.Tip="Save the document, recording this version with the comment"/>
+        <Button Grid.Column="3" Content="Close" Click="OnDialogCloseClick" Margin="8,0,0,0"/>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel DockPanel.Dock="Right" Margin="0,12,14,12" Spacing="6" Width="170">
+      <Button Name="ViewButton" Content="View" HorizontalAlignment="Stretch" Classes="default" Click="OnView"
+              ToolTip.Tip="Open the version in a tab of its own, to read or copy from"/>
+      <Button Name="CompareButton" Content="Compare with Current" HorizontalAlignment="Stretch" Click="OnCompare"
+              ToolTip.Tip="What has changed since: what was taken out struck through, what was put in underlined"/>
+      <Button Name="RestoreButton" Content="Restore" HorizontalAlignment="Stretch" Click="OnRestore"
+              ToolTip.Tip="Make the version the document's text again: one undo step, and the next save keeps the document as it is now as a version too"/>
+      <Button Name="DeleteButton" Content="Delete" HorizontalAlignment="Stretch" Click="OnDelete"
+              ToolTip.Tip="Take the selected versions out of the history, when the document is next saved"/>
+    </StackPanel>
+
+    <DockPanel Margin="14,12,12,12">
+      <TextBlock DockPanel.Dock="Top" Name="SummaryText" Classes="dim" Margin="0,0,0,6" TextWrapping="Wrap"/>
+      <ListBox Name="VersionList" SelectionMode="Multiple"/>
+    </DockPanel>
+  </DockPanel>
+</local:DialogWindowBase>

@@ -1,0 +1,91 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.DccStatWindow"
+                        Title="DCC Stat Line"
+                        Width="760" SizeToContent="Height">
+
+  <local:DialogWindowBase.Styles>
+    <Style Selector="Grid.form > TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Margin" Value="0,0,8,6"/>
+    </Style>
+    <Style Selector="Grid.form > TextBox">
+      <Setter Property="Margin" Value="0,0,12,6"/>
+    </Style>
+  </local:DialogWindowBase.Styles>
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Name="TitleText" Text="DCC Stat Line" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Name="OkButton" Content="OK" Classes="default" Click="OnOk"/>
+        <Button Content="Cancel" Click="OnDialogCloseClick"/>
+      </StackPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <!-- The line as it will read. -->
+    <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource SwChromeBorder}" BorderThickness="0,1,0,0" Height="120">
+      <ScrollViewer Name="PreviewScroller" HorizontalScrollBarVisibility="Disabled">
+        <local:DocumentEditor Name="Preview" Focusable="False" IsHitTestVisible="False"/>
+      </ScrollViewer>
+    </Border>
+
+    <Grid Classes="form" Margin="16,14,16,8" ColumnDefinitions="Auto,*,Auto,*,Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+      <TextBlock Grid.Row="0" Grid.Column="0" Text="Name"/>
+      <TextBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="3" Name="NameBox"/>
+      <TextBlock Grid.Row="0" Grid.Column="4" Text="Number"/>
+      <TextBox Grid.Row="0" Grid.Column="5" Name="AppearingBox" Watermark="3, or 1d6"/>
+
+      <TextBlock Grid.Row="1" Grid.Column="0" Text="Atk"/>
+      <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="5" Name="AttacksBox" Watermark="spear +1 melee (1d8)"/>
+
+      <TextBlock Grid.Row="2" Grid.Column="0" Text="Init"/>
+      <TextBox Grid.Row="2" Grid.Column="1" Name="InitBox"/>
+      <TextBlock Grid.Row="2" Grid.Column="2" Text="AC"/>
+      <TextBox Grid.Row="2" Grid.Column="3" Name="AcBox"/>
+      <TextBlock Grid.Row="2" Grid.Column="4" Text="HD"/>
+      <TextBox Grid.Row="2" Grid.Column="5" Name="HdBox"/>
+
+      <TextBlock Grid.Row="3" Grid.Column="0" Text="hp"/>
+      <TextBox Grid.Row="3" Grid.Column="1" Name="HpBox" Watermark="4 each"/>
+      <TextBlock Grid.Row="3" Grid.Column="2" Text="MV"/>
+      <TextBox Grid.Row="3" Grid.Column="3" Name="MvBox"/>
+      <TextBlock Grid.Row="3" Grid.Column="4" Text="Act"/>
+      <TextBox Grid.Row="3" Grid.Column="5" Name="ActBox"/>
+
+      <TextBlock Grid.Row="4" Grid.Column="0" Text="SP"/>
+      <TextBox Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="5" Name="SpecialBox" Watermark="infravision 60' (blank for none)"/>
+
+      <TextBlock Grid.Row="5" Grid.Column="0" Text="Fort"/>
+      <TextBox Grid.Row="5" Grid.Column="1" Name="FortBox"/>
+      <TextBlock Grid.Row="5" Grid.Column="2" Text="Ref"/>
+      <TextBox Grid.Row="5" Grid.Column="3" Name="RefBox"/>
+      <StackPanel Grid.Row="5" Grid.Column="4" Grid.ColumnSpan="2" Orientation="Horizontal">
+        <TextBlock Text="Will" VerticalAlignment="Center" Margin="0,0,8,6"/>
+        <TextBox Name="WillBox" Width="60" Margin="0,0,16,6"/>
+        <TextBlock Text="AL" VerticalAlignment="Center" Margin="0,0,8,6"/>
+        <ComboBox Name="AlignmentBox" Width="70" Margin="0,0,0,6"/>
+      </StackPanel>
+    </Grid>
+  </DockPanel>
+</local:DialogWindowBase>

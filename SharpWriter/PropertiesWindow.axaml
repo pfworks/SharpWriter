@@ -1,0 +1,54 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.PropertiesWindow"
+                        Title="Properties"
+                        Width="460"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Name="TitleText" Text="Properties" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Content="OK" Classes="default" Click="OnOk"/>
+        <Button Content="Cancel" Click="OnDialogCloseClick"/>
+      </StackPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,14,16,12" Spacing="10">
+      <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" Name="FieldsGrid">
+        <TextBlock Grid.Row="0" Text="Title:" Margin="0,0,10,8" VerticalAlignment="Center"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Name="TitleBox" Margin="0,0,0,8"/>
+        <TextBlock Grid.Row="1" Text="Subject:" Margin="0,0,10,8" VerticalAlignment="Center"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Name="SubjectBox" Margin="0,0,0,8"/>
+        <TextBlock Grid.Row="2" Text="Author:" Margin="0,0,10,8" VerticalAlignment="Center"/>
+        <TextBox Grid.Row="2" Grid.Column="1" Name="AuthorBox" Margin="0,0,0,8"/>
+        <TextBlock Grid.Row="3" Text="Keywords:" Margin="0,0,10,8" VerticalAlignment="Center"/>
+        <TextBox Grid.Row="3" Grid.Column="1" Name="KeywordsBox" Margin="0,0,0,8" Watermark="Separated by commas"/>
+        <TextBlock Grid.Row="4" Text="Description:" Margin="0,4,10,0" VerticalAlignment="Top"/>
+        <TextBox Grid.Row="4" Grid.Column="1" Name="DescriptionBox" AcceptsReturn="True" TextWrapping="Wrap" Height="72"/>
+      </Grid>
+      <Border Classes="rule"/>
+      <TextBlock Name="DatesText" Classes="dim" TextWrapping="Wrap"/>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

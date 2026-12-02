@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\sharpwriter.ico</ApplicationIcon>
+    <!-- Installed framework-dependent: run on .NET 8, or on a later .NET when
+         8 is not there. -->
+    <RollForward>Major</RollForward>
+    <RootNamespace>SharpWriter</RootNamespace>
+    <Version>0.56.0</Version>
+    <AssemblyTitle>SharpWriter</AssemblyTitle>
+    <Product>#Writer</Product>
+    <!-- AVLN3001: dialogs that take their dependencies via the constructor have
+         no public parameterless one, so Avalonia's *runtime* XAML loader could
+         not construct them. We only ever use the compiled-XAML path, and a
+         parameterless overload here would hand out an unusable dialog. -->
+    <NoWarn>$(NoWarn);AVLN3001</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The thesaurus's data is embedded once, below, not as an Avalonia resource too. -->
+    <AvaloniaResource Include="Assets\**" Exclude="Assets\thesaurus-en.gz;Assets\table-styles.json" />
+    <EmbeddedResource Include="Assets\hyph-en-us.txt" LogicalName="SharpWriter.hyph-en-us.txt" />
+    <EmbeddedResource Include="Assets\thesaurus-en.gz" LogicalName="SharpWriter.thesaurus-en.gz" />
+    <EmbeddedResource Include="Assets\table-styles.json" LogicalName="SharpWriter.table-styles.json" />
+  </ItemGroup>
+
+  <!-- The user manual goes beside the program, where Help > User Manual looks
+       for it, and so into the installer, which packs the publish folder. -->
+  <!-- The third-party notices go beside the program too: the Unicode licence asks for its notice with the data. -->
+  <ItemGroup>
+    <None Include="..\THIRD-PARTY-NOTICES.txt" Link="THIRD-PARTY-NOTICES.txt"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup Condition="Exists('..\docs\SharpWriter-User-Manual.pdf')">
+    <None Include="..\docs\SharpWriter-User-Manual.pdf" Link="SharpWriter-User-Manual.pdf"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.1.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.1.0" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.1.0" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.1.0" />
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.0.2" />
+    <PackageReference Include="CSharpMath.SkiaSharp" Version="0.5.1" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.10" />
+  </ItemGroup>
+</Project>

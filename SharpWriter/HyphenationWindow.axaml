@@ -1,0 +1,50 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.HyphenationWindow"
+                        Title="Hyphenation"
+                        Width="380"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Name="TitleText" Text="Hyphenation" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <Button Grid.Column="1" Name="OkButton" Content="OK" Classes="default" Click="OnOk"/>
+        <Button Grid.Column="2" Content="Cancel" Click="OnDialogCloseClick"/>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,12,16,12" Spacing="8">
+      <CheckBox Name="AutoBox" Content="_Automatically hyphenate document"/>
+      <CheckBox Name="CapsBox" Content="Hyphenate words in _CAPS"/>
+      <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+        <TextBlock Grid.Row="0" Text="Hyphenation zone:" VerticalAlignment="Center"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Name="ZoneBox" Width="110"/>
+        <TextBlock Grid.Row="1" Text="Limit consecutive hyphens to:" VerticalAlignment="Center" Margin="0,8,0,0"/>
+        <ComboBox Grid.Row="1" Grid.Column="1" Name="LimitBox" Width="110" Margin="0,8,0,0"/>
+      </Grid>
+      <TextBlock Classes="dim" TextWrapping="Wrap"
+                 Text="A wider zone breaks fewer words and leaves the lines more ragged; a narrower one, more words and evener lines. Ctrl+- puts an optional hyphen where you want a word broken, Ctrl+Shift+- a hyphen a line never ends at."/>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

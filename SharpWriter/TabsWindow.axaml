@@ -1,0 +1,72 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.TabsWindow"
+                        Title="Tabs"
+                        Width="440"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Text="Tabs" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <Button Grid.Column="1" Content="OK" Classes="default" Click="OnOk"/>
+        <Button Grid.Column="2" Content="Cancel" Click="OnDialogCloseClick"/>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,14,16,12" Spacing="10">
+      <Grid ColumnDefinitions="*,14,Auto">
+        <StackPanel Grid.Column="0" Spacing="4">
+          <TextBlock Text="Tab stop position:"/>
+          <TextBox Name="PositionBox" TextChanged="OnPositionTyped" ToolTip.Tip="In inches, or with cm, mm or pt"/>
+          <ListBox Name="StopList" Height="118" SelectionChanged="OnStopPicked"/>
+        </StackPanel>
+        <StackPanel Grid.Column="2" Spacing="6" Margin="0,20,0,0">
+          <Button Name="SetButton" Content="_Set" Click="OnSet" HorizontalAlignment="Stretch"/>
+          <Button Name="ClearButton" Content="C_lear" Click="OnClear" HorizontalAlignment="Stretch"/>
+          <Button Name="ClearAllButton" Content="Clear _All" Click="OnClearAll" HorizontalAlignment="Stretch"/>
+        </StackPanel>
+      </Grid>
+
+      <Grid ColumnDefinitions="*,*">
+        <StackPanel Grid.Column="0" Spacing="4">
+          <TextBlock Text="Alignment"/>
+          <RadioButton Name="LeftBox" GroupName="align" Content="_Left" IsChecked="True"/>
+          <RadioButton Name="CenterBox" GroupName="align" Content="_Centre"/>
+          <RadioButton Name="RightBox" GroupName="align" Content="_Right"/>
+          <RadioButton Name="DecimalBox" GroupName="align" Content="_Decimal"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Spacing="4">
+          <TextBlock Text="Leader"/>
+          <RadioButton Name="NoLeaderBox" GroupName="leader" Content="_None" IsChecked="True"/>
+          <RadioButton Name="DotsBox" GroupName="leader" Content="......."/>
+          <RadioButton Name="DashesBox" GroupName="leader" Content="-------"/>
+          <RadioButton Name="LineBox" GroupName="leader" Content="_______"/>
+        </StackPanel>
+      </Grid>
+
+      <TextBlock Name="NoteText" Classes="dim" TextWrapping="Wrap"
+                 Text="Past the last stop, tabs go to the default stops, every half inch from the margin."/>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

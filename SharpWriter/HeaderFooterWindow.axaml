@@ -1,0 +1,118 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.HeaderFooterWindow"
+                        Title="Header and Footer"
+                        Width="520"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Name="TitleText" Text="Header and Footer" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+        <Button Grid.Column="0" Content="Clear All" Margin="0" Click="OnClearAll"/>
+        <StackPanel Grid.Column="2" Orientation="Horizontal">
+          <Button Content="OK" Classes="default" Click="OnOk"/>
+        </StackPanel>
+        <StackPanel Grid.Column="3" Orientation="Horizontal">
+          <Button Content="Cancel" Click="OnDialogCloseClick"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,14,16,12" Spacing="10">
+
+      <TextBlock Classes="dim" TextWrapping="Wrap"
+                 Text="Type text in any slot. Use the field buttons to insert a page number or date; the placeholder is replaced when the page is drawn, printed or exported."/>
+
+      <!-- Which pages: Word's different first page, and different odd and even pages (Phase 47) -->
+      <StackPanel Orientation="Horizontal" Spacing="16">
+        <CheckBox Name="DifferentFirstBox" Content="Different _first page" IsCheckedChanged="OnPagesChanged"/>
+        <CheckBox Name="OddEvenBox" Content="Different _odd and even pages" IsCheckedChanged="OnPagesChanged"/>
+      </StackPanel>
+      <Grid ColumnDefinitions="Auto,*">
+        <TextBlock Grid.Column="0" Text="Pages:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        <ComboBox Grid.Column="1" Name="KindBox" HorizontalAlignment="Stretch" SelectionChanged="OnKindChanged"/>
+      </Grid>
+
+      <!-- Header -->
+      <TextBlock Text="Header" FontWeight="Bold"/>
+      <CheckBox Name="HeaderLinkedBox" Content="Same as _previous section" IsVisible="False"
+                IsCheckedChanged="OnLinkChanged"/>
+      <Grid Name="HeaderSlots" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto">
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Left:" Margin="0,0,10,0"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Name="HeaderLeft" GotFocus="OnSlotFocused"/>
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Centre:" Margin="0,6,10,0"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Name="HeaderCenter" Margin="0,6,0,0" GotFocus="OnSlotFocused"/>
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Right:" Margin="0,6,10,0"/>
+        <TextBox Grid.Row="2" Grid.Column="1" Name="HeaderRight" Margin="0,6,0,0" GotFocus="OnSlotFocused"/>
+      </Grid>
+
+      <Border Classes="rule"/>
+
+      <!-- Footer -->
+      <TextBlock Text="Footer" FontWeight="Bold"/>
+      <CheckBox Name="FooterLinkedBox" Content="Same as pre_vious section" IsVisible="False"
+                IsCheckedChanged="OnLinkChanged"/>
+      <Grid Name="FooterSlots" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto">
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Left:" Margin="0,0,10,0"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Name="FooterLeft" GotFocus="OnSlotFocused"/>
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Centre:" Margin="0,6,10,0"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Name="FooterCenter" Margin="0,6,0,0" GotFocus="OnSlotFocused"/>
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Right:" Margin="0,6,10,0"/>
+        <TextBox Grid.Row="2" Grid.Column="1" Name="FooterRight" Margin="0,6,0,0" GotFocus="OnSlotFocused"/>
+      </Grid>
+
+      <Border Classes="rule"/>
+
+      <!-- Fields insert into whichever slot was last focused -->
+      <StackPanel Spacing="6">
+        <TextBlock Name="FieldTargetText" Classes="dim"/>
+        <WrapPanel Name="FieldButtons" Orientation="Horizontal"/>
+      </StackPanel>
+
+      <Border Classes="rule"/>
+
+
+      <!-- Page numbering belongs to the section, beside the field it drives -->
+      <TextBlock Text="Page numbers" FontWeight="Bold"/>
+      <StackPanel Orientation="Horizontal" Spacing="14">
+        <RadioButton Name="ContinueNumberingBox" GroupName="Numbering" Content="Co_ntinue from previous section"
+                     IsChecked="True" VerticalAlignment="Center" IsCheckedChanged="OnNumberingChanged"/>
+        <RadioButton Name="RestartNumberingBox" GroupName="Numbering" Content="Start _at:"
+                     VerticalAlignment="Center" IsCheckedChanged="OnNumberingChanged"/>
+        <NumericUpDown Name="StartNumberBox" Minimum="0" Maximum="32767" Increment="1" Value="1"
+                       FormatString="0" Width="120" IsEnabled="False"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Spacing="10">
+        <TextBlock Text="Written as:" VerticalAlignment="Center"/>
+        <ComboBox Name="NumberFormatBox" Width="160" SelectedIndex="0">
+          <ComboBoxItem Content="1, 2, 3"/>
+          <ComboBoxItem Content="i, ii, iii"/>
+          <ComboBoxItem Content="I, II, III"/>
+          <ComboBoxItem Content="a, b, c"/>
+          <ComboBoxItem Content="A, B, C"/>
+        </ComboBox>
+      </StackPanel>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

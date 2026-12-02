@@ -1,0 +1,55 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.ThesaurusWindow"
+                        Title="Thesaurus"
+                        Width="600"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Name="TitleText" Text="Thesaurus" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto">
+        <Button Grid.Column="0" Name="LookUpButton" Content="_Look Up" Click="OnLookUp"/>
+        <Button Grid.Column="1" Name="PreviousButton" Content="_Previous" Click="OnPrevious"/>
+        <Button Grid.Column="3" Name="ReplaceButton" Content="_Replace" Classes="default" Click="OnReplace"/>
+        <Button Grid.Column="4" Content="Cancel" Click="OnDialogCloseClick"/>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <Grid Margin="16,12,16,12" ColumnDefinitions="*,14,*" RowDefinitions="Auto,Auto,*,Auto">
+      <StackPanel Grid.Row="0" Grid.Column="0" Spacing="4">
+        <TextBlock Text="Looked up:"/>
+        <TextBox Name="LookedUpBox" KeyDown="OnLookedUpKey"/>
+      </StackPanel>
+      <StackPanel Grid.Row="0" Grid.Column="2" Spacing="4">
+        <TextBlock Text="Replace with synonym:"/>
+        <TextBox Name="ReplaceBox"/>
+      </StackPanel>
+      <TextBlock Grid.Row="1" Grid.Column="0" Name="MeaningsLabel" Text="Meanings:" Margin="0,10,0,4"/>
+      <TextBlock Grid.Row="1" Grid.Column="2" Name="SynonymsLabel" Text="Synonyms:" Margin="0,10,0,4"/>
+      <ListBox Grid.Row="2" Grid.Column="0" Name="MeaningList" Height="260" SelectionMode="Single" SelectionChanged="OnMeaningChanged"/>
+      <ListBox Grid.Row="2" Grid.Column="2" Name="SynonymList" Height="260" SelectionMode="Single" SelectionChanged="OnSynonymChanged" DoubleTapped="OnSynonymDoubleTapped"/>
+      <TextBlock Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Name="GlossText" Classes="dim" TextWrapping="Wrap" Margin="0,8,0,0"/>
+    </Grid>
+  </DockPanel>
+</local:DialogWindowBase>

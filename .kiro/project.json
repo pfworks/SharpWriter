@@ -1,0 +1,34 @@
+{
+  "name": "SharpWriter",
+  "description": "A word processor inspired by Microsoft Word for Windows 1.1a, built with C#/Avalonia",
+  "version": "0.56.0",
+  "type": "dotnet",
+  "entryPoint": "SharpWriter/SharpWriter.csproj",
+  "solution": "SharpWriter.sln",
+  "framework": "net8.0",
+  "language": "csharp",
+  "build": {
+    "command": "dotnet build SharpWriter/SharpWriter.csproj -c Release",
+    "restore": "dotnet restore SharpWriter/SharpWriter.csproj",
+    "run": "dotnet run --project SharpWriter/SharpWriter.csproj",
+    "test": "dotnet test SharpWriter.Tests/SharpWriter.Tests.csproj",
+    "installer": "powershell -File installer/build-installer.ps1"
+  },
+  "structure": {
+    "src": "SharpWriter/",
+    "tests": "SharpWriter.Tests/",
+    "harnesses": "tools/",
+    "installer": "installer/",
+    "output": "publish/"
+  },
+  "dependencies": {
+    "Avalonia": "11.1.0",
+    "Avalonia.Desktop": "11.1.0",
+    "Avalonia.Themes.Fluent": "11.1.0",
+    "Avalonia.Fonts.Inter": "11.1.0",
+    "DocumentFormat.OpenXml": "3.0.2",
+    "CSharpMath.SkiaSharp": "0.5.1",
+    "System.Drawing.Common": "8.0.10"
+  },
+  "record": "FEATURES.md"
+}

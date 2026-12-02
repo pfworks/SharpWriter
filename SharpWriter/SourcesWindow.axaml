@@ -1,0 +1,56 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.SourcesWindow"
+                        Title="Sources"
+                        Width="560"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Name="TitleText" Text="Sources" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <Button Grid.Column="1" Name="InsertButton" Content="_Insert Citation" Classes="default" Click="OnInsert"/>
+        <Button Grid.Column="2" Name="CloseButton" Content="Close" Click="OnClose"/>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,12,16,12" Spacing="8">
+      <Grid ColumnDefinitions="Auto,*">
+        <TextBlock Text="Style:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        <ComboBox Grid.Column="1" Name="StyleBox" HorizontalAlignment="Stretch" SelectionChanged="OnStyleChanged"/>
+      </Grid>
+      <TextBlock Text="The document's sources:"/>
+      <ListBox Name="SourceList" Height="200" SelectionMode="Single" SelectionChanged="OnSourceChanged" DoubleTapped="OnSourceDoubleTapped"/>
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Content="_New..." Click="OnNew"/>
+        <Button Name="EditButton" Content="_Edit..." Click="OnEdit"/>
+        <Button Name="DeleteButton" Content="_Delete" Click="OnDelete"/>
+      </StackPanel>
+      <Grid ColumnDefinitions="Auto,*">
+        <TextBlock Text="Pages to cite:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        <TextBox Grid.Column="1" Name="PagesBox" Watermark="none" TextChanged="OnPagesChanged"/>
+      </Grid>
+      <TextBlock Name="PreviewText" Classes="dim" TextWrapping="Wrap"/>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

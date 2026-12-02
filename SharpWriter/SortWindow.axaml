@@ -1,0 +1,64 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.SortWindow"
+                        Title="Sort"
+                        Width="460"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Name="TitleText" Text="Sort" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <Button Grid.Column="1" Name="OkButton" Content="OK" Classes="default" Click="OnOk"/>
+        <Button Grid.Column="2" Content="Cancel" Click="OnDialogCloseClick"/>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,12,16,12" Spacing="8">
+      <TextBlock Name="WhatText" Classes="dim" TextWrapping="Wrap"/>
+      <Grid ColumnDefinitions="Auto,*,10,Auto,10,Auto" RowDefinitions="Auto,Auto,Auto">
+        <TextBlock Grid.Row="0" Text="Sort by:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        <ComboBox Grid.Row="0" Grid.Column="1" Name="Field1" HorizontalAlignment="Stretch"/>
+        <ComboBox Grid.Row="0" Grid.Column="3" Name="Type1" Width="96"/>
+        <ComboBox Grid.Row="0" Grid.Column="5" Name="Order1" Width="110"/>
+        <TextBlock Grid.Row="1" Text="Then by:" VerticalAlignment="Center" Margin="0,8,10,0"/>
+        <ComboBox Grid.Row="1" Grid.Column="1" Name="Field2" HorizontalAlignment="Stretch" Margin="0,8,0,0"/>
+        <ComboBox Grid.Row="1" Grid.Column="3" Name="Type2" Width="96" Margin="0,8,0,0"/>
+        <ComboBox Grid.Row="1" Grid.Column="5" Name="Order2" Width="110" Margin="0,8,0,0"/>
+        <TextBlock Grid.Row="2" Text="Then by:" VerticalAlignment="Center" Margin="0,8,10,0"/>
+        <ComboBox Grid.Row="2" Grid.Column="1" Name="Field3" HorizontalAlignment="Stretch" Margin="0,8,0,0"/>
+        <ComboBox Grid.Row="2" Grid.Column="3" Name="Type3" Width="96" Margin="0,8,0,0"/>
+        <ComboBox Grid.Row="2" Grid.Column="5" Name="Order3" Width="110" Margin="0,8,0,0"/>
+      </Grid>
+      <CheckBox Name="HeaderBox" Content="My list has a _header row" IsCheckedChanged="OnHeaderChanged"/>
+      <StackPanel Name="SeparatorPanel" Orientation="Horizontal" Spacing="12">
+        <TextBlock Text="Fields apart by:" VerticalAlignment="Center"/>
+        <RadioButton Name="TabsOption" GroupName="Separator" Content="_Tabs" IsChecked="True" IsCheckedChanged="OnSeparatorChanged"/>
+        <RadioButton Name="CommasOption" GroupName="Separator" Content="_Commas" IsCheckedChanged="OnSeparatorChanged"/>
+        <RadioButton Name="OtherOption" GroupName="Separator" Content="_Other:" IsCheckedChanged="OnSeparatorChanged"/>
+        <TextBox Name="OtherBox" Width="36" MaxLength="1" TextChanged="OnOtherTyped"/>
+      </StackPanel>
+      <CheckBox Name="CaseBox" Content="Case _sensitive"/>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

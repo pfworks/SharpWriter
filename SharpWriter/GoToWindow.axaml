@@ -1,0 +1,53 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.GoToWindow"
+                        Title="Go To"
+                        Width="330"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Text="Go To" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Content="Go" Classes="default" Click="OnGo"/>
+        <Button Content="Cancel" Click="OnDialogCloseClick"/>
+      </StackPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,14,16,12" Spacing="10">
+      <StackPanel Orientation="Horizontal" Spacing="16">
+        <RadioButton Name="LineBox" GroupName="target" Content="_Line" IsChecked="True"
+                     IsCheckedChanged="OnTargetChanged"/>
+        <RadioButton Name="PageBox" GroupName="target" Content="_Page"
+                     IsCheckedChanged="OnTargetChanged"/>
+      </StackPanel>
+
+      <Grid ColumnDefinitions="Auto,90">
+        <TextBlock Grid.Column="0" Name="NumberLabel" Text="Line:" Margin="0,0,10,0"/>
+        <TextBox Grid.Column="1" Name="NumberBox" KeyDown="OnNumberKeyDown"/>
+      </Grid>
+
+      <TextBlock Name="RangeText" Classes="dim"/>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

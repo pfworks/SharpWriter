@@ -1,0 +1,59 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.SplitCellsWindow"
+                        Title="Split Cells"
+                        Width="340"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Text="Split Cells" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Name="SplitButton" Content="Split" Classes="default" Click="OnSplit"/>
+        <Button Content="Cancel" Click="OnDialogCloseClick"/>
+      </StackPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,14,16,12" Spacing="10">
+      <Grid ColumnDefinitions="Auto,80" RowDefinitions="Auto,Auto">
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Columns:" Margin="0,0,12,0"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Name="ColumnsBox"
+                 TextChanged="OnSizeChanged" KeyDown="OnBoxKeyDown"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Rows:" Margin="0,8,12,0"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Name="RowsBox"
+                 Margin="0,8,0,0" TextChanged="OnSizeChanged" KeyDown="OnBoxKeyDown"/>
+      </Grid>
+
+      <Border Classes="rule"/>
+
+      <StackPanel Orientation="Horizontal" Spacing="14">
+        <Border Width="120" Height="90" VerticalAlignment="Center">
+          <Canvas Name="PreviewCanvas"/>
+        </Border>
+        <TextBlock Name="SummaryText" Classes="dim" VerticalAlignment="Center"
+                   TextWrapping="Wrap" MaxWidth="150"/>
+      </StackPanel>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

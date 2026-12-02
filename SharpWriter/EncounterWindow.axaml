@@ -1,0 +1,93 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.EncounterWindow"
+                        Title="Encounter Builder"
+                        Width="860" Height="620">
+
+  <local:DialogWindowBase.Styles>
+    <Style Selector="Grid.row > :is(Control)">
+      <Setter Property="Margin" Value="0,0,6,0"/>
+    </Style>
+    <Style Selector="TextBlock.big">
+      <Setter Property="FontSize" Value="20"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+  </local:DialogWindowBase.Styles>
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Text="Encounter Builder" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="*,Auto">
+        <CheckBox Name="InsertBlocksBox" IsChecked="True"
+                  Content="Also insert stat blocks for monsters the document does not have yet"/>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="12,0,0,0">
+          <Button Name="InsertButton" Content="Insert Encounter" Classes="default" Click="OnInsert"/>
+          <Button Content="Close" Click="OnDialogCloseClick"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <!-- The budgets and where the encounter stands among them. -->
+    <Border DockPanel.Dock="Bottom" Padding="16,10" Background="{DynamicResource SwChromeBackground}">
+      <StackPanel Spacing="6">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <TextBlock Name="DifficultyText" Classes="big" Text="No monsters yet"/>
+          <TextBlock Grid.Column="2" Name="TotalText" Classes="big"/>
+        </Grid>
+        <ProgressBar Name="BudgetBar" Height="12" Minimum="0" Maximum="1"/>
+        <TextBlock Name="BudgetText" Classes="dim"/>
+      </StackPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <Grid ColumnDefinitions="*,*" Margin="14,12,14,10">
+      <DockPanel Grid.Column="0" Margin="0,0,12,0">
+        <TextBlock DockPanel.Dock="Top" Text="Party" FontWeight="Bold" Margin="0,0,0,4"/>
+        <Grid DockPanel.Dock="Top" Classes="row" ColumnDefinitions="60,Auto,60,*" Margin="0,0,0,4">
+          <TextBox Name="CountBox"/>
+          <TextBlock Grid.Column="1" Text="characters of level" VerticalAlignment="Center"/>
+          <TextBox Grid.Column="2" Name="LevelBox"/>
+        </Grid>
+        <Grid DockPanel.Dock="Top" Classes="row" ColumnDefinitions="60,Auto,60,*" Margin="0,0,0,10">
+          <TextBox Name="Count2Box" Watermark="0"/>
+          <TextBlock Grid.Column="1" Text="more, of level" VerticalAlignment="Center"/>
+          <TextBox Grid.Column="2" Name="Level2Box"/>
+        </Grid>
+        <TextBlock DockPanel.Dock="Top" Text="Monsters" FontWeight="Bold" Margin="0,0,0,4"/>
+        <TextBox DockPanel.Dock="Top" Name="SearchBox" Watermark="Search the document's stat blocks and the SRD" Margin="0,0,0,6"/>
+        <Button DockPanel.Dock="Bottom" Name="AddButton" Content="Add →" Click="OnAdd" HorizontalAlignment="Right" Margin="0,6,0,0"/>
+        <ListBox Name="CandidateList"/>
+      </DockPanel>
+
+      <DockPanel Grid.Column="1">
+        <TextBlock DockPanel.Dock="Top" Text="In the encounter" FontWeight="Bold" Margin="0,0,0,4"/>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="6" Margin="0,6,0,0" HorizontalAlignment="Right">
+          <Button Content="+1" Click="OnMore" ToolTip.Tip="One more of these"/>
+          <Button Content="−1" Click="OnFewer" ToolTip.Tip="One fewer; none takes it out"/>
+          <ToggleButton Name="LairButton" Content="In Its Lair" Click="OnLair" ToolTip.Tip="Count the XP it is worth in its lair"/>
+        </StackPanel>
+        <ListBox Name="Picked"/>
+      </DockPanel>
+    </Grid>
+  </DockPanel>
+</local:DialogWindowBase>

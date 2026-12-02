@@ -1,0 +1,102 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.StatBlockWindow"
+                        Title="Stat Block"
+                        Width="980" Height="700">
+
+  <local:DialogWindowBase.Styles>
+    <Style Selector="Grid.row > :is(Control)">
+      <Setter Property="Margin" Value="0,0,6,0"/>
+    </Style>
+  </local:DialogWindowBase.Styles>
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Name="TitleText" Text="Stat Block" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Name="HintText" Classes="dim" VerticalAlignment="Center" TextWrapping="Wrap"
+                   Text="Modifiers, saves, initiative, XP and the proficiency bonus are worked out from the numbers. Write each trait or action on its own line: “Name. What it does.”"/>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="12,0,0,0">
+          <Button Name="OkButton" Content="OK" Classes="default" Click="OnOk"/>
+          <Button Content="Cancel" Click="OnDialogCloseClick"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <Grid ColumnDefinitions="560,*">
+      <ScrollViewer Grid.Column="0" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="16,12,12,12" Spacing="6">
+          <Grid ColumnDefinitions="*,Auto,90" Classes="row">
+            <TextBox Name="NameBox" Watermark="Name"/>
+            <TextBlock Grid.Column="1" Text="CR" VerticalAlignment="Center"/>
+            <ComboBox Grid.Column="2" Name="RatingBox" HorizontalAlignment="Stretch"/>
+          </Grid>
+          <Grid ColumnDefinitions="120,*,170" Classes="row">
+            <ComboBox Name="SizeBox" HorizontalAlignment="Stretch"/>
+            <TextBox Grid.Column="1" Name="TypeBox" Watermark="Type, e.g. Fey (Goblinoid)"/>
+            <TextBox Grid.Column="2" Name="AlignmentBox" Watermark="Alignment"/>
+          </Grid>
+          <Grid ColumnDefinitions="Auto,60,Auto,60,Auto,60,Auto,80" Classes="row">
+            <TextBlock Text="AC" VerticalAlignment="Center"/>
+            <TextBox Grid.Column="1" Name="AcBox"/>
+            <TextBlock Grid.Column="2" Text="HP" VerticalAlignment="Center"/>
+            <TextBox Grid.Column="3" Name="HpBox"/>
+            <TextBlock Grid.Column="4" Text="Initiative" VerticalAlignment="Center"/>
+            <TextBox Grid.Column="5" Name="InitiativeBox" Watermark="Dex"/>
+            <TextBlock Grid.Column="6" Text="Hit dice" VerticalAlignment="Center"/>
+            <TextBox Grid.Column="7" Name="DiceBox"/>
+          </Grid>
+          <TextBox Name="SpeedBox" Watermark="Speed, e.g. 30 ft., Fly 60 ft."/>
+
+          <Grid Name="AbilityGrid" ColumnDefinitions="*,*,*,*,*,*" RowDefinitions="Auto,Auto,Auto" Classes="row" Margin="0,4,0,0"/>
+
+          <TextBox Name="SkillsBox" Watermark="Skills, e.g. Stealth +6"/>
+          <TextBox Name="VulnerabilitiesBox" Watermark="Vulnerabilities"/>
+          <TextBox Name="ResistancesBox" Watermark="Resistances"/>
+          <TextBox Name="ImmunitiesBox" Watermark="Immunities"/>
+          <TextBox Name="GearBox" Watermark="Gear"/>
+          <TextBox Name="SensesBox" Watermark="Senses, e.g. Darkvision 60 ft.; Passive Perception 10"/>
+          <TextBox Name="LanguagesBox" Watermark="Languages"/>
+
+          <TextBlock Text="Traits" FontWeight="Bold" Margin="0,6,0,0"/>
+          <TextBox Name="TraitsBox" AcceptsReturn="True" TextWrapping="Wrap" Height="64"/>
+          <TextBlock Text="Actions" FontWeight="Bold"/>
+          <TextBox Name="ActionsBox" AcceptsReturn="True" TextWrapping="Wrap" Height="90"/>
+          <TextBlock Text="Bonus Actions" FontWeight="Bold"/>
+          <TextBox Name="BonusBox" AcceptsReturn="True" TextWrapping="Wrap" Height="52"/>
+          <TextBlock Text="Reactions" FontWeight="Bold"/>
+          <TextBox Name="ReactionsBox" AcceptsReturn="True" TextWrapping="Wrap" Height="52"/>
+          <TextBlock Text="Legendary Actions" FontWeight="Bold"/>
+          <TextBox Name="LegendaryIntroBox" Watermark="Legendary Action Uses: 3. Immediately after another creature's turn, …" TextWrapping="Wrap"/>
+          <TextBox Name="LegendaryBox" AcceptsReturn="True" TextWrapping="Wrap" Height="52"/>
+        </StackPanel>
+      </ScrollViewer>
+
+      <Border Grid.Column="1" BorderBrush="{DynamicResource SwChromeBorder}" BorderThickness="1,0,0,0">
+        <ScrollViewer Name="PreviewScroller" HorizontalScrollBarVisibility="Disabled">
+          <local:DocumentEditor Name="Preview" Focusable="False" IsHitTestVisible="False"/>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+  </DockPanel>
+</local:DialogWindowBase>

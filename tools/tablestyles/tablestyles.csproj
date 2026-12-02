@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Builds the table style gallery's data (SharpWriter/Assets/table-styles.json)
+       from Word's own definitions, read from a document's XML in which hidden
+       Word applied each style. Not shipped: its output is. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>tablestyles</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\SharpWriter\Model\**\*.cs" LinkBase="Model" />
+  </ItemGroup>
+
+</Project>

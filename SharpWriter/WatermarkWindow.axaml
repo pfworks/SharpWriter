@@ -1,0 +1,72 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.WatermarkWindow"
+                        Title="Printed Watermark"
+                        Width="470"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Name="TitleText" Text="Printed Watermark" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <Button Grid.Column="1" Name="OkButton" Content="OK" Classes="default" Click="OnOk"/>
+        <Button Grid.Column="2" Content="Cancel" Click="OnDialogCloseClick"/>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,12,16,12" Spacing="8">
+      <RadioButton Name="NoneOption" GroupName="Kind" Content="_No watermark" IsCheckedChanged="OnKindChanged"/>
+
+      <RadioButton Name="PictureOption" GroupName="Kind" Content="Pi_cture watermark" IsCheckedChanged="OnKindChanged"/>
+      <Grid Name="PicturePanel" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" Margin="24,0,0,0">
+        <Button Grid.Row="0" Grid.Column="0" Name="SelectButton" Content="_Select Picture..." Click="OnSelectPicture"/>
+        <TextBlock Grid.Row="0" Grid.Column="1" Name="PictureText" Classes="dim" VerticalAlignment="Center" Margin="10,0,0,0" TextTrimming="CharacterEllipsis"/>
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="10" Margin="0,8,0,0">
+          <TextBlock Text="Scale:" VerticalAlignment="Center"/>
+          <ComboBox Name="ScaleBox" Width="110"/>
+          <CheckBox Name="WashoutBox" Content="_Washout" Margin="12,0,0,0"/>
+        </StackPanel>
+      </Grid>
+
+      <RadioButton Name="TextOption" GroupName="Kind" Content="Te_xt watermark" IsCheckedChanged="OnKindChanged"/>
+      <Grid Name="TextPanel" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" Margin="24,0,0,0">
+        <TextBlock Grid.Row="0" Text="Text:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        <AutoCompleteBox Grid.Row="0" Grid.Column="1" Name="WordsBox" FilterMode="StartsWith" MinimumPrefixLength="0"/>
+        <TextBlock Grid.Row="1" Text="Font:" VerticalAlignment="Center" Margin="0,8,10,0"/>
+        <ComboBox Grid.Row="1" Grid.Column="1" Name="FontBox" HorizontalAlignment="Stretch" Margin="0,8,0,0"/>
+        <TextBlock Grid.Row="2" Text="Size:" VerticalAlignment="Center" Margin="0,8,10,0"/>
+        <ComboBox Grid.Row="2" Grid.Column="1" Name="SizeBox" Width="110" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+        <TextBlock Grid.Row="3" Text="Color:" VerticalAlignment="Center" Margin="0,8,10,0"/>
+        <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Spacing="12" Margin="0,8,0,0">
+          <ComboBox Name="ColourBox" Width="140"/>
+          <CheckBox Name="SemiBox" Content="S_emitransparent"/>
+        </StackPanel>
+        <TextBlock Grid.Row="4" Text="Layout:" VerticalAlignment="Center" Margin="0,8,10,0"/>
+        <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal" Spacing="12" Margin="0,8,0,0">
+          <RadioButton Name="DiagonalOption" GroupName="Layout" Content="_Diagonal"/>
+          <RadioButton Name="HorizontalOption" GroupName="Layout" Content="_Horizontal"/>
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

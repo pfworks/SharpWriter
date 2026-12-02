@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>input</RootNamespace>
+    <NoWarn>$(NoWarn);AVLN3001;CA1416</NoWarn>
+  </PropertyGroup>
+
+  <!-- Drives the real MainWindow with real key events on Avalonia's headless
+       platform: there is no OS window, so nothing can take focus or swallow
+       keystrokes meant for another program. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\SharpWriter\SharpWriter.csproj" />
+    <PackageReference Include="Avalonia.Headless" Version="11.1.0" />
+    <PackageReference Include="Avalonia.Skia" Version="11.1.0" />
+  </ItemGroup>
+
+</Project>

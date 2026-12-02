@@ -1,0 +1,180 @@
+== APA (Word says APA)
+  cite Smi19: (Smith, 2019, p. 23)
+  cite Bro15: (Brown & Lee, 2015)
+  cite Gar21: (Garcia, Chen, Okafor, & Novak, 2021)
+  cite Tay20: (Taylor, 2020)
+  cite Wil18: (Wilson, 2018)
+  cite Roy22: (Royal Horticultural Society, 2022)
+  cite Dep23: (Department of Agriculture, 2023)
+  cite Kim17: (Kim, 2017)
+  cite Dav22: (Davis, 2022)
+  bib: Brown, A., & Lee, D. (2015). *Soil and Water* (2 ed.). New York: Earth Books.
+  bib: Davis, P. (2022, April 15). Spring Planting Tips. *Garden Monthly*, pp. 22-25.
+  bib: Department of Agriculture. (2023). *Annual Crop Report.* Washington: Government Printing Office.
+  bib: Garcia, M., Chen, W., Okafor, N., & Novak, P. (2021). *Urban Farming Today.* Chicago: City Press.
+  bib: Kim, S. (2017). Vertical Gardens. *International Horticulture Conference* (pp. 10-18). Paris: IHC.
+  bib: Royal Horticultural Society. (2022, June 5). *Pruning Roses*. Retrieved March 3, 2024, from RHS: https://www.rhs.org.uk/pruning
+  bib: Smith, J. A. (2019). *The Art of Gardening.* London: Green Press.
+  bib: Taylor, E. R. (2020). Pollinators in Decline. *Journal of Ecology, 45*(3), 112-130.
+  bib: Wilson, M. (2018). Composting Basics. In R. Clarke (Ed.), *The Gardener's Handbook* (pp. 45-67). Boston: Leaf Publishing.
+== Chicago (Word says Chicago)
+  cite Smi19: (Smith 2019, 23)
+  cite Bro15: (Brown and Lee 2015)
+  cite Gar21: (Garcia, et al. 2021)
+  cite Tay20: (Taylor 2020)
+  cite Wil18: (Wilson 2018)
+  cite Roy22: (Royal Horticultural Society 2022)
+  cite Dep23: (Department of Agriculture 2023)
+  cite Kim17: (Kim 2017)
+  cite Dav22: (Davis 2022)
+  bib: Brown, Ann, and David Lee. 2015. *Soil and Water.* 2. New York: Earth Books.
+  bib: Davis, Paul. 2022. "Spring Planting Tips." *Garden Monthly*, April 15: 22-25.
+  bib: Department of Agriculture. 2023. *Annual Crop Report.* Washington: Government Printing Office.
+  bib: Garcia, Maria, Wei Chen, Ngozi Okafor, and Petra Novak. 2021. *Urban Farming Today.* Chicago: City Press.
+  bib: Kim, Soo. 2017. "Vertical Gardens." *International Horticulture Conference.* Paris: IHC. 10-18.
+  bib: Royal Horticultural Society. 2022. *Pruning Roses.* June 5. Accessed March 3, 2024. https://www.rhs.org.uk/pruning.
+  bib: Smith, John A. 2019. *The Art of Gardening.* London: Green Press.
+  bib: Taylor, Emma R. 2020. "Pollinators in Decline." *Journal of Ecology* 45 (3): 112-130.
+  bib: Wilson, Mark. 2018. "Composting Basics." In *The Gardener's Handbook*, edited by Ruth Clarke, 45-67. Boston: Leaf Publishing.
+== GB7714 (Word says GB7714)
+  cite Smi19: (Smith, 2019 p. 23)
+  cite Bro15: (Brown, et al., 2015)
+  cite Gar21: (Garcia, et al., 2021)
+  cite Tay20: (Pollinators in Decline, 2020)
+  cite Wil18: (Wilson, 2018)
+  cite Roy22: (Royal Horticultural Society, 2022)
+  cite Dep23: (Department of Agriculture, 2023)
+  cite Kim17: (Vertical Gardens, 2017)
+  cite Dav22: (Davis, 2022)
+  bib: Brown, Ann and Lee, David. 2015. *Soil and Water. *2. New York : Earth Books, 2015.
+  bib: Davis, Paul. 2022. Spring Planting Tips. *Garden Monthly. *April 15, 2022, pp. 22-25.
+  bib: Department of Agriculture. 2023. *Annual Crop Report. *Washington : Government Printing Office, 2023.
+  bib: Garcia, Maria, et al. 2021. *Urban Farming Today. *Chicago : City Press, 2021.
+  bib: *Pollinators in Decline. *Taylor, Emma R. 2020. 3, 2020, Journal of Ecology, Vol. 45, pp. 112-130.
+  bib: Royal Horticultural Society. 2022. Pruning Roses. *RHS. *[Online] June 5, 2022. [Cited: March 3, 2024.] https://www.rhs.org.uk/pruning.
+  bib: Smith, John A. 2019. *The Art of Gardening. *London : Green Press, 2019.
+  bib: *Vertical Gardens. *Kim, Soo. 2017. Paris : IHC, 2017. International Horticulture Conference. pp. 10-18.
+  bib: Wilson, Mark. 2018. Composting Basics. [ed.] Ruth Clarke. *The Gardener's Handbook. *Boston : Leaf Publishing, 2018, pp. 45-67.
+== Harvard - Anglia (Word says Harvard - Anglia)
+  cite Smi19: (Smith, 2019, p. 23)
+  cite Bro15: (Brown & Lee, 2015)
+  cite Gar21: (Garcia, et al., 2021)
+  cite Tay20: (Taylor, 2020)
+  cite Wil18: (Wilson, 2018)
+  cite Roy22: (Royal Horticultural Society, 2022)
+  cite Dep23: (Department of Agriculture, 2023)
+  cite Kim17: (Kim, 2017)
+  cite Dav22: (Davis, 2022)
+  bib: Brown, A. & Lee, D., 2015. *Soil and Water. *2 ed. New York: Earth Books.
+  bib: Davis, P., 2022. Spring Planting Tips. *Garden Monthly*, 15 April, pp. 22-25.
+  bib: Department of Agriculture, 2023. *Annual Crop Report, *Washington: Government Printing Office.
+  bib: Garcia, M., Chen, W., Okafor, N. & Novak, P., 2021. *Urban Farming Today. *Chicago: City Press.
+  bib: Kim, S., 2017. *Vertical Gardens. *Paris, IHC, pp. 10-18.
+  bib: Royal Horticultural Society, 2022. *Pruning Roses. *[Online] Available at: https://www.rhs.org.uk/pruning[Accessed 3 March 2024].
+  bib: Smith, J. A., 2019. *The Art of Gardening. *London: Green Press.
+  bib: Taylor, E. R., 2020. Pollinators in Decline. *Journal of Ecology, *45(3), pp. 112-130.
+  bib: Wilson, M., 2018. Composting Basics. In: R. Clarke, ed. *The Gardener's Handbook. *Boston: Leaf Publishing, pp. 45-67.
+== IEEE (Word says IEEE)
+  cite Smi19: [1, p. 23]
+  cite Bro15: [2]
+  cite Gar21: [3]
+  cite Tay20: [4]
+  cite Wil18: [5]
+  cite Roy22: [6]
+  cite Dep23: [7]
+  cite Kim17: [8]
+  cite Dav22: [9]
+  bib: [1] 
+  bib: J. A. Smith, The Art of Gardening, London: Green Press, 2019. 
+  bib: [2] 
+  bib: A. Brown and D. Lee, Soil and Water, 2 ed., New York: Earth Books, 2015. 
+  bib: [3] 
+  bib: M. Garcia, W. Chen, N. Okafor and P. Novak, Urban Farming Today, Chicago: City Press, 2021. 
+  bib: [4] 
+  bib: E. R. Taylor, "Pollinators in Decline," *Journal of Ecology, *vol. 45, no. 3, pp. 112-130, 2020. 
+  bib: [5] 
+  bib: M. Wilson, "Composting Basics," in *The Gardener's Handbook*, R. Clarke, Ed., Boston, Leaf Publishing, 2018, pp. 45-67.
+  bib: [6] 
+  bib: Royal Horticultural Society, "Pruning Roses," 5 June 2022. [Online]. Available: https://www.rhs.org.uk/pruning. [Accessed 3 March 2024].
+  bib: [7] 
+  bib: Department of Agriculture, "Annual Crop Report," Government Printing Office, Washington, 2023.
+  bib: [8] 
+  bib: S. Kim, "Vertical Gardens," in *International Horticulture Conference*, Paris, 2017. 
+  bib: [9] 
+  bib: P. Davis, "Spring Planting Tips," *Garden Monthly, *pp. 22-25, 15 April 2022. 
+== ISO 690 - First Element and Date (Word says ISO 690 - First Element and Date)
+  cite Smi19: (Smith, 2019 p. 23)
+  cite Bro15: (Brown, et al., 2015)
+  cite Gar21: (Garcia, et al., 2021)
+  cite Tay20: (Pollinators in Decline, 2020)
+  cite Wil18: (Wilson, 2018)
+  cite Roy22: (Royal Horticultural Society, 2022)
+  cite Dep23: (Department of Agriculture, 2023)
+  cite Kim17: (Vertical Gardens, 2017)
+  cite Dav22: (Davis, 2022)
+  bib: Brown, Ann and Lee, David. 2015. *Soil and Water. *2. New York : Earth Books, 2015.
+  bib: Davis, Paul. 2022. Spring Planting Tips. *Garden Monthly. *April 15, 2022, pp. 22-25.
+  bib: Department of Agriculture. 2023. *Annual Crop Report. *Washington : Government Printing Office, 2023.
+  bib: Garcia, Maria, et al. 2021. *Urban Farming Today. *Chicago : City Press, 2021.
+  bib: *Pollinators in Decline. *Taylor, Emma R. 2020. 3, 2020, Journal of Ecology, Vol. 45, pp. 112-130.
+  bib: Royal Horticultural Society. 2022. Pruning Roses. *RHS. *[Online] June 5, 2022. [Cited: March 3, 2024.] https://www.rhs.org.uk/pruning.
+  bib: Smith, John A. 2019. *The Art of Gardening. *London : Green Press, 2019.
+  bib: *Vertical Gardens. *Kim, Soo. 2017. Paris : IHC, 2017. International Horticulture Conference. pp. 10-18.
+  bib: Wilson, Mark. 2018. Composting Basics. [ed.] Ruth Clarke. *The Gardener's Handbook. *Boston : Leaf Publishing, 2018, pp. 45-67.
+== ISO 690 - Numerical Reference (Word says ISO 690 - Numerical Reference)
+  cite Smi19: (1 p. 23)
+  cite Bro15: (2)
+  cite Gar21: (3)
+  cite Tay20: (4)
+  cite Wil18: (5)
+  cite Roy22: (6)
+  cite Dep23: (7)
+  cite Kim17: (8)
+  cite Dav22: (9)
+  bib: 1. Smith, John A. *The Art of Gardening. *London : Green Press, 2019.
+  bib: 2. Brown, Ann and Lee, David. *Soil and Water. *2. New York : Earth Books, 2015.
+  bib: 3. Garcia, Maria, et al. *Urban Farming Today. *Chicago : City Press, 2021.
+  bib: 4. *Pollinators in Decline. *Taylor, Emma R. 3, 2020, Journal of Ecology, Vol. 45, pp. 112-130.
+  bib: 5. Wilson, Mark. Composting Basics. [ed.] Ruth Clarke. *The Gardener's Handbook. *Boston : Leaf Publishing, 2018, pp. 45-67.
+  bib: 6. Royal Horticultural Society. Pruning Roses. *RHS. *[Online] June 5, 2022. [Cited: March 3, 2024.] https://www.rhs.org.uk/pruning.
+  bib: 7. Department of Agriculture. *Annual Crop Report. *Washington : Government Printing Office, 2023.
+  bib: 8. *Vertical Gardens. *Kim, Soo. Paris : IHC, 2017. International Horticulture Conference. pp. 10-18.
+  bib: 9. Davis, Paul. Spring Planting Tips. *Garden Monthly. *April 15, 2022, pp. 22-25.
+== MLA (Word says MLA)
+  cite Smi19: (Smith 23)
+  cite Bro15: (Brown and Lee)
+  cite Gar21: (Garcia, Chen and Okafor)
+  cite Tay20: (Taylor)
+  cite Wil18: (Wilson)
+  cite Roy22: (Royal Horticultural Society)
+  cite Dep23: (Department of Agriculture)
+  cite Kim17: (Kim)
+  cite Dav22: (Davis)
+  bib: Brown, Ann and David Lee. *Soil and Water*. 2. New York: Earth Books, 2015.
+  bib: Davis, Paul. "Spring Planting Tips." *Garden Monthly* 15 April 2022: 22-25.
+  bib: Department of Agriculture. *Annual Crop Report*. Washington: Government Printing Office, 2023.
+  bib: Garcia, Maria, et al. *Urban Farming Today*. Chicago: City Press, 2021.
+  bib: Kim, Soo. "Vertical Gardens." *International Horticulture Conference*. Paris: IHC, 2017. 10-18.
+  bib: Royal Horticultural Society. *Pruning Roses*. 5 June 2022. 3 March 2024. <https://www.rhs.org.uk/pruning>.
+  bib: Smith, John A. *The Art of Gardening*. London: Green Press, 2019.
+  bib: Taylor, Emma R. "Pollinators in Decline." *Journal of Ecology* 45.3 (2020): 112-130.
+  bib: Wilson, Mark. "Composting Basics." *The Gardener's Handbook*. Ed. Ruth Clarke. Boston: Leaf Publishing, 2018. 45-67.
+== Turabian (Word says Turabian)
+  cite Smi19: (Smith 2019, 23)
+  cite Bro15: (Brown and Lee 2015)
+  cite Gar21: (Garcia, et al. 2021)
+  cite Tay20: (Taylor 2020)
+  cite Wil18: (Wilson 2018)
+  cite Roy22: (Royal Horticultural Society 2022)
+  cite Dep23: (Department of Agriculture 2023)
+  cite Kim17: (Kim 2017)
+  cite Dav22: (Davis 2022)
+  bib: Brown, Ann, and David Lee. *Soil and Water.* 2. New York: Earth Books, 2015.
+  bib: Davis, Paul. "Spring Planting Tips." *Garden Monthly*, April 15, 2022: 22-25.
+  bib: Department of Agriculture. *Annual Crop Report.* Washington: Government Printing Office, 2023.
+  bib: Garcia, Maria, Wei Chen, Ngozi Okafor, and Petra Novak. *Urban Farming Today.* Chicago: City Press, 2021.
+  bib: Kim, Soo. "Vertical Gardens." *International Horticulture Conference.* Paris: IHC, 2017. 10-18.
+  bib: Royal Horticultural Society. *Pruning Roses.* June 5, 2022. https://www.rhs.org.uk/pruning (accessed March 3, 2024).
+  bib: Smith, John A. *The Art of Gardening.* London: Green Press, 2019.
+  bib: Taylor, Emma R. "Pollinators in Decline." *Journal of Ecology* 45, no. 3 (2020): 112-130.
+  bib: Wilson, Mark. "Composting Basics." In *The Gardener's Handbook*, edited by Ruth Clarke, 45-67. Boston: Leaf Publishing, 2018.

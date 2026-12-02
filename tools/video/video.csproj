@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>video</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);AVLN3001;CA1416</NoWarn>
+  </PropertyGroup>
+
+  <!-- Makes docs/SharpWriter-Tour.mp4: the real window on Avalonia's headless
+       platform (nothing on screen), driven through a tour of its features,
+       encoded with Windows' own H.264 and AAC encoders (Media Foundation). -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\SharpWriter\SharpWriter.csproj" />
+    <PackageReference Include="Avalonia.Headless" Version="11.1.0" />
+    <PackageReference Include="Avalonia.Skia" Version="11.1.0" />
+  </ItemGroup>
+
+</Project>

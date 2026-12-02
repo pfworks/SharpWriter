@@ -1,0 +1,52 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.CrossRefWindow"
+                        Title="Cross-reference"
+                        Width="440"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Text="Cross-reference" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Name="InsertButton" Content="_Insert" Classes="default" Click="OnInsert"/>
+        <Button Content="Cancel" Click="OnDialogCloseClick"/>
+      </StackPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,14,16,12" Spacing="8">
+      <TextBlock Text="To which heading:"/>
+      <ListBox Name="HeadingList" Height="150" SelectionChanged="OnHeadingChanged" DoubleTapped="OnHeadingDoubleTapped"/>
+      <TextBlock Text="Insert a reference to:" Margin="0,4,0,0"/>
+      <StackPanel Orientation="Horizontal" Spacing="14">
+        <RadioButton Name="TextChoice" GroupName="Kind" Content="Heading _text" IsChecked="True" IsCheckedChanged="OnChanged"/>
+        <RadioButton Name="PageChoice" GroupName="Kind" Content="_Page number" IsCheckedChanged="OnChanged"/>
+        <RadioButton Name="AboveChoice" GroupName="Kind" Content="_Above or below" IsCheckedChanged="OnChanged"/>
+        <RadioButton Name="NumberChoice" GroupName="Kind" Content="Heading _number (a numbered heading's 2.1)" IsCheckedChanged="OnChanged"/>
+      </StackPanel>
+      <TextBlock Name="PreviewText" Classes="dim" TextWrapping="Wrap"/>
+      <TextBlock Classes="dim" TextWrapping="Wrap"
+                 Text="It keeps up as the heading moves and its page changes; it finds the heading by name, as a link does. Ctrl+click it to go there."/>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

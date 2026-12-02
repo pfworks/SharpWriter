@@ -1,0 +1,65 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.ConvertTableWindow"
+                        Title="Convert Text to Table"
+                        Width="380"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Name="TitleText" Text="Convert Text to Table" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <Button Grid.Column="1" Name="OkButton" Content="OK" Classes="default" Click="OnOk"/>
+        <Button Grid.Column="2" Content="Cancel" Click="OnDialogCloseClick"/>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,12,16,12" Spacing="8">
+      <StackPanel Name="SizePanel" Spacing="6">
+        <TextBlock Text="Table size" FontWeight="SemiBold"/>
+        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" Margin="12,0,0,0">
+          <TextBlock Text="Number of columns:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+          <NumericUpDown Grid.Column="1" Name="ColumnsBox" Minimum="1" Maximum="30" Increment="1" FormatString="0" Width="120" HorizontalAlignment="Left" ValueChanged="OnColumnsChanged"/>
+          <TextBlock Grid.Row="1" Text="Number of rows:" VerticalAlignment="Center" Margin="0,8,10,0"/>
+          <TextBlock Grid.Row="1" Grid.Column="1" Name="RowsText" VerticalAlignment="Center" Margin="0,8,0,0"/>
+        </Grid>
+        <TextBlock Text="AutoFit behavior" FontWeight="SemiBold" Margin="0,6,0,0"/>
+        <StackPanel Margin="12,0,0,0" Spacing="4">
+          <RadioButton Name="FixedOption" GroupName="Fit" Content="Fi_xed column width"/>
+          <RadioButton Name="ContentsOption" GroupName="Fit" Content="Auto_Fit to contents"/>
+          <RadioButton Name="WindowOption" GroupName="Fit" Content="AutoFit to win_dow"/>
+        </StackPanel>
+      </StackPanel>
+      <TextBlock Name="SeparateLabel" Text="Separate text at" FontWeight="SemiBold" Margin="0,6,0,0"/>
+      <StackPanel Orientation="Horizontal" Spacing="14" Margin="12,0,0,0">
+        <RadioButton Name="ParagraphsOption" GroupName="Separator" Content="_Paragraphs" IsCheckedChanged="OnSeparatorChanged"/>
+        <RadioButton Name="CommasOption" GroupName="Separator" Content="Co_mmas" IsCheckedChanged="OnSeparatorChanged"/>
+        <RadioButton Name="TabsOption" GroupName="Separator" Content="_Tabs" IsCheckedChanged="OnSeparatorChanged"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Spacing="8" Margin="12,0,0,0">
+        <RadioButton Name="OtherOption" GroupName="Separator" Content="_Other:" IsCheckedChanged="OnSeparatorChanged"/>
+        <TextBox Name="OtherBox" Width="40" MaxLength="1" Text="-" TextChanged="OnOtherChanged"/>
+      </StackPanel>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

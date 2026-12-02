@@ -1,0 +1,78 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>wrap</RootNamespace>
+    <NoWarn>$(NoWarn);AVLN3001;CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.1.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.1.0" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.1.0" />
+    <PackageReference Include="CSharpMath.SkiaSharp" Version="0.5.1" />
+  </ItemGroup>
+
+  <!-- Sources are linked rather than referenced: the app is a WinExe, and the
+       harness needs to reach private layout state by reflection without
+       dragging in the window chrome. -->
+  <ItemGroup>
+    <Compile Include="..\..\SharpWriter\Model\*.cs" LinkBase="Model" />
+    <Compile Include="..\..\SharpWriter\Spelling\ISpellCheckProvider.cs" LinkBase="Spelling" />
+    <Compile Include="..\..\SharpWriter\Spelling\UserDictionary.cs" LinkBase="Spelling" />
+    <Compile Include="..\..\SharpWriter\Spelling\SpellCheckService.cs" LinkBase="Spelling" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.cs" Link="DocumentEditor.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.TextMode.cs" Link="DocumentEditor.TextMode.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.Contents.cs" Link="DocumentEditor.Contents.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.Index.cs" Link="DocumentEditor.Index.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.Citations.cs" Link="DocumentEditor.Citations.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.Thesaurus.cs" Link="DocumentEditor.Thesaurus.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.Frames.cs" Link="DocumentEditor.Frames.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.AutoFit.cs" Link="DocumentEditor.AutoFit.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.TableStyles.cs" Link="DocumentEditor.TableStyles.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.Lists.cs" Link="DocumentEditor.Lists.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.DropCaps.cs" Link="DocumentEditor.DropCaps.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.Sort.cs" Link="DocumentEditor.Sort.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.PasteSpecial.cs" Link="DocumentEditor.PasteSpecial.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.Split.cs" Link="DocumentEditor.Split.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.Dates.cs" Link="DocumentEditor.Dates.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.PageBackground.cs" Link="DocumentEditor.PageBackground.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.LineNumbers.cs" Link="DocumentEditor.LineNumbers.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.Hyphenation.cs" Link="DocumentEditor.Hyphenation.cs" />
+    <EmbeddedResource Include="..\..\SharpWriter\Assets\hyph-en-us.txt" LogicalName="SharpWriter.hyph-en-us.txt" />
+    <EmbeddedResource Include="..\..\SharpWriter\Assets\thesaurus-en.gz" LogicalName="SharpWriter.thesaurus-en.gz" />
+    <EmbeddedResource Include="..\..\SharpWriter\Assets\table-styles.json" LogicalName="SharpWriter.table-styles.json" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.Boxes.cs" Link="DocumentEditor.Boxes.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.Revisions.cs" Link="DocumentEditor.Revisions.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.Comments.cs" Link="DocumentEditor.Comments.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.Painter.cs" Link="DocumentEditor.Painter.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.Symbols.cs" Link="DocumentEditor.Symbols.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.AutoCorrect.cs" Link="DocumentEditor.AutoCorrect.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.Links.cs" Link="DocumentEditor.Links.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.Dice.cs" Link="DocumentEditor.Dice.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.Keep.cs" Link="DocumentEditor.Keep.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.Widows.cs" Link="DocumentEditor.Widows.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.Prefetch.cs" Link="DocumentEditor.Prefetch.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentEditor.StatBlocks.cs" Link="DocumentEditor.StatBlocks.cs" />
+    <Compile Include="..\..\SharpWriter\TextMode\*.cs" LinkBase="TextMode" />
+    <Compile Include="..\..\SharpWriter\Sound\TypewriterSynth.cs" LinkBase="Sound" />
+    <Compile Include="..\..\SharpWriter\ImageTextRun.cs" Link="ImageTextRun.cs" />
+    <Compile Include="..\..\SharpWriter\EquationTextRun.cs" Link="EquationTextRun.cs" />
+    <Compile Include="..\..\SharpWriter\NoteReferenceRun.cs" Link="NoteReferenceRun.cs" />
+    <Compile Include="..\..\SharpWriter\EquationRenderer.cs" Link="EquationRenderer.cs" />
+    <Compile Include="..\..\SharpWriter\ImageOutline.cs" Link="ImageOutline.cs" />
+    <Compile Include="..\..\SharpWriter\TextSearch.cs" Link="TextSearch.cs" />
+    <Compile Include="..\..\SharpWriter\SearchQuery.cs" Link="SearchQuery.cs" />
+    <Compile Include="..\..\SharpWriter\WordSearch.cs" Link="WordSearch.cs" />
+    <Compile Include="..\..\SharpWriter\FindSession.cs" Link="FindSession.cs" />
+    <Compile Include="..\..\SharpWriter\TextJustification.cs" Link="TextJustification.cs" />
+    <Compile Include="..\..\SharpWriter\CloudFonts.cs" Link="CloudFonts.cs" />
+    <Compile Include="..\..\SharpWriter\DocumentStats.cs" Link="DocumentStats.cs" />
+    <Compile Include="..\..\SharpWriter\AppPaths.cs" Link="AppPaths.cs" />
+    <Compile Include="..\..\SharpWriter\ThemeCatalog.cs" Link="ThemeCatalog.cs" />
+  </ItemGroup>
+
+</Project>

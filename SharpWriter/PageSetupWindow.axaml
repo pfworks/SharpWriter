@@ -1,0 +1,124 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.PageSetupWindow"
+                        Title="Page Setup"
+                        Width="420"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Text="Page Setup" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Content="OK" Classes="default" Click="OnOk"/>
+        <Button Content="Cancel" Click="OnDialogCloseClick"/>
+      </StackPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,14,16,12" Spacing="12">
+
+      <!-- Paper -->
+      <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Paper size:" Margin="0,0,12,0"/>
+        <ComboBox Grid.Row="0" Grid.Column="1" Name="PaperBox"
+                  HorizontalAlignment="Stretch" SelectionChanged="OnPaperChanged"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Orientation:" Margin="0,10,12,0"/>
+        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal"
+                    Margin="0,10,0,0" Spacing="16">
+          <RadioButton Name="PortraitBox" GroupName="orient" Content="P_ortrait"
+                       IsChecked="True" IsCheckedChanged="OnOrientationChanged"/>
+          <RadioButton Name="LandscapeBox" GroupName="orient" Content="_Landscape"
+                       IsCheckedChanged="OnOrientationChanged"/>
+        </StackPanel>
+      </Grid>
+
+      <Border Classes="rule"/>
+
+      <!-- Margins -->
+      <StackPanel Spacing="8">
+        <TextBlock Text="Margins (inches)" FontWeight="Bold"/>
+        <Grid ColumnDefinitions="Auto,90,20,Auto,90" RowDefinitions="Auto,Auto">
+          <TextBlock Grid.Row="0" Grid.Column="0" Text="Top:" Margin="0,0,10,0"/>
+          <TextBox Grid.Row="0" Grid.Column="1" Name="MarginTopBox" TextChanged="OnMarginChanged"/>
+          <TextBlock Grid.Row="0" Grid.Column="3" Text="Left:" Margin="0,0,10,0"/>
+          <TextBox Grid.Row="0" Grid.Column="4" Name="MarginLeftBox" TextChanged="OnMarginChanged"/>
+
+          <TextBlock Grid.Row="1" Grid.Column="0" Text="Bottom:" Margin="0,8,10,0"/>
+          <TextBox Grid.Row="1" Grid.Column="1" Name="MarginBottomBox"
+                   Margin="0,8,0,0" TextChanged="OnMarginChanged"/>
+          <TextBlock Grid.Row="1" Grid.Column="3" Text="Right:" Margin="0,8,10,0"/>
+          <TextBox Grid.Row="1" Grid.Column="4" Name="MarginRightBox"
+                   Margin="0,8,0,0" TextChanged="OnMarginChanged"/>
+        </Grid>
+      </StackPanel>
+
+      <Border Classes="rule"/>
+
+      <!-- Newspaper columns -->
+      <StackPanel Orientation="Horizontal" Spacing="10">
+        <TextBlock Text="Columns:" VerticalAlignment="Center"/>
+        <NumericUpDown Name="ColumnsBox" Minimum="1" Maximum="9" Increment="1" FormatString="0"
+                       Width="110" ValueChanged="OnColumnsChanged"/>
+        <TextBlock Text="Spacing (in):" VerticalAlignment="Center" Margin="10,0,0,0"/>
+        <TextBox Name="ColumnSpacingBox" Width="70" TextChanged="OnMarginChanged"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Spacing="10">
+        <TextBlock Text="Widths:" VerticalAlignment="Center"/>
+        <ComboBox Name="ColumnWidthsBox" Width="150" SelectedIndex="0" SelectionChanged="OnPaperChanged">
+          <ComboBoxItem Content="Equal"/>
+          <ComboBoxItem Content="Narrow left"/>
+          <ComboBoxItem Content="Narrow right"/>
+        </ComboBox>
+        <CheckBox Name="LineBetweenBox" Content="Line between _columns" IsCheckedChanged="OnOrientationChanged"/>
+      </StackPanel>
+
+      <Border Classes="rule"/>
+
+      <!-- Live preview -->
+      <StackPanel Orientation="Horizontal" Spacing="16">
+        <Border Name="PreviewFrame" Width="110" Height="110"
+                HorizontalAlignment="Left" VerticalAlignment="Center">
+          <Canvas Name="PreviewCanvas"/>
+        </Border>
+        <StackPanel VerticalAlignment="Center" Spacing="3">
+          <TextBlock Name="SizeText" Classes="dim"/>
+          <TextBlock Name="AreaText" Classes="dim"/>
+          <TextBlock Name="WarningText" Text="" Foreground="#C42B1C" TextWrapping="Wrap"
+                     MaxWidth="230"/>
+        </StackPanel>
+      </StackPanel>
+
+      <Border Classes="rule"/>
+
+      <!-- Which sections, and whether new documents start like this -->
+      <StackPanel Spacing="6">
+        <StackPanel Name="ApplyToPanel" Orientation="Horizontal" Spacing="16" IsVisible="False">
+          <TextBlock Text="Apply to:" VerticalAlignment="Center"/>
+          <RadioButton Name="ThisSectionBox" GroupName="applyTo" Content="This _section" IsChecked="True"/>
+          <RadioButton Name="WholeDocumentBox" GroupName="applyTo" Content="_Whole document"/>
+        </StackPanel>
+        <CheckBox Name="MakeDefaultBox" Content="Make this the _default for new documents"/>
+      </StackPanel>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

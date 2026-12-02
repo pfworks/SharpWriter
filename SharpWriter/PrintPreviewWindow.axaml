@@ -1,0 +1,85 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.PrintPreviewWindow"
+                        Title="Print Preview"
+                        Width="900" Height="700"
+                        CanResize="True"
+                        WindowStartupLocation="CenterOwner">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed"
+            DoubleTapped="OnTitleBarDoubleTapped">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Text="Print Preview" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <!-- Preview toolbar -->
+    <Border DockPanel.Dock="Top" Padding="10,7"
+            Background="{DynamicResource SwChromeBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1">
+      <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+        <Button Content="Print..." Classes="default" MinWidth="80" Margin="0"
+                Click="OnPrint"/>
+
+        <Border Width="1" Height="20" Margin="8,0"
+                Background="{DynamicResource SwSeparator}"/>
+
+        <Button Content="&#x23EE;" MinWidth="34" Margin="0" ToolTip.Tip="First page"
+                Click="OnFirstPage"/>
+        <Button Content="&#x25C0;" MinWidth="34" Margin="0" ToolTip.Tip="Previous page"
+                Click="OnPreviousPage"/>
+        <TextBlock Name="PageLabel" Text="Page 1 of 1" VerticalAlignment="Center"
+                   Margin="8,0" MinWidth="90"/>
+        <Button Content="&#x25B6;" MinWidth="34" Margin="0" ToolTip.Tip="Next page"
+                Click="OnNextPage"/>
+        <Button Content="&#x23ED;" MinWidth="34" Margin="0" ToolTip.Tip="Last page"
+                Click="OnLastPage"/>
+
+        <Border Width="1" Height="20" Margin="8,0"
+                Background="{DynamicResource SwSeparator}"/>
+
+        <Button Content="Fit Page" MinWidth="70" Margin="0" Click="OnFitPage"/>
+        <Button Content="Fit Width" MinWidth="70" Margin="0" Click="OnFitWidth"/>
+        <Button Content="&#x2212;" MinWidth="34" Margin="0" ToolTip.Tip="Zoom out"
+                Click="OnZoomOut"/>
+        <TextBlock Name="ZoomLabel" Text="100%" VerticalAlignment="Center"
+                   Margin="4,0" MinWidth="46"/>
+        <Button Content="+" MinWidth="34" Margin="0" ToolTip.Tip="Zoom in"
+                Click="OnZoomIn"/>
+
+        <Border Width="1" Height="20" Margin="8,0"
+                Background="{DynamicResource SwSeparator}"/>
+
+        <TextBlock Name="SetupLabel" Classes="dim" VerticalAlignment="Center"/>
+      </StackPanel>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Button Content="Close" HorizontalAlignment="Right" Margin="0"
+              Click="OnDialogCloseClick"/>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <ScrollViewer Name="PreviewScroller"
+                  HorizontalScrollBarVisibility="Auto"
+                  VerticalScrollBarVisibility="Auto">
+      <local:DocumentEditor Name="Preview" ViewMode="Page" Focusable="False"/>
+    </ScrollViewer>
+  </DockPanel>
+</local:DialogWindowBase>

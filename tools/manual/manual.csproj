@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>manual</RootNamespace>
+    <NoWarn>$(NoWarn);AVLN3001;CA1416</NoWarn>
+  </PropertyGroup>
+
+  <!-- Builds docs/SharpWriter-User-Manual.pdf from docs/manual/manual.md:
+       screenshots of the real window on Avalonia's headless platform (no OS
+       window, nothing on screen), key and menu tables from the app's own
+       tables, equations typeset by the app's own renderer, and the whole laid out
+       and exported to PDF by #Writer itself (no PDF library of its own). -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\SharpWriter\SharpWriter.csproj" />
+    <PackageReference Include="Avalonia.Headless" Version="11.1.0" />
+    <PackageReference Include="Avalonia.Skia" Version="11.1.0" />
+  </ItemGroup>
+
+</Project>

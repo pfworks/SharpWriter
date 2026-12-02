@@ -1,0 +1,63 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.CaptionWindow"
+                        Title="Caption"
+                        Width="440"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Name="TitleText" Text="Caption" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <Button Grid.Column="1" Name="OkButton" Content="OK" Classes="default" Click="OnOk"/>
+        <Button Grid.Column="2" Content="Cancel" Click="OnDialogCloseClick"/>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,12,16,12" Spacing="9">
+      <TextBlock Text="Caption:"/>
+      <Grid ColumnDefinitions="Auto,*">
+        <TextBlock Grid.Column="0" Name="NumberText" VerticalAlignment="Center" Margin="0,0,6,0" FontStyle="Italic"/>
+        <TextBox Grid.Column="1" Name="WordsBox" Watermark="What it shows, after the number" TextChanged="OnTyped"/>
+      </Grid>
+
+      <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto">
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Label:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        <ComboBox Grid.Row="0" Grid.Column="1" Name="LabelBox" HorizontalAlignment="Stretch" SelectionChanged="OnPicked"/>
+        <Button Grid.Row="0" Grid.Column="2" Content="_New Label..." Margin="8,0,0,0" Click="OnNewLabel"/>
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Position:" VerticalAlignment="Center" Margin="0,8,10,0"/>
+        <ComboBox Grid.Row="1" Grid.Column="1" Name="PositionBox" HorizontalAlignment="Stretch" Margin="0,8,0,0" SelectionChanged="OnPicked"/>
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Numbering:" VerticalAlignment="Center" Margin="0,8,10,0"/>
+        <ComboBox Grid.Row="2" Grid.Column="1" Name="FormatBox" HorizontalAlignment="Stretch" Margin="0,8,0,0" SelectionChanged="OnPicked"/>
+      </Grid>
+
+      <StackPanel Name="NewLabelPanel" Orientation="Horizontal" Spacing="8" IsVisible="False">
+        <TextBox Name="NewLabelBox" Width="200" Watermark="A label of your own, such as Map"/>
+        <Button Content="Add" Click="OnAddLabel"/>
+      </StackPanel>
+
+      <TextBlock Classes="dim" TextWrapping="Wrap"
+                 Text="The number counts itself: add, delete or move a caption and the others renumber. Insert ▸ Table of Figures lists a label's captions."/>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

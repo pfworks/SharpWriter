@@ -1,0 +1,69 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.PathfinderStatWindow"
+                        Title="Pathfinder Stat Block"
+                        Width="860" Height="700">
+
+  <local:DialogWindowBase.Styles>
+    <Style Selector="Grid.form > TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Margin" Value="0,0,8,6"/>
+    </Style>
+    <Style Selector="Grid.form > TextBox">
+      <Setter Property="Margin" Value="0,0,12,6"/>
+    </Style>
+  </local:DialogWindowBase.Styles>
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Name="TitleText" Text="Pathfinder Stat Block" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Name="OkButton" Content="OK" Classes="default" Click="OnOk"/>
+        <Button Content="Cancel" Click="OnDialogCloseClick"/>
+      </StackPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <Grid Classes="form" DockPanel.Dock="Top" Margin="16,14,16,4" ColumnDefinitions="Auto,*,Auto,90,Auto,*">
+      <TextBlock Grid.Column="0" Text="Name"/>
+      <TextBox Grid.Column="1" Name="NameBox"/>
+      <TextBlock Grid.Column="2" Name="LevelLabel" Text="Level"/>
+      <TextBox Grid.Column="3" Name="LevelBox"/>
+      <TextBlock Grid.Column="4" Name="TraitsLabel" Text="Traits"/>
+      <TextBox Grid.Column="5" Name="TraitsBox" Watermark="Small, Goblin, Humanoid"/>
+    </Grid>
+    <TextBlock DockPanel.Dock="Top" Classes="dim" Margin="16,0,16,6" TextWrapping="Wrap"
+               Text="The block's lines, one to a line: **bold** for a label, # for a heading, --- for a rule, &gt; before an ability. ◆ ◆◆ ◆◆◆ are actions, ◇ a free action, ⤾ a reaction."/>
+
+    <Grid ColumnDefinitions="*,*" Margin="16,0,16,12">
+      <TextBox Grid.Column="0" Name="BodyBox" AcceptsReturn="True" TextWrapping="NoWrap"
+               VerticalAlignment="Stretch" VerticalContentAlignment="Top" MinHeight="360"
+               ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Auto"
+               FontFamily="Consolas" FontSize="12" Margin="0,0,10,0"/>
+      <Border Grid.Column="1" BorderBrush="{DynamicResource SwChromeBorder}" BorderThickness="1">
+        <ScrollViewer Name="PreviewScroller" HorizontalScrollBarVisibility="Disabled">
+          <local:DocumentEditor Name="Preview" Focusable="False" IsHitTestVisible="False"/>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+  </DockPanel>
+</local:DialogWindowBase>

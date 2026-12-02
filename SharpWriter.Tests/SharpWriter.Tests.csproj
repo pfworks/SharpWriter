@@ -1,0 +1,77 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.0.2" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Fixtures\**" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\SharpWriter\Assets\srd-5.2.1.json" Link="srd-5.2.1.json" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="..\SharpWriter\Assets\hyph-en-us.txt" LogicalName="SharpWriter.hyph-en-us.txt" />
+    <EmbeddedResource Include="..\SharpWriter\Assets\thesaurus-en.gz" LogicalName="SharpWriter.thesaurus-en.gz" />
+    <EmbeddedResource Include="..\SharpWriter\Assets\table-styles.json" LogicalName="SharpWriter.table-styles.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <!-- The classes under test are deliberately UI-free. Linking the sources
+       rather than referencing the project keeps Avalonia and the WinExe output
+       type out of the test run. -->
+  <ItemGroup>
+    <Compile Include="..\SharpWriter\TextSearch.cs" Link="TextSearch.cs" />
+    <Compile Include="..\SharpWriter\SearchQuery.cs" Link="SearchQuery.cs" />
+    <Compile Include="..\SharpWriter\WordSearch.cs" Link="WordSearch.cs" />
+    <Compile Include="..\SharpWriter\DocumentStats.cs" Link="DocumentStats.cs" />
+    <Compile Include="..\SharpWriter\RecentFiles.cs" Link="RecentFiles.cs" />
+    <Compile Include="..\SharpWriter\AutosaveStore.cs" Link="AutosaveStore.cs" />
+    <Compile Include="..\SharpWriter\ColorPalette.cs" Link="ColorPalette.cs" />
+    <Compile Include="..\SharpWriter\AppPaths.cs" Link="AppPaths.cs" />
+    <Compile Include="..\SharpWriter\CommandLine.cs" Link="CommandLine.cs" />
+    <Compile Include="..\SharpWriter\Preferences.cs" Link="Preferences.cs" />
+    <Compile Include="..\SharpWriter\ThemeCatalog.cs" Link="ThemeCatalog.cs" />
+    <Compile Include="..\SharpWriter\PrintLayout.cs" Link="PrintLayout.cs" />
+    <Compile Include="..\SharpWriter\LatexWriter.cs" Link="LatexWriter.cs" />
+    <!-- Text mode's models only; CellCanvas paints and is not linked. -->
+    <Compile Include="..\SharpWriter\TextMode\TextModePalette.cs" LinkBase="TextMode" />
+    <Compile Include="..\SharpWriter\TextMode\TextModeProjection.cs" LinkBase="TextMode" />
+    <Compile Include="..\SharpWriter\TextMode\CellBuffer.cs" LinkBase="TextMode" />
+    <Compile Include="..\SharpWriter\TextMode\TextMenu.cs" LinkBase="TextMode" />
+    <Compile Include="..\SharpWriter\TextMode\TextDialog.cs" LinkBase="TextMode" />
+    <Compile Include="..\SharpWriter\TextMode\FileBrowser.cs" LinkBase="TextMode" />
+    <Compile Include="..\SharpWriter\TextMode\DisplayColours.cs" LinkBase="TextMode" />
+    <Compile Include="..\SharpWriter\FindSession.cs" Link="FindSession.cs" />
+    <Compile Include="..\SharpWriter\Import\*.cs" LinkBase="Import" />
+    <!-- The synthesiser, not the waveOut player. -->
+    <Compile Include="..\SharpWriter\Sound\TypewriterSynth.cs" LinkBase="Sound" />
+
+    <!-- The key tables are platform-free on purpose; the handlers that feed
+         them from Avalonia's key events are not linked. -->
+    <Compile Include="..\SharpWriter\Keyboard\AppCommand.cs" LinkBase="Keyboard" />
+    <Compile Include="..\SharpWriter\Keyboard\KeyboardMode.cs" LinkBase="Keyboard" />
+    <Compile Include="..\SharpWriter\Keyboard\FunctionKeyMap.cs" LinkBase="Keyboard" />
+    <Compile Include="..\SharpWriter\Keyboard\WordStarKeys.cs" LinkBase="Keyboard" />
+    <Compile Include="..\SharpWriter\Model\*.cs" LinkBase="Model" />
+    <!-- The PDF rewriter and font subsetter are byte work, free of Avalonia and Skia. -->
+    <Compile Include="..\SharpWriter\Pdf\*.cs" LinkBase="Pdf" />
+
+    <!-- The spelling logic worth testing is UI- and platform-free; the Windows
+         COM backend is deliberately left out of the test build. -->
+    <Compile Include="..\SharpWriter\Spelling\ISpellCheckProvider.cs" LinkBase="Spelling" />
+    <Compile Include="..\SharpWriter\Spelling\UserDictionary.cs" LinkBase="Spelling" />
+    <Compile Include="..\SharpWriter\Spelling\SpellCheckService.cs" LinkBase="Spelling" />
+  </ItemGroup>
+
+</Project>

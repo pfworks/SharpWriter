@@ -1,0 +1,31 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SharpWriter.App">
+
+  <!-- Startup palette (Modern). MainWindow.ApplyTheme() overwrites these at
+       runtime; they live at application scope so dialog windows resolve the
+       same DynamicResources as the main window. -->
+  <Application.Resources>
+    <SolidColorBrush x:Key="SwChromeBackground" Color="#F5F5F5"/>
+    <SolidColorBrush x:Key="SwChromeForeground" Color="#1A1A1A"/>
+    <SolidColorBrush x:Key="SwChromeBorder" Color="#E0E0E0"/>
+    <SolidColorBrush x:Key="SwChromeHover" Color="#E4E4E4"/>
+    <SolidColorBrush x:Key="SwSeparator" Color="#CCCCCC"/>
+    <SolidColorBrush x:Key="SwAccent" Color="#0078D4"/>
+    <SolidColorBrush x:Key="SwAccentForeground" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="SwTitleBackground" Color="#EAEAEA"/>
+    <SolidColorBrush x:Key="SwTitleForeground" Color="#1A1A1A"/>
+    <SolidColorBrush x:Key="SwPopupBackground" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="SwPopupForeground" Color="#1A1A1A"/>
+    <SolidColorBrush x:Key="SwStatusForeground" Color="#444444"/>
+    <SolidColorBrush x:Key="SwStatusDim" Color="#888888"/>
+    <SolidColorBrush x:Key="SwEditorBackground" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="SwEditorForeground" Color="#000000"/>
+    <FontFamily x:Key="SwChromeFontFamily">Segoe UI</FontFamily>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://SharpWriter/DialogStyles.axaml"/>
+  </Application.Styles>
+</Application>

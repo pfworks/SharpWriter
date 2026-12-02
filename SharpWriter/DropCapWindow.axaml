@@ -1,0 +1,57 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.DropCapWindow"
+                        Title="Drop Cap"
+                        Width="380"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Name="TitleText" Text="Drop Cap" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <Button Grid.Column="1" Name="OkButton" Content="OK" Classes="default" Click="OnOk"/>
+        <Button Grid.Column="2" Content="Cancel" Click="OnDialogCloseClick"/>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,12,16,12" Spacing="9">
+      <TextBlock Text="Position" FontWeight="SemiBold"/>
+      <StackPanel Orientation="Horizontal" Spacing="16">
+        <RadioButton Name="NoneOption" GroupName="Position" Content="_None" IsCheckedChanged="OnChanged"/>
+        <RadioButton Name="DroppedOption" GroupName="Position" Content="_Dropped" IsCheckedChanged="OnChanged"/>
+        <RadioButton Name="MarginOption" GroupName="Position" Content="In _margin" IsCheckedChanged="OnChanged"/>
+      </StackPanel>
+      <TextBlock Text="Options" FontWeight="SemiBold" Margin="0,4,0,0"/>
+      <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto">
+        <TextBlock Grid.Row="0" Text="Font:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        <ComboBox Grid.Row="0" Grid.Column="1" Name="FontBox" HorizontalAlignment="Stretch"/>
+        <TextBlock Grid.Row="1" Text="Lines to drop:" VerticalAlignment="Center" Margin="0,8,10,0"/>
+        <NumericUpDown Grid.Row="1" Grid.Column="1" Name="LinesBox" Minimum="1" Maximum="10" Increment="1" FormatString="0" Width="110" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+        <TextBlock Grid.Row="2" Text="Distance from text:" VerticalAlignment="Center" Margin="0,8,10,0"/>
+        <TextBox Grid.Row="2" Grid.Column="1" Name="DistanceBox" Width="110" HorizontalAlignment="Left" Margin="0,8,0,0" ToolTip.Tip="In inches, or with cm, mm or pt"/>
+      </Grid>
+      <TextBlock Classes="dim" TextWrapping="Wrap" Name="NoteText"
+                 Text="The paragraph's first letter, large, beside its first lines. Enter at the paragraph's end leaves it behind."/>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

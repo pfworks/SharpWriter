@@ -1,0 +1,81 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.DiceWindow"
+                        Title="Dice Roller"
+                        Width="480"
+                        SizeToContent="Height">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Text="Dice Roller" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Name="InsertButton" Content="_Insert" Click="OnInsert" IsEnabled="False"
+                ToolTip.Tip="Put the result in the text at the caret: 8 (2d6+1)"/>
+        <Button Content="Close" Click="OnDialogCloseClick"/>
+      </StackPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,14,16,12" Spacing="10">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="Roll:" Margin="0,0,8,0" VerticalAlignment="Center"/>
+        <TextBox Grid.Column="1" Name="ExpressionBox" Watermark="2d6+1, d20, d%, 4d6dl1, adv+5"
+                 KeyDown="OnExpressionKeyDown"/>
+        <Button Grid.Column="2" Name="RollButton" Content="_Roll" Classes="default" Margin="8,0,0,0" Click="OnRoll"/>
+      </Grid>
+
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <TextBlock Text="Dice:" VerticalAlignment="Center"/>
+        <NumericUpDown Name="CountBox" Minimum="1" Maximum="100" Value="1" Increment="1" FormatString="0" Width="110"/>
+        <TextBlock Text="plus:" VerticalAlignment="Center" Margin="8,0,0,0"/>
+        <NumericUpDown Name="PlusBox" Minimum="-100" Maximum="100" Value="0" Increment="1" FormatString="0" Width="110"/>
+      </StackPanel>
+      <WrapPanel Name="DiceButtons"/>
+      <WrapPanel>
+        <Button Content="_Advantage" Click="OnAdvantage" ToolTip.Tip="5e: two d20s, the higher counts"/>
+        <Button Content="_Disadvantage" Click="OnDisadvantage" ToolTip.Tip="5e: two d20s, the lower counts"/>
+        <Button Content="4d6, drop _lowest" Click="OnAbility" ToolTip.Tip="An ability score"/>
+      </WrapPanel>
+      <WrapPanel>
+        <TextBlock Text="DCC's dice chain:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+        <Button Content="◂ Do_wn a step" Click="OnChainDown" ToolTip.Tip="DCC: each die one step down the dice chain (d20 to d16), rolled"/>
+        <Button Content="_Up a step ▸" Click="OnChainUp" ToolTip.Tip="DCC: each die one step up the dice chain (d20 to d24), rolled"/>
+      </WrapPanel>
+
+      <Border BorderBrush="{DynamicResource SwChromeBorder}" BorderThickness="1" Padding="12,8"
+              Background="{DynamicResource SwEditorBackground}">
+        <Grid ColumnDefinitions="Auto,*">
+          <TextBlock Grid.Column="0" Name="TotalText" Text="–" FontSize="40" FontWeight="Bold" MinWidth="80"
+                     VerticalAlignment="Center" Foreground="{DynamicResource SwEditorForeground}"/>
+          <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center" Spacing="3">
+            <TextBlock Name="RolledText" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource SwEditorForeground}"/>
+            <TextBlock Name="BreakdownText" TextWrapping="Wrap" Foreground="{DynamicResource SwEditorForeground}"/>
+            <TextBlock Name="NoteText" Classes="dim" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <TextBlock Text="Rolled so far (double-click to roll again):"/>
+      <ListBox Name="HistoryList" Height="120" DoubleTapped="OnHistoryDoubleTapped"/>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

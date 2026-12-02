@@ -1,0 +1,75 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.SymbolWindow"
+                        Title="Symbol"
+                        SizeToContent="WidthAndHeight">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Text="Symbol" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Name="InsertButton" Content="Insert" Classes="default" Click="OnInsert"/>
+        <Button Content="Close" Click="OnDialogCloseClick"/>
+      </StackPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <StackPanel Margin="16,14,16,12" Spacing="10">
+      <Grid ColumnDefinitions="Auto,*,Auto,*" RowDefinitions="Auto,Auto">
+        <TextBlock Grid.Column="0" Text="Font:" Margin="0,0,8,0" VerticalAlignment="Center"/>
+        <ComboBox Grid.Column="1" Name="FontBox" HorizontalAlignment="Stretch" Margin="0,0,14,0"
+                  SelectionChanged="OnFontChanged"/>
+        <TextBlock Grid.Column="2" Text="Subset:" Margin="0,0,8,0" VerticalAlignment="Center"/>
+        <ComboBox Grid.Column="3" Name="BlockBox" HorizontalAlignment="Stretch" MaxDropDownHeight="360"
+                  SelectionChanged="OnBlockChanged"/>
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Search:" Margin="0,10,8,0" VerticalAlignment="Center"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Name="SearchBox" Margin="0,10,0,0"
+                 Watermark="A name (arrow, euro), a code (U+2192), or the character"
+                 TextChanged="OnSearchChanged" KeyDown="OnSearchKeyDown"/>
+      </Grid>
+
+      <Border BorderBrush="{DynamicResource SwChromeBorder}" BorderThickness="1">
+        <ScrollViewer Name="GridScroller" Height="273" HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Visible">
+          <local:SymbolGrid Name="SymbolsGrid"/>
+        </ScrollViewer>
+      </Border>
+
+      <TextBlock Text="Recently used:"/>
+      <local:SymbolGrid Name="RecentGrid" HorizontalAlignment="Left"/>
+
+      <Grid ColumnDefinitions="Auto,*">
+        <Border Grid.Column="0" Width="64" Height="64" Margin="0,0,14,0"
+                BorderBrush="{DynamicResource SwChromeBorder}" BorderThickness="1"
+                Background="{DynamicResource SwEditorBackground}">
+          <TextBlock Name="Preview" FontSize="36" HorizontalAlignment="Center" VerticalAlignment="Center"
+                     Foreground="{DynamicResource SwEditorForeground}"/>
+        </Border>
+        <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+          <TextBlock Name="NameText" FontWeight="SemiBold" TextWrapping="Wrap"/>
+          <TextBlock Name="CodeText"/>
+          <TextBlock Name="NoteText" Classes="dim" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+  </DockPanel>
+</local:DialogWindowBase>

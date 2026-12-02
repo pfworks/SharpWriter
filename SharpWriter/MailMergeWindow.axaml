@@ -1,0 +1,85 @@
+<local:DialogWindowBase xmlns="https://github.com/avaloniaui"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:SharpWriter"
+                        x:Class="SharpWriter.MailMergeWindow"
+                        Title="Mail Merge"
+                        SizeToContent="WidthAndHeight">
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="30"
+            Background="{DynamicResource SwTitleBackground}"
+            BorderBrush="{DynamicResource SwChromeBorder}"
+            BorderThickness="0,0,0,1"
+            PointerPressed="OnDialogTitleBarPressed">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="#" FontWeight="Bold" FontSize="13"
+                   Margin="10,0,8,0"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <TextBlock Grid.Column="1" Text="Mail Merge" FontSize="12"
+                   Foreground="{DynamicResource SwTitleForeground}"/>
+        <Button Grid.Column="2" Content="&#x2715;" Click="OnDialogCloseClick"
+                Width="44" Height="28" MinWidth="44" Margin="0" Padding="0"
+                FontSize="12" BorderThickness="0" Background="Transparent"
+                Foreground="{DynamicResource SwTitleForeground}"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="14,10"
+            Background="{DynamicResource SwChromeBackground}">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Content="Close" Classes="default" Click="OnDialogCloseClick"/>
+      </StackPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="rule"/>
+
+    <Grid ColumnDefinitions="320,Auto" Margin="16,14,16,12">
+      <StackPanel Grid.Column="0" Spacing="8">
+        <TextBlock Text="1. Recipients" FontWeight="SemiBold"/>
+        <TextBlock Name="SourceText" TextWrapping="Wrap"/>
+        <TextBlock Name="SummaryText" Classes="dim" TextWrapping="Wrap"/>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button Name="ChooseButton" Content="Choose List..." Click="OnChoose"
+                  ToolTip.Tip="A CSV file, as Excel saves one: the first row names the columns"/>
+          <Button Name="DetachButton" Content="Detach" Click="OnDetach"
+                  ToolTip.Tip="No longer a mail merge: the «fields» stay as text"/>
+        </StackPanel>
+
+        <TextBlock Text="2. Fields" FontWeight="SemiBold" Margin="0,8,0,0"/>
+        <TextBlock Text="Put one in at the caret: select it, then Insert (or double-click it)." Classes="dim" TextWrapping="Wrap"/>
+        <ListBox Name="FieldsList" Height="130" DoubleTapped="OnFieldDoubleTapped">
+          <ListBox.Styles>
+            <Style Selector="ListBoxItem">
+              <Setter Property="Padding" Value="10,3"/>
+            </Style>
+          </ListBox.Styles>
+        </ListBox>
+        <Button Name="InsertButton" Content="Insert Field" Click="OnInsert"/>
+
+        <TextBlock Text="4. Merge" FontWeight="SemiBold" Margin="0,8,0,0"/>
+        <TextBlock Name="MissingText" Classes="dim" TextWrapping="Wrap"/>
+        <Button Name="MergeButton" Content="Merge to New Document" Click="OnMergeToDocument"
+                ToolTip.Tip="One document, each recipient's copy starting a new page"/>
+        <Grid ColumnDefinitions="Auto,*">
+          <TextBlock Text="Name each PDF by:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+          <ComboBox Grid.Column="1" Name="NameByBox" HorizontalAlignment="Stretch"/>
+        </Grid>
+        <Button Name="PdfButton" Content="Merge to PDF Files..." Click="OnMergeToPdfs"
+                ToolTip.Tip="One PDF for each recipient, in the folder you choose"/>
+      </StackPanel>
+
+      <StackPanel Grid.Column="1" Margin="18,0,0,0" Spacing="8" Width="300">
+        <TextBlock Text="3. Preview" FontWeight="SemiBold"/>
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <Button Grid.Column="0" Name="PreviousButton" Content="‹ Previous" Click="OnPrevious" ToolTip.Tip="The recipient before"/>
+          <TextBlock Grid.Column="1" Name="RecordText" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          <Button Grid.Column="2" Name="NextButton" Content="Next ›" Click="OnNext" ToolTip.Tip="The next recipient"/>
+        </Grid>
+        <Border Height="400" Background="{DynamicResource SwChromeHover}" Padding="10">
+          <Border BorderBrush="{DynamicResource SwChromeBorder}" BorderThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Image Name="Preview" Stretch="Uniform" MaxHeight="378" MaxWidth="278"/>
+          </Border>
+        </Border>
+      </StackPanel>
+    </Grid>
+  </DockPanel>
+</local:DialogWindowBase>

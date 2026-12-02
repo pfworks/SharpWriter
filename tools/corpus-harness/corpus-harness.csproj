@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>corpus</RootNamespace>
+    <NoWarn>$(NoWarn);AVLN3001;CA1416</NoWarn>
+  </PropertyGroup>
+
+  <!-- Reads a folder of Word documents with #Writer and says what it made of
+       each, for comparing with what Word makes of them (word-facts.ps1). The
+       app itself, on Avalonia's headless platform, for the page layout. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\SharpWriter\SharpWriter.csproj" />
+    <PackageReference Include="Avalonia.Headless" Version="11.1.0" />
+    <PackageReference Include="Avalonia.Skia" Version="11.1.0" />
+  </ItemGroup>
+
+</Project>
